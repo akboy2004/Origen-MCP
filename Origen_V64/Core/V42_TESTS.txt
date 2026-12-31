@@ -1,0 +1,41 @@
+test_bad_binding (test_loopback_mcp_http.WireTests.test_bad_binding) ... ok
+test_invalid_assurance_no_connect (test_loopback_mcp_http.WireTests.test_invalid_assurance_no_connect) ... ok
+test_local_revoke (test_loopback_mcp_http.WireTests.test_local_revoke) ... ok
+test_native (test_loopback_mcp_http.WireTests.test_native) ... ok
+test_no_plain_callback (test_loopback_mcp_http.WireTests.test_no_plain_callback) ... ok
+test_paused (test_loopback_mcp_http.WireTests.test_paused) ... ok
+test_provider_policy_removed (test_loopback_mcp_http.WireTests.test_provider_policy_removed) ... ok
+test_revocation_during_call (test_loopback_mcp_http.WireTests.test_revocation_during_call) ... ok
+test_unassured_provider (test_loopback_mcp_http.WireTests.test_unassured_provider) ... ok
+test_wire_actual_tcp_fixture (test_loopback_mcp_http.WireTests.test_wire_actual_tcp_fixture) ... /opt/pyvenv/lib/python3.13/site-packages/websockets/legacy/__init__.py:6: DeprecationWarning: websockets.legacy is deprecated; see https://websockets.readthedocs.io/en/stable/howto/upgrade.html for upgrade instructions
+  warnings.warn(  # deprecated in 14.0 - 2024-11-09
+/opt/pyvenv/lib/python3.13/site-packages/uvicorn/protocols/websockets/websockets_impl.py:17: DeprecationWarning: websockets.server.WebSocketServerProtocol is deprecated
+  from websockets.server import WebSocketServerProtocol
+ok
+test_wire_bad_json (test_loopback_mcp_http.WireTests.test_wire_bad_json) ... ok
+test_wire_epoch_changed_after_result (test_loopback_mcp_http.WireTests.test_wire_epoch_changed_after_result) ... ok
+test_wire_filtered_discovery (test_loopback_mcp_http.WireTests.test_wire_filtered_discovery) ... ok
+test_wire_initialize (test_loopback_mcp_http.WireTests.test_wire_initialize) ... ok
+test_wire_no_redirect_or_auto_retry (test_loopback_mcp_http.WireTests.test_wire_no_redirect_or_auto_retry) ... ok
+test_wire_no_token (test_loopback_mcp_http.WireTests.test_wire_no_token) ... ok
+test_wire_nonlocal (test_loopback_mcp_http.WireTests.test_wire_nonlocal) ... ok
+test_wire_notification (test_loopback_mcp_http.WireTests.test_wire_notification) ... ok
+test_wire_ordered_native (test_loopback_mcp_http.WireTests.test_wire_ordered_native) ... ok
+test_wire_origin_and_proxy (test_loopback_mcp_http.WireTests.test_wire_origin_and_proxy) ... ok
+test_wire_oversize (test_loopback_mcp_http.WireTests.test_wire_oversize) ... ok
+test_wire_result_budget_no_truncation (test_loopback_mcp_http.WireTests.test_wire_result_budget_no_truncation) ... ok
+test_wire_revocation_during_execution (test_loopback_mcp_http.WireTests.test_wire_revocation_during_execution) ... ok
+test_wire_revoke (test_loopback_mcp_http.WireTests.test_wire_revoke) ... ok
+test_wire_route_injection (test_loopback_mcp_http.WireTests.test_wire_route_injection) ... ok
+test_wire_typed_result (test_loopback_mcp_http.WireTests.test_wire_typed_result) ... ok
+test_wire_unsupported_methods (test_loopback_mcp_http.WireTests.test_wire_unsupported_methods) ... ok
+test_wire_verified_scope_change (test_loopback_mcp_http.WireTests.test_wire_verified_scope_change) ... ok
+test_wire_version (test_loopback_mcp_http.WireTests.test_wire_version) ... ok
+test_wire_wrong_assurance (test_loopback_mcp_http.WireTests.test_wire_wrong_assurance) ... ok
+test_wire_resources_and_prompts (test_loopback_mcp_http.ResourceWireTests.test_wire_resources_and_prompts) ... Executing <Task finished name='Task-219' coro=<ResourceWireTests.test_wire_resources_and_prompts() done, defined at [historical build]/origen_v42/test_loopback_mcp_http.py:113> result=None created at /usr/lib/python3.13/asyncio/runners.py:100> took 0.231 seconds
+ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 1.543s
+
+OK

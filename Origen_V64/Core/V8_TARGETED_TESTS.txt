@@ -1,0 +1,30 @@
+test_auth_callback_fail_closed (test_universal_router.RouterTests.test_auth_callback_fail_closed) ... ok
+test_deny_after_discovery (test_universal_router.RouterTests.test_deny_after_discovery) ... ok
+test_deny_before_connect (test_universal_router.RouterTests.test_deny_before_connect) ... ok
+test_duplicate_names (test_universal_router.RouterTests.test_duplicate_names) ... ok
+test_duplicate_routes (test_universal_router.RouterTests.test_duplicate_routes) ... ok
+test_error_native_no_retry (test_universal_router.RouterTests.test_error_native_no_retry) ... ok
+test_list_servers (test_universal_router.RouterTests.test_list_servers) ... ok
+test_listing_filters_and_pagination (test_universal_router.RouterTests.test_listing_filters_and_pagination) ... ok
+test_pagination_loop (test_universal_router.RouterTests.test_pagination_loop) ... ok
+test_parallel_and_cancellation (test_universal_router.RouterTests.test_parallel_and_cancellation) ... ok
+test_pending_cap (test_universal_router.RouterTests.test_pending_cap) ... ok
+test_per_tool_auth_discovery (test_universal_router.RouterTests.test_per_tool_auth_discovery) ... ok
+test_progress (test_universal_router.RouterTests.test_progress) ... ok
+test_revoke_before_result (test_universal_router.RouterTests.test_revoke_before_result) ... ok
+test_route_separation_native_parity (test_universal_router.RouterTests.test_route_separation_native_parity) ... ok
+test_size_rejected_not_truncated (test_universal_router.RouterTests.test_size_rejected_not_truncated) ... ok
+test_snapshot (test_universal_router.RouterTests.test_snapshot) ... ok
+test_transport_failure_no_retry (test_universal_router.RouterTests.test_transport_failure_no_retry) ... ok
+test_connector_dispatch_mock_sdk (test_sdk_transports.TransportTests.test_connector_dispatch_mock_sdk) ... ok
+test_executable_hash_and_absolute_path (test_sdk_transports.TransportTests.test_executable_hash_and_absolute_path) ... ok
+test_header_validation (test_sdk_transports.TransportTests.test_header_validation) ... ok
+test_http_guard (test_sdk_transports.TransportTests.test_http_guard) ... Executing <Task finished name='Task-109' coro=<TransportTests.test_http_guard() done, defined at [historical build]/origen_v8/test_sdk_transports.py:17> result=None created at /usr/lib/python3.13/asyncio/runners.py:100> took 0.230 seconds
+ok
+test_origin_restrictions (test_sdk_transports.TransportTests.test_origin_restrictions) ... ok
+test_sdk_version_gate (test_sdk_transports.TransportTests.test_sdk_version_gate) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.285s
+
+OK

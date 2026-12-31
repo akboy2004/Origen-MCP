@@ -1,0 +1,37 @@
+test_advertise (test_remote_callbacks.Tests.test_advertise) ... ok
+test_cancel_cleanup (test_remote_callbacks.Tests.test_cancel_cleanup) ... ok
+test_concurrent_budget (test_remote_callbacks.Tests.test_concurrent_budget) ... ok
+test_inactive (test_remote_callbacks.Tests.test_inactive) ... ok
+test_isolation (test_remote_callbacks.Tests.test_isolation) ... ok
+test_native (test_remote_callbacks.Tests.test_native) ... ok
+test_no_auth (test_remote_callbacks.Tests.test_no_auth) ... ok
+test_no_consent (test_remote_callbacks.Tests.test_no_consent) ... ok
+test_one_use (test_remote_callbacks.Tests.test_one_use) ... ok
+test_revoke_after_consent (test_remote_callbacks.Tests.test_revoke_after_consent) ... ok
+test_revoke_after_result (test_remote_callbacks.Tests.test_revoke_after_result) ... ok
+test_unknown (test_remote_callbacks.Tests.test_unknown) ... ok
+test_config_change (test_interactive_gateway.Tests.test_config_change) ... ok
+test_denied (test_interactive_gateway.Tests.test_denied) ... ok
+test_native (test_interactive_gateway.Tests.test_native) ... ok
+test_config (test_oauth_access_verifier.TestJWT.test_config) ... ok
+test_header (test_oauth_access_verifier.TestJWT.test_header) ... ok
+test_invalid (test_oauth_access_verifier.TestJWT.test_invalid) ... ok
+test_malformed (test_oauth_access_verifier.TestJWT.test_malformed) ... ok
+test_revocation (test_oauth_access_verifier.TestJWT.test_revocation) ... ok
+test_signature (test_oauth_access_verifier.TestJWT.test_signature) ... ok
+test_valid (test_oauth_access_verifier.TestJWT.test_valid) ... ok
+test_clean_exit (test_managed_server.Tests.test_clean_exit) ... ok
+test_crash_budget (test_managed_server.Tests.test_crash_budget) ... ok
+test_mutation (test_managed_server.Tests.test_mutation) ... ok
+test_port (test_managed_server.Tests.test_port) ... ok
+test_start_stop (test_managed_server.Tests.test_start_stop) ... ok
+test_app (test_v27.Tests.test_app) ... ok
+test_bad_uri (test_v27.Tests.test_bad_uri) ... ok
+test_hooks (test_v27.Tests.test_hooks) ... ok
+test_native (test_v27.Tests.test_native) ... ok
+test_version (test_v27.Tests.test_version) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 3.106s
+
+OK

@@ -1,0 +1,1 @@
+Supervisor refused or failed; check local config, entry integrity, port and lock. No existing server was intentionally stopped.

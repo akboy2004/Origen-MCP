@@ -1,0 +1,204 @@
+{
+  "build": "Origen MCP V55 Quick Connect",
+  "version": "0.34.0",
+  "date": "2026-12-28",
+  "private": true,
+  "deployed": false,
+  "baseline_sha256": "7c1829c237bed76aecfc332fba479335f8472f7b94d124877d47b0a78d7906d1",
+  "basis": "Verified V52. Reconstructed documented V53/V54 behavior, their source ZIPs were unavailable.",
+  "environment": {
+    "os": "Linux",
+    "node": "24.24.0",
+    "python": "3.12.16",
+    "blender": "4.3.2",
+    "pillow": "13.0.0",
+    "fixture_mcp": "1.29.0",
+    "fastmcp": null
+  },
+  "gateway": {
+    "tests": 469,
+    "pass": 468,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 1,
+    "todo": 0
+  },
+  "gateway_skip": "Windows DPAPI on Linux",
+  "additional_tests": {
+    "tests": 22,
+    "pass": 22,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "additional_detail": "4 V52 and 18 V55 checks, included once. Loopback editor and multi-process upstreams simulated. True process exit and cancellation.",
+  "python_discovery": {
+    "test_executions": 864,
+    "failed": 0,
+    "seconds": 39.207,
+    "scope": "Includes inherited executions and 4 calibration and restore checks."
+  },
+  "synthetic_stability": {
+    "passed": true,
+    "rounds": 5000,
+    "calls": 10000,
+    "reconnects": 49,
+    "elapsedMs": 41783,
+    "rssStartMiB": 40.4,
+    "rssPeakMiB": 68.6,
+    "syntheticOnly": true,
+    "hostVerified": false
+  },
+  "registered_client": {
+    "client": "codex-cli 0.172.0-alpha.2",
+    "codex_app_server_tools": 4,
+    "call_client": "MCP Python SDK",
+    "local_ping": true,
+    "png_bytes": 478765,
+    "png_sha256": "6cd9d40e826ea98a08e785b52bf83358d8c1cbd8a20eb9606f58b9947a27321e",
+    "original_config_restored": true,
+    "temporary_home": true,
+    "model_turns": 0
+  },
+  "blender_mcp": {
+    "real_blender": true,
+    "frames": [
+      {
+        "position_mm": [
+          0,
+          0,
+          500
+        ],
+        "color": [
+          0.75,
+          0.23,
+          0.025,
+          1
+        ],
+        "pixel_sha256": "b322025b5ffc03a4cb207220faf149edcb4aea8616df3fb887a0f7a9630596cf",
+        "blender": "4.3.2"
+      },
+      {
+        "position_mm": [
+          380,
+          0,
+          500
+        ],
+        "color": [
+          0.01,
+          0.35,
+          0.52,
+          1
+        ],
+        "pixel_sha256": "cc2595ae50ce8adead1534ad2071d6fda2eb8ca88ceb8cb38ec778d568b945ae",
+        "blender": "4.3.2"
+      },
+      {
+        "position_mm": [
+          0,
+          0,
+          500
+        ],
+        "color": [
+          0.75,
+          0.23,
+          0.025,
+          1
+        ],
+        "pixel_sha256": "b322025b5ffc03a4cb207220faf149edcb4aea8616df3fb887a0f7a9630596cf",
+        "blender": "4.3.2"
+      }
+    ],
+    "restored": true,
+    "simulated_approvals": [
+      "blender/change",
+      "blender/restore"
+    ],
+    "live_editor": false
+  },
+  "geometric_fit": {
+    "source": "known-Blender-fixture",
+    "initial_mm": {
+      "height": 645,
+      "diameter": 112,
+      "band": 38
+    },
+    "estimated_mm": {
+      "height": 901,
+      "diameter": 161,
+      "band": 71
+    },
+    "before": {
+      "alpha_mae": 11.7495,
+      "rgb_mae": 9.1609
+    },
+    "candidate": {
+      "alpha_mae": 0.1748,
+      "rgb_mae": 0.3036
+    },
+    "selected": "candidate",
+    "live_project_changed": false,
+    "reference_mm": {
+      "height": 900,
+      "diameter": 160,
+      "band": 70
+    },
+    "native_reopen_meshes": 19
+  },
+  "local_transport": {
+    "passed": 8,
+    "total": 8,
+    "profile": "4 protocol versions over stdio and a local streamable HTTP subset",
+    "official_conformance": false
+  },
+  "owner_bridge_before_packaging": {
+    "studio_pillow": "13.0.0",
+    "profile": "V52 local preflight",
+    "packages": {
+      "mcp": "1.29.0",
+      "fastmcp": null,
+      "PyJWT": "2.13.0",
+      "httpx": "0.28.1",
+      "uvicorn": "0.52.1",
+      "cryptography": "50.0.0",
+      "jsonschema": "4.26.0",
+      "pydantic": "2.13.4"
+    },
+    "checks": {
+      "python_3_11_or_newer": true,
+      "package_contents": true,
+      "mcp_1_30_or_newer_1x": false,
+      "fastmcp_matches_original": false,
+      "packages_present": false,
+      "private_state_files": false,
+      "audit_key_format": false,
+      "owner_oauth_settings_present": false
+    },
+    "optional": {
+      "node_hash_matches": false,
+      "node_config_hash_matches": false,
+      "uvx_hash_matches": false
+    },
+    "initial_checks_passed": false,
+    "public_release_approved": false,
+    "scope": "No runtime, provider, enrollment, editor, VM or external host certification."
+  },
+  "corrections": [
+    "Linux process exit cleanup test now handles ESRCH as well as ENOENT when a process disappears during /proc read. Full gateway rerun passed.",
+    "Calibrated image loader now rejects fully opaque RGBA. Python discovery rerun passed."
+  ],
+  "live_connector": {
+    "auth_attempts": 2,
+    "error": -32603,
+    "connected": false,
+    "investigation": "The connector did not return a successful owner check. Root cause unknown."
+  },
+  "limitations": [
+    "No live user installation, project or public endpoint changed. No public release approval.",
+    "Codex app-server catalog verified. A separate thread-start check stopped at the local sandbox helper. MCP Python SDK called the exact registered command, no ChatGPT conversation tested.",
+    "Blender background fixture, real PNGs, simulated operator approvals, explicit property restore. No live target Blender addon, Unity, Unreal, MetaHuman or arbitrary geometry fitting.",
+    "No Windows launcher, ACL, DPAPI, Job Object, sandbox VM, signed EXE, second PC, interactive GUI or live provider tests. Chromium executable unavailable, local X display could not start.",
+    "Owner OAuth runtime missing required packages and private operator credentials. MFA, live failover, remote image delivery and token savings unverified."
+  ]
+}

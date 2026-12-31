@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Origen MCP · Continue in chat</title>
+<link rel="stylesheet" href="/chat.css"><script defer src="/chat.js"></script>
+</head>
+<body>
+<header><div class="row"><strong><i></i> Origen MCP</strong><span>V64 · CHAT</span></div></header>
+<main>
+<div class="row"><small>YOUR COMPUTER · PRIVATE</small><a id="studio" target="_blank" rel="noopener noreferrer">Open Studio</a></div>
+<h1>Continue in chat<span>.</span></h1>
+<p id="intro">Use one cloud chat at a time. Copy only the text you review. Keep your private Studio link on this PC.</p>
+<ol><li>Task</li><li>Chat</li><li>Approval</li><li>Result</li></ol>
+<section>
+ <div id="draft">
+  <label for="task">What should the next chat do?</label>
+  <textarea id="task" rows="4" maxlength="2400" placeholder="We finished the base in Blender. Add three orange posts, 1200 mm apart."></textarea>
+  <p>To connect a public MCP, include its GitHub repository link and the task.</p>
+  <button id="github" hidden>Request GitHub connection</button>
+  <button id="build">Prepare prompt →</button>
+ </div>
+ <div id="content" hidden>
+  <label id="copyLabel" for="out">Review the prompt</label>
+  <textarea id="out" rows="7" readonly></textarea>
+  <p id="billing" hidden></p>
+  <button id="generate" hidden>Send to cloud API</button>
+  <button id="copy">Copy for chat</button>
+  <div id="summaryBox" hidden><label for="summary">Cloud summary</label><textarea id="summary" readonly rows="5"></textarea></div>
+ </div>
+ <div id="ask" hidden>
+  <details id="manual" open><summary>Use a manual reply instead</summary>
+  <label for="reply">Paste the JSON from ChatGPT, Claude or another chat</label>
+  <textarea rows="4" id="reply" maxlength="28000" placeholder="Paste one reply here"></textarea>
+  <button id="submit">Check reply and send for review</button>
+  </details>
+  <p>A search returns a new prompt. An action goes to Studio for approval.</p>
+ </div>
+ <div id="wait" hidden>
+  <h2>Review on this PC</h2>
+  <p>Open Studio above. Verify the tool and arguments. Approve only the intended change. For a native editor, run its adapter. Check the result and choose <b>Share result</b>.</p>
+  <button id="refresh">Check result</button> <button class="sub" id="cancel">Cancel request</button>
+ </div>
+ <button id="resumeTask" hidden>Continue original task →</button>
+ <p id="status" role="status"></p>
+ <button class="sub" hidden id="reset">New task</button>
+</section>
+<footer>No chat login or API key is read. Connected tools may use their own services after approval.</footer>
+</main>
+</body></html>

@@ -1,0 +1,14 @@
+test_denied_tool_never_connects (test_adapter_contract.AdapterTests.test_denied_tool_never_connects) ... ok
+test_four_tools_and_annotations (test_adapter_contract.AdapterTests.test_four_tools_and_annotations) ... ok
+test_owner_rechecked_after_schema_before_execution (test_adapter_contract.AdapterTests.test_owner_rechecked_after_schema_before_execution) ... ok
+test_owner_rechecked_before_output (test_adapter_contract.AdapterTests.test_owner_rechecked_before_output) ... ok
+test_owner_rechecked_before_spawn (test_adapter_contract.AdapterTests.test_owner_rechecked_before_spawn) ... ok
+test_search_stays_polyhaven (test_adapter_contract.AdapterTests.test_search_stays_polyhaven) ... ok
+test_success_and_error_contract (test_adapter_contract.AdapterTests.test_success_and_error_contract) ... ok
+test_unauthorized_never_connects (test_adapter_contract.AdapterTests.test_unauthorized_never_connects) ... ok
+test_view_contract (test_adapter_contract.AdapterTests.test_view_contract) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 21.651s
+
+OK

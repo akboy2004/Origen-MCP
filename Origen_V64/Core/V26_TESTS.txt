@@ -1,0 +1,10 @@
+test_clean_exit (test_managed_server.Tests.test_clean_exit) ... ok
+test_crash_budget (test_managed_server.Tests.test_crash_budget) ... ok
+test_mutation (test_managed_server.Tests.test_mutation) ... ok
+test_port (test_managed_server.Tests.test_port) ... ok
+test_start_stop (test_managed_server.Tests.test_start_stop) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.726s
+
+OK

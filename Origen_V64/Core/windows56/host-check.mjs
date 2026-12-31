@@ -1,0 +1,84 @@
+// Optional native acceptance, private scratch only. Never edits the operator's client.
+import {readOAuthVault,writeOAuthVault,readVault} from '../origen-mcp/src/vault.mjs';
+import {change,registrationState} from '../connect.mjs';
+import {Studio} from '../studio61.mjs';
+import {startPanel} from '../panel61.mjs';
+import {dpapi} from '../origen-mcp/src/dpapi.mjs';
+import {locations,configure,disconnect,probe61} from '../install61.mjs';
+import os from 'node:os';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {randomBytes} from 'node:crypto';
+import {execFile} from 'node:child_process';
+import {promisify} from 'node:util';
+import {fileURLToPath} from 'node:url';
+const results={windows:process.platform==='win32',privateInstall:false,tools:0,roundtrip:false,dpapiOAuth:false,dpapi:false,jobObjects:false,
+  studioRoundTrip:false,dpapiWrongContextDenied:false,windowsSandboxVM:false,signed:false,liveHost:false};
+if(!results.windows){
+ console.log(JSON.stringify(results));process.exitCode=2;
+}else{
+ const folder=await fs.mkdtemp(path.join(await fs.realpath(os.tmpdir()),'Origen टेस्ट 62 -'));
+ try{
+  const site=locations(folder),home=path.join(folder,'local-config');
+  await fs.mkdir(home);
+  const config=path.join(home,'config.toml');
+  const oldTarget=path.join(folder,'V61','desktop61.mjs');
+  const original=change('# Disposable local host\r\n',false,[],oldTarget).next;
+  await fs.writeFile(config,original,{flag:'wx'});
+  const started=Date.now();
+  const first=await configure(site,home);
+  results.installMs=Date.now()-started;
+  const active=await fs.readFile(config,'utf8');
+  results.sideBySide=active.startsWith(original)&&active.includes('origen-v64');
+  await fs.appendFile(config,'# external change');
+  try{await registrationState(home,site.target);}catch{results.conflictRefused=true;}
+  if(!results.conflictRefused||!results.sideBySide||await fs.readFile(config,'utf8')!==active+'# external change')throw Error();
+  await fs.writeFile(config,active);
+  results.installTwice=(await configure(site,home)).state==="already registered";
+  results.backup=(await fs.readFile(first.backup,"utf8"))===original;
+  if(!results.installTwice||!results.backup)throw Error();
+  results.privateInstall=true;
+  results.tools=(await probe61(site.target)).length;
+  const q=new Studio(site.queue);
+  try{
+   const x=q.call('origen_scene_request',{engine:'unity',steps:[{op:'box',id:'Check'}]}).info;
+   const panel=await startPanel(q);
+   try{
+    const {hash,origin}=new URL(panel.url);
+    const a=await fetch(origin+'/state',{redirect:'error',signal:AbortSignal.timeout(5000)});
+    const b=await fetch(origin+'/state',{headers:{Authorization:'Bearer '+hash.slice(1)},redirect:'error',signal:AbortSignal.timeout(5000)});
+    results.studioRoundTrip=a.status===401&&b.ok&&(await b.json()).jobs[0].id===x.id;
+   }finally{await panel.close();}
+   q.call('origen_studio_cancel',{ticket:x.ticket});
+   q.pause(true);
+   try{q.call('origen_image_request',{source:'unity'});}catch{results.pauseDenied=true;}
+   q.pause(false);
+   if(!results.pauseDenied||q.control())throw Error();
+  }finally{q.close();}
+  await disconnect(site,home,true);
+  results.roundtrip=(await fs.readFile(config,'utf8'))===original;
+  const sample=randomBytes(32),entropy=randomBytes(32);
+  const sealed=await dpapi('protect',sample,entropy);
+  results.dpapi=sample.equals(await dpapi('unprotect',sealed,entropy));
+  try{await dpapi('unprotect',sealed,randomBytes(32));}catch{results.dpapiWrongContextDenied=true;}
+  const remote={transport:'http',id:'fixture',url:'https://fixture.invalid/mcp',vaultProvider:'dpapi',tokenVault:path.join(folder,'test-vault.json')};
+  const bundle={accessToken:randomBytes(24).toString('hex'),refreshToken:randomBytes(24).toString('hex'),profileHash:'a'.repeat(64),expiresAt:Date.now()+120000};
+  await writeOAuthVault(remote,bundle);
+  const next={...bundle,refreshToken:randomBytes(24).toString('hex')};
+  await writeOAuthVault(remote,next,{replace:true});
+  let rejected=false;
+  try{await readOAuthVault({...remote,id:'changed'});}catch{rejected=true;}
+  results.dpapiOAuth=rejected&&(await readVault(remote))===bundle.accessToken&&(await readOAuthVault(remote)).refreshToken===next.refreshToken;
+  const python=process.argv[2];
+  if(python&&path.isAbsolute(python)&&/^python(?:3(?:\.\d+)?)?\.exe$/i.test(path.basename(python))){
+   const test=fileURLToPath(new URL('../origen-mcp/tests/windows_job_test.py',import.meta.url));
+   const {stderr}=await promisify(execFile)(python,['-I',test],{cwd:folder,timeout:90000,windowsHide:true});
+   results.jobObjects=/Ran 4 tests/.test(stderr)&&/\bOK\s*$/.test(stderr)&&!stderr.includes('skipped');
+  }
+ }catch{results.interrupted=true;}
+ finally{
+  await fs.rm(folder,{recursive:true,force:true,maxRetries:4,retryDelay:300});
+  console.log(JSON.stringify(results,null,2));
+  if(results.interrupted||!results.studioRoundTrip||!results.dpapiWrongContextDenied||!results.privateInstall||!results.roundtrip||!results.dpapi||!results.dpapiOAuth||!results.jobObjects||results.tools!==23)process.exitCode=2;
+ }
+}

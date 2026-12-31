@@ -1,0 +1,31 @@
+name: Windows release checks
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify shipped archive and parse installer cleanup
+        shell: pwsh
+        run: |
+          $digest = (Get-Content docs/download/SHA256SUMS.txt).Split(' ')[0]
+          python -B Origen_V64/Core/verify_distribution.py docs/download/Origen_MCP_V64.zip --expected-sha256 $digest
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $null = [ScriptBlock]::Create((Get-Content tools/cleanup.ps1 -Raw))
+      - name: Disposable profile and platform checks
+        shell: pwsh
+        run: |
+          node Origen_V64/Core/windows56/host-check.mjs
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          node --test --test-concurrency=1 Origen_V64/Core/checks63.test.mjs

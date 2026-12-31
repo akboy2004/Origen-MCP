@@ -1,0 +1,1 @@
+{"timestamp": 1797507119.8906875, "logical_cpu_count": 5, "metrics_status": "available", "gpu": {"status": "not_configured"}, "cpu_percent": 0.0, "ram_used_bytes": 1351630848, "ram_total_bytes": 6236819456, "network_sent_bytes": 2819750, "network_received_bytes": 2821212}

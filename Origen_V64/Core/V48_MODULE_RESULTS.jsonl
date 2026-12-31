@@ -1,0 +1,19 @@
+{"module": "test_adapter_contract", "status": "timeout", "executions": null, "skipped": null, "seconds": 5.01}
+{"module": "test_admin_console", "status": "passed", "executions": 8, "skipped": 0, "expected_failures": 0, "seconds": 1.1}
+{"module": "test_adversarial", "status": "timeout", "executions": null, "skipped": null, "seconds": 5.02}
+{"module": "test_assured_gateway", "status": "passed", "executions": 9, "skipped": 0, "expected_failures": 0, "seconds": 1.46}
+{"module": "test_auth_assurance", "status": "passed", "executions": 15, "skipped": 0, "expected_failures": 0, "seconds": 1.27}
+{"module": "test_capability_router", "status": "passed", "executions": 23, "skipped": 0, "expected_failures": 0, "seconds": 0.96}
+{"module": "test_connectivity", "status": "passed", "executions": 17, "skipped": 0, "expected_failures": 0, "seconds": 0.88}
+{"module": "test_defense_gateway", "status": "passed", "executions": 12, "skipped": 0, "expected_failures": 0, "seconds": 0.97}
+{"module": "test_durable_tasks", "status": "passed", "executions": 19, "skipped": 0, "expected_failures": 0, "seconds": 1.75}
+{"module": "test_failover_session", "status": "passed", "executions": 12, "skipped": 0, "expected_failures": 0, "seconds": 1.15}
+{"module": "test_gateway_security", "status": "passed", "executions": 25, "skipped": 0, "expected_failures": 0, "seconds": 0.93}
+{"module": "test_host_acceptance", "status": "passed", "executions": 5, "skipped": 0, "expected_failures": 0, "seconds": 0.84}
+{"module": "test_host_acceptance_all", "status": "passed", "executions": 7, "skipped": 0, "expected_failures": 0, "seconds": 0.94}
+{"module": "test_host_sdk_smoke", "status": "passed", "executions": 7, "skipped": 0, "expected_failures": 0, "seconds": 1.66}
+{"module": "test_host_staging", "status": "passed", "executions": 8, "skipped": 0, "expected_failures": 0, "seconds": 0.92}
+{"module": "test_host_supervisor", "status": "timeout", "executions": null, "skipped": null, "seconds": 5.02}
+{"module": "test_integrated_gateway", "status": "passed", "executions": 14, "skipped": 0, "expected_failures": 0, "seconds": 1.04}
+{"module": "test_interactive_gateway", "status": "passed", "executions": 3, "skipped": 0, "expected_failures": 0, "seconds": 1.0}
+{"module": "test_isolated_python", "status": "passed", "executions": 17, "skipped": 0, "expected_failures": 0, "seconds": 0.92}

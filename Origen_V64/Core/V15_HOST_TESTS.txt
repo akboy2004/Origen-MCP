@@ -1,0 +1,10 @@
+test_capture_wrapper_and_duplicate_keys (test_host_acceptance.HostAcceptance.test_capture_wrapper_and_duplicate_keys) ... ok
+test_changed_image_and_error (test_host_acceptance.HostAcceptance.test_changed_image_and_error) ... ok
+test_exact_and_json_order (test_host_acceptance.HostAcceptance.test_exact_and_json_order) ... ok
+test_missing_structured_result (test_host_acceptance.HostAcceptance.test_missing_structured_result) ... ok
+test_reordered_content_rejected (test_host_acceptance.HostAcceptance.test_reordered_content_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.004s
+
+OK

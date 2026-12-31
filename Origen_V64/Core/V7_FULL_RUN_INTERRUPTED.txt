@@ -1,0 +1,16 @@
+test_denied_tool_never_connects (test_adapter_contract.AdapterTests.test_denied_tool_never_connects) ... ok
+test_four_tools_and_annotations (test_adapter_contract.AdapterTests.test_four_tools_and_annotations) ... ok
+test_owner_rechecked_after_schema_before_execution (test_adapter_contract.AdapterTests.test_owner_rechecked_after_schema_before_execution) ... ok
+test_owner_rechecked_before_output (test_adapter_contract.AdapterTests.test_owner_rechecked_before_output) ... ok
+test_owner_rechecked_before_spawn (test_adapter_contract.AdapterTests.test_owner_rechecked_before_spawn) ... ok
+test_search_stays_polyhaven (test_adapter_contract.AdapterTests.test_search_stays_polyhaven) ... ok
+test_success_and_error_contract (test_adapter_contract.AdapterTests.test_success_and_error_contract) ... ok
+test_unauthorized_never_connects (test_adapter_contract.AdapterTests.test_unauthorized_never_connects) ... ok
+test_view_contract (test_adapter_contract.AdapterTests.test_view_contract) ... ok
+test_invalid_pagination_and_duplicate (test_adversarial.AsyncAdversarialTests.test_invalid_pagination_and_duplicate) ... ok
+test_rate_limit_window_and_recovery (test_adversarial.AsyncAdversarialTests.test_rate_limit_window_and_recovery) ... ok
+test_total_timeout_cleanup (test_adversarial.AsyncAdversarialTests.test_total_timeout_cleanup) ... ok
+test_worker_cancel_kills_child (test_adversarial.AsyncAdversarialTests.test_worker_cancel_kills_child) ... ok
+test_worker_rejects_malformed_schema (test_adversarial.AsyncAdversarialTests.test_worker_rejects_malformed_schema) ... ok
+test_worker_timeout_and_event_loop_responsive (test_adversarial.AsyncAdversarialTests.test_worker_timeout_and_event_loop_responsive) ... ok
+test_worker_valid_schema_with_ref (test_adversarial.AsyncAdversarialTests.test_worker_valid_schema_with_ref) ... 

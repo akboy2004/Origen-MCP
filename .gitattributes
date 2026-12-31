@@ -1,0 +1,5 @@
+Origen_V64/** -text
+*.zip binary
+*.woff2 binary
+
+*.cmd -text whitespace=cr-at-eol

@@ -1,0 +1,12 @@
+Origen MCP site assets
+
+Inter and IBM Plex Mono are distributed under the SIL Open Font License.
+See fonts/Inter-License.txt and fonts/Plex-License.txt.
+
+The OpenAI, Blender, Unity and Unreal Engine symbols come from Simple Icons 13.21.0.
+Simple Icons provides these SVG files under CC0 1.0. Trademark rights remain
+with the respective owners. These references identify integrations and do
+not indicate endorsement. https://simpleicons.org/
+
+The assembly renderer uses original projected geometry. The scene rendering
+is generated in a clean Blender scene from the included Transit plan.

@@ -1,0 +1,13 @@
+test_approve_resume_revoke_active (test_admin_console.Tests.test_approve_resume_revoke_active) ... ok
+test_critical_audit_alert (test_admin_console.Tests.test_critical_audit_alert) ... ok
+test_gate_denies_approval_resume_but_not_revocation (test_admin_console.Tests.test_gate_denies_approval_resume_but_not_revocation) ... ok
+test_no_identity_in_snapshot (test_admin_console.Tests.test_no_identity_in_snapshot) ... ok
+test_pause_invalidates (test_admin_console.Tests.test_pause_invalidates) ... ok
+test_requires_same_boundary (test_admin_console.Tests.test_requires_same_boundary) ... ok
+test_wrong_confirmation (test_admin_console.Tests.test_wrong_confirmation) ... ok
+test_wrong_loop (test_admin_console.Tests.test_wrong_loop) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.164s
+
+OK

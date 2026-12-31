@@ -1,0 +1,34 @@
+test_capacity_expiry_and_binding (test_local_sessions.RegistryTests.test_capacity_expiry_and_binding) ... ok
+test_id_bound_and_release (test_local_sessions.RegistryTests.test_id_bound_and_release) ... ok
+test_limits (test_local_sessions.RegistryTests.test_limits) ... ok
+test_bad_binding (test_local_sessions.SessionWireTests.test_bad_binding) ... ok
+test_invalid_assurance_no_connect (test_local_sessions.SessionWireTests.test_invalid_assurance_no_connect) ... ok
+test_local_revoke (test_local_sessions.SessionWireTests.test_local_revoke) ... ok
+test_native (test_local_sessions.SessionWireTests.test_native) ... ok
+test_no_plain_callback (test_local_sessions.SessionWireTests.test_no_plain_callback) ... ok
+test_paused (test_local_sessions.SessionWireTests.test_paused) ... ok
+test_provider_policy_removed (test_local_sessions.SessionWireTests.test_provider_policy_removed) ... ok
+test_revocation_during_call (test_local_sessions.SessionWireTests.test_revocation_during_call) ... ok
+test_session_capacity (test_local_sessions.SessionWireTests.test_session_capacity) ... ok
+test_session_cross_adapter_denied (test_local_sessions.SessionWireTests.test_session_cross_adapter_denied) ... ok
+test_session_duplicate_inflight_delete (test_local_sessions.SessionWireTests.test_session_duplicate_inflight_delete) ... ok
+test_session_duplicate_initialized (test_local_sessions.SessionWireTests.test_session_duplicate_initialized) ... ok
+test_session_expired (test_local_sessions.SessionWireTests.test_session_expired) ... ok
+test_session_expiry_during_execution (test_local_sessions.SessionWireTests.test_session_expiry_during_execution) ... ok
+test_session_lifecycle_native (test_local_sessions.SessionWireTests.test_session_lifecycle_native) ... Executing <Task finished name='Task-100' coro=<SessionWireTests.test_session_lifecycle_native() done, defined at [historical build]/origen_v43/test_local_sessions.py:42> result=None created at /usr/lib/python3.13/asyncio/runners.py:100> took 0.134 seconds
+ok
+test_session_other_credential (test_local_sessions.SessionWireTests.test_session_other_credential) ... ok
+test_session_pause_resume_invalidates (test_local_sessions.SessionWireTests.test_session_pause_resume_invalidates) ... ok
+test_session_revoke (test_local_sessions.SessionWireTests.test_session_revoke) ... ok
+test_session_tcp (test_local_sessions.SessionWireTests.test_session_tcp) ... /opt/pyvenv/lib/python3.13/site-packages/websockets/legacy/__init__.py:6: DeprecationWarning: websockets.legacy is deprecated; see https://websockets.readthedocs.io/en/stable/howto/upgrade.html for upgrade instructions
+  warnings.warn(  # deprecated in 14.0 - 2024-11-09
+/opt/pyvenv/lib/python3.13/site-packages/uvicorn/protocols/websockets/websockets_impl.py:17: DeprecationWarning: websockets.server.WebSocketServerProtocol is deprecated
+  from websockets.server import WebSocketServerProtocol
+ok
+test_session_unknown_and_missing_auth (test_local_sessions.SessionWireTests.test_session_unknown_and_missing_auth) ... ok
+test_unassured_provider (test_local_sessions.SessionWireTests.test_unassured_provider) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 1.449s
+
+OK

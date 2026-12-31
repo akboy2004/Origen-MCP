@@ -1,0 +1,18 @@
+test_local_admin_pause_and_resume (test_persistent_audit.Tests.test_local_admin_pause_and_resume) ... ok
+test_local_admin_requires_exact_confirmation (test_persistent_audit.Tests.test_local_admin_requires_exact_confirmation) ... ok
+test_managed_flow (test_persistent_audit.Tests.test_managed_flow) ... ok
+test_no_approval_on_audit_failure (test_persistent_audit.Tests.test_no_approval_on_audit_failure) ... ok
+test_no_overwrite (test_persistent_audit.Tests.test_no_overwrite) ... ok
+test_no_raw_identity (test_persistent_audit.Tests.test_no_raw_identity) ... ok
+test_reopen_and_checkpoint (test_persistent_audit.Tests.test_reopen_and_checkpoint) ... ok
+test_second_writer_detected (test_persistent_audit.Tests.test_second_writer_detected) ... ok
+test_tail_deletion_checkpoint (test_persistent_audit.Tests.test_tail_deletion_checkpoint) ... ok
+test_tampering (test_persistent_audit.Tests.test_tampering) ... ok
+test_write_failure_blocks_admission (test_persistent_audit.Tests.test_write_failure_blocks_admission) ... ok
+test_write_failure_blocks_authorization (test_persistent_audit.Tests.test_write_failure_blocks_authorization) ... ok
+test_wrong_key_even_empty (test_persistent_audit.Tests.test_wrong_key_even_empty) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.266s
+
+OK

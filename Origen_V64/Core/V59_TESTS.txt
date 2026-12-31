@@ -1,0 +1,15 @@
+............................................
+----------------------------------------------------------------------
+Ran 44 tests in 0.539s
+
+OK
+..............................................Executing <Task finished name='Task-243' coro=<ResourceWireTests.test_wire_resources_and_prompts() done, defined at /tmp/origen59/Origen_V56/Core/test_loopback_mcp_http.py:113> result=None created at /usr/lib/python3.13/asyncio/runners.py:100> took 0.536 seconds
+........../opt/pyvenv/lib/python3.13/site-packages/websockets/legacy/__init__.py:6: DeprecationWarning: websockets.legacy is deprecated; see https://websockets.readthedocs.io/en/stable/howto/upgrade.html for upgrade instructions
+  warnings.warn(  # deprecated in 14.0 - 2024-11-09
+/opt/pyvenv/lib/python3.13/site-packages/uvicorn/protocols/websockets/websockets_impl.py:17: DeprecationWarning: websockets.server.WebSocketServerProtocol is deprecated
+  from websockets.server import WebSocketServerProtocol
+.....................
+----------------------------------------------------------------------
+Ran 77 tests in 2.651s
+
+OK

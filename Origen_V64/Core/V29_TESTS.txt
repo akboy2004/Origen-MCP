@@ -1,0 +1,40 @@
+test_duplicate_key (test_v29.IntrospectionTests.test_duplicate_key) ... ok
+test_expired_and_future (test_v29.IntrospectionTests.test_expired_and_future) ... ok
+test_missing_identity (test_v29.IntrospectionTests.test_missing_identity) ... ok
+test_oversized (test_v29.IntrospectionTests.test_oversized) ... ok
+test_redirect_rejected (test_v29.IntrospectionTests.test_redirect_rejected) ... ok
+test_sender_constraint (test_v29.IntrospectionTests.test_sender_constraint) ... ok
+test_unreviewed (test_v29.IntrospectionTests.test_unreviewed) ... ok
+test_valid_and_revoked (test_v29.IntrospectionTests.test_valid_and_revoked) ... ok
+test_wrong_audience (test_v29.IntrospectionTests.test_wrong_audience) ... ok
+test_wrong_issuer (test_v29.IntrospectionTests.test_wrong_issuer) ... ok
+test_wrong_token_type (test_v29.IntrospectionTests.test_wrong_token_type) ... ok
+test_config_change (test_v29.RecoveryTests.test_config_change) ... ok
+test_cross_task_and_expired_scope (test_v29.RecoveryTests.test_cross_task_and_expired_scope) ... ok
+test_immediate_result_unchanged (test_v29.RecoveryTests.test_immediate_result_unchanged) ... ok
+test_native_task_lifecycle (test_v29.RecoveryTests.test_native_task_lifecycle) ... ok
+test_no_extension_no_call (test_v29.RecoveryTests.test_no_extension_no_call) ... ok
+test_recovery_config_change (test_v29.RecoveryTests.test_recovery_config_change) ... ok
+test_recovery_epoch_change (test_v29.RecoveryTests.test_recovery_epoch_change) ... ok
+test_recovery_expired_record (test_v29.RecoveryTests.test_recovery_expired_record) ... ok
+test_recovery_foreign_owner_no_connect (test_v29.RecoveryTests.test_recovery_foreign_owner_no_connect) ... ok
+test_recovery_forget (test_v29.RecoveryTests.test_recovery_forget) ... ok
+test_recovery_reopen_new_credential (test_v29.RecoveryTests.test_recovery_reopen_new_credential) ... ok
+test_recovery_revoked (test_v29.RecoveryTests.test_recovery_revoked) ... ok
+test_recovery_tamper (test_v29.RecoveryTests.test_recovery_tamper) ... ok
+test_recovery_unreviewed (test_v29.RecoveryTests.test_recovery_unreviewed) ... ok
+test_recovery_wrong_result (test_v29.RecoveryTests.test_recovery_wrong_result) ... ok
+test_revocation (test_v29.RecoveryTests.test_revocation) ... ok
+test_subscription_denied_before_connection (test_v29.RecoveryTests.test_subscription_denied_before_connection) ... ok
+test_subscription_exact_native (test_v29.RecoveryTests.test_subscription_exact_native) ... ok
+test_subscription_not_honored (test_v29.RecoveryTests.test_subscription_not_honored) ... ok
+test_subscription_revocation (test_v29.RecoveryTests.test_subscription_revocation) ... ok
+test_unauthorized (test_v29.RecoveryTests.test_unauthorized) ... ok
+test_uncertain_call_not_retried (test_v29.RecoveryTests.test_uncertain_call_not_retried) ... ok
+test_unknown_input_and_duplicate (test_v29.RecoveryTests.test_unknown_input_and_duplicate) ... ok
+test_wrong_task_id (test_v29.RecoveryTests.test_wrong_task_id) ... ok
+
+----------------------------------------------------------------------
+Ran 35 tests in 0.288s
+
+OK

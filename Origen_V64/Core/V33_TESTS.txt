@@ -1,0 +1,51 @@
+test_default_deny_pending_then_approved (test_managed_enrollment.Tests.test_default_deny_pending_then_approved) ... ok
+test_expiry (test_managed_enrollment.Tests.test_expiry) ... ok
+test_grants_still_required (test_managed_enrollment.Tests.test_grants_still_required) ... ok
+test_invalid_consent (test_managed_enrollment.Tests.test_invalid_consent) ... ok
+test_no_recreate_or_overwrite (test_managed_enrollment.Tests.test_no_recreate_or_overwrite) ... ok
+test_other_connection_revocation (test_managed_enrollment.Tests.test_other_connection_revocation) ... ok
+test_registry_failure_denies (test_managed_enrollment.Tests.test_registry_failure_denies) ... ok
+test_revoke_active_and_restart (test_managed_enrollment.Tests.test_revoke_active_and_restart) ... ok
+test_revoked_cannot_reenroll (test_managed_enrollment.Tests.test_revoked_cannot_reenroll) ... ok
+test_cleanup_on_cancel (test_defense_gateway.Tests.test_cleanup_on_cancel) ... ok
+test_default_paused (test_defense_gateway.Tests.test_default_paused) ... ok
+test_global_budget_before_verification (test_defense_gateway.Tests.test_global_budget_before_verification) ... ok
+test_invalid_settings (test_defense_gateway.Tests.test_invalid_settings) ... ok
+test_log_redaction_and_bound (test_defense_gateway.Tests.test_log_redaction_and_bound) ... ok
+test_owner_budget_isolated (test_defense_gateway.Tests.test_owner_budget_isolated) ... ok
+test_owner_concurrency (test_defense_gateway.Tests.test_owner_concurrency) ... ok
+test_pause_during_authorize (test_defense_gateway.Tests.test_pause_during_authorize) ... ok
+test_pause_during_verifier (test_defense_gateway.Tests.test_pause_during_verifier) ... ok
+test_pause_invalidates_active_and_legacy (test_defense_gateway.Tests.test_pause_invalidates_active_and_legacy) ... ok
+test_scope_and_revocation (test_defense_gateway.Tests.test_scope_and_revocation) ... ok
+test_unified_native_result (test_defense_gateway.Tests.test_unified_native_result) ... ok
+test_authorized_full_tool_names (test_gateway_security.Tests.test_authorized_full_tool_names) ... ok
+test_capacity (test_gateway_security.Tests.test_capacity) ... ok
+test_closed_handle (test_gateway_security.Tests.test_closed_handle) ... ok
+test_credential_swap (test_gateway_security.Tests.test_credential_swap) ... ok
+test_different_security_instance (test_gateway_security.Tests.test_different_security_instance) ... ok
+test_expired (test_gateway_security.Tests.test_expired) ... ok
+test_expiry_mid_request (test_gateway_security.Tests.test_expiry_mid_request) ... ok
+test_identity_swap (test_gateway_security.Tests.test_identity_swap) ... ok
+test_legacy_cross_user_and_refresh (test_gateway_security.Tests.test_legacy_cross_user_and_refresh) ... ok
+test_legacy_duplicate_and_capacity (test_gateway_security.Tests.test_legacy_duplicate_and_capacity) ... ok
+test_legacy_revoked_generation (test_gateway_security.Tests.test_legacy_revoked_generation) ... ok
+test_local_emergency_revoke_and_resume (test_gateway_security.Tests.test_local_emergency_revoke_and_resume) ... ok
+test_request_cleanup_cancel (test_gateway_security.Tests.test_request_cleanup_cancel) ... ok
+test_resource_exact (test_gateway_security.Tests.test_resource_exact) ... ok
+test_revoked_provider (test_gateway_security.Tests.test_revoked_provider) ... ok
+test_router_denies_revoked_before_execute (test_gateway_security.Tests.test_router_denies_revoked_before_execute) ... ok
+test_router_native_output_and_no_credential_forward (test_gateway_security.Tests.test_router_native_output_and_no_credential_forward) ... ok
+test_scope_escalation_denied (test_gateway_security.Tests.test_scope_escalation_denied) ... ok
+test_scope_reduction (test_gateway_security.Tests.test_scope_reduction) ... ok
+test_untrusted_dict (test_gateway_security.Tests.test_untrusted_dict) ... ok
+test_verifier_exception_safe (test_gateway_security.Tests.test_verifier_exception_safe) ... ok
+test_verifier_timeout (test_gateway_security.Tests.test_verifier_timeout) ... ok
+test_wrong_audience (test_gateway_security.Tests.test_wrong_audience) ... ok
+test_wrong_client (test_gateway_security.Tests.test_wrong_client) ... ok
+test_wrong_issuer (test_gateway_security.Tests.test_wrong_issuer) ... ok
+
+----------------------------------------------------------------------
+Ran 46 tests in 0.136s
+
+OK

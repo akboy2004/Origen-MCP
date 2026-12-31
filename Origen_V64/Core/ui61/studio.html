@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Origen · Studio</title><link href="/studio.css" rel="stylesheet"><script src="/studio.js" defer></script></head>
+<body><header><div class="bar"><div class="mark" aria-hidden="true">O</div><strong>Origen <span>/ Studio</span></strong><small>V64</small><b id="connection" role="status">Opening…</b></div></header>
+<main><div class="top"><div><p class="eyebrow">MCP WORKSPACE</p><h1>Review requests</h1></div><button id="pause" disabled>Pause all jobs</button></div>
+<p id="message" role="status">Keep this private window open while you work.</p>
+<details id="chat" class="card">
+ <summary>ChatGPT <span id="access">Off</span></summary>
+ <div class="connect">
+  <div>
+   <p class="eyebrow">01 / CONNECTION</p>
+   <label for="mode">How will you use ChatGPT?</label>
+   <select id="mode"><option value="tunnel">Direct · Secure MCP Tunnel</option><option value="https">Direct · Owner HTTPS + OAuth</option><option value="paste">Paste a plan · No API key</option></select>
+   <p id="transport"></p>
+   <p class="eyebrow">02 / CONNECTED TOOLS</p>
+   <div id="targets"></div>
+   <p>Ask ChatGPT to use origen_github_connect with a public MCP repository link. Or use HUB.cmd for an installed server. Its compatible tools become available automatically. Native editor actions need the editor adapter to run.</p>
+   <button id="reloadTools">Refresh tools</button>
+  </div>
+  <div>
+   <p class="eyebrow">03 / CONTINUE A PROJECT</p>
+   <label for="attach">Share one exact checkpoint (optional)</label>
+   <select id="attach"></select><pre id="sharePreview" hidden></pre>
+   <p>Use a private connection. People with access can see all connected tool names and schemas and request actions. Review each call and its result here.</p>
+   <p>This PC remembers the connection for future ChatGPT Studio launches. Shared notes expire after one hour and are never restored. Turn off forgets the connection mode.</p>
+   <div class="actions"><button id="grant" class="primary">Connect</button><button class="danger" id="stopChat">Turn off</button></div>
+   <p id="chatFeedback" role="status"></p>
+   <div id="ready" hidden><label for="starter">Review the prompt before copying to ChatGPT</label><textarea id="starter" readonly rows="5"></textarea><button id="copyPrompt">Copy prompt</button></div>
+  </div>
+ </div>
+ <div id="manual" hidden><h2>Bring back a ChatGPT plan</h2>
+  <p>Paste one JSON object or choose a JSON file. Review the expanded steps below. Nothing is uploaded.</p>
+  <div id="manualHub" hidden><p>Find a specific tool. After review, copy only the relevant route and schema to your chat.</p>
+  <input id="searchText" type="search" placeholder="Tool or server name" aria-label="Tool or server name"><button id="searchHub">Find tools</button><button id="moreHub" hidden>Next page</button><pre id="manualResults"></pre></div>
+  <input id="planFile" type="file" accept=".json,application/json" aria-label="Plan file">
+  <textarea id="incoming" rows="5" maxlength="24000" placeholder="Paste the JSON from ChatGPT" aria-label="ChatGPT plan"></textarea>
+  <button id="validatePlan">Check plan</button><pre id="reviewPlan" hidden></pre>
+  <button id="queuePlan" class="primary" disabled>Send for local review</button>
+  <p id="pasteFeedback" role="status"></p>
+ </div>
+</details>
+<section id="metrics" aria-label="Status"></section>
+<div class="layout"><div><nav aria-label="Request filters"><button id="active" aria-pressed="true">Active</button><button id="history" aria-pressed="false">Finished</button><button id="refresh">Refresh</button></nav>
+<section id="projects" aria-label="Project handoff"></section><section id="jobs" aria-label="Requests" tabindex="-1"></section></div>
+<aside><section class="card"><h2>Request workflow</h2><ol><li>Check the plan and the active test scene. Approval lasts up to two minutes. Keep this window open.</li><li>Run the adapter in the editor. Paired MCP calls start on approval.</li><li>Inspect the result before sharing it with the requesting client.</li></ol><p>Open REVIEW.cmd for PNG requests. Keep this link private.</p><button id="snapshot">Save offline report</button></section>
+<section class="card"><h2>Activity</h2><div id="events"></div></section></aside></div>
+</main><footer>Origen Technologies · Local session · No public listener</footer></body></html>

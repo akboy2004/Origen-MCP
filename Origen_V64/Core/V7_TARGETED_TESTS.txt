@@ -1,0 +1,18 @@
+test_detailed_native_requests_not_clamped (test_workload_profile.AdapterProfiles.test_detailed_native_requests_not_clamped) ... ok
+test_detailed_still_requires_owner (test_workload_profile.AdapterProfiles.test_detailed_still_requires_owner) ... ok
+test_standard_no_silent_downgrade (test_workload_profile.AdapterProfiles.test_standard_no_silent_downgrade) ... ok
+test_boolean_not_equal_integer (test_workload_profile.OutputCompatibility.test_boolean_not_equal_integer) ... ok
+test_different_values_preserve_both (test_workload_profile.OutputCompatibility.test_different_values_preserve_both) ... ok
+test_duplicate_keys_do_not_suppress_fallback (test_workload_profile.OutputCompatibility.test_duplicate_keys_do_not_suppress_fallback) ... ok
+test_pretty_json_original_order_preserved (test_workload_profile.OutputCompatibility.test_pretty_json_original_order_preserved) ... ok
+test_admission_matches_profile (test_workload_profile.Profiles.test_admission_matches_profile) ... ok
+test_default_unchanged (test_workload_profile.Profiles.test_default_unchanged) ... ok
+test_invalid_profile_rejected (test_workload_profile.Profiles.test_invalid_profile_rejected) ... ok
+test_larger_valid_workloads (test_workload_profile.Profiles.test_larger_valid_workloads) ... ok
+test_operator_opt_in (test_workload_profile.Profiles.test_operator_opt_in) ... ok
+test_permissions_never_expanded (test_workload_profile.Profiles.test_permissions_never_expanded) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.056s
+
+OK

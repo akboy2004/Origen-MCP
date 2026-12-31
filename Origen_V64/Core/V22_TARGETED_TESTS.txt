@@ -1,0 +1,22 @@
+test_changed_binary (test_connectivity.ConnectivityTests.test_changed_binary) ... ok
+test_config_directory_permissions (test_connectivity.ConnectivityTests.test_config_directory_permissions) ... ok
+test_config_symlink (test_connectivity.ConnectivityTests.test_config_symlink) ... ok
+test_credential_permissions (test_connectivity.ConnectivityTests.test_credential_permissions) ... ok
+test_host_injection (test_connectivity.ConnectivityTests.test_host_injection) ... ok
+test_invalid_mode (test_connectivity.ConnectivityTests.test_invalid_mode) ... ok
+test_invalid_port (test_connectivity.ConnectivityTests.test_invalid_port) ... ok
+test_modes (test_connectivity.ConnectivityTests.test_modes) ... ok
+test_named_config (test_connectivity.ConnectivityTests.test_named_config) ... ok
+test_named_options_rejected_elsewhere (test_connectivity.ConnectivityTests.test_named_options_rejected_elsewhere) ... ok
+test_no_secret_in_plan (test_connectivity.ConnectivityTests.test_no_secret_in_plan) ... ok
+test_no_shell_or_launch (test_connectivity.ConnectivityTests.test_no_shell_or_launch) ... ok
+test_relative_config (test_connectivity.ConnectivityTests.test_relative_config) ... ok
+test_tampered_plan (test_connectivity.ConnectivityTests.test_tampered_plan) ... ok
+test_write_and_no_overwrite (test_connectivity.ConnectivityTests.test_write_and_no_overwrite) ... ok
+test_wrong_binary (test_connectivity.ConnectivityTests.test_wrong_binary) ... ok
+test_wrong_uuid (test_connectivity.ConnectivityTests.test_wrong_uuid) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.014s
+
+OK

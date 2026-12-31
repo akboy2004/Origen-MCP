@@ -1,0 +1,27 @@
+test_exit_gate_and_json (test_host_acceptance_all.Cli.test_exit_gate_and_json) ... ok
+test_invalid_root (test_host_acceptance_all.Cli.test_invalid_root) ... ok
+test_complete_local_checks_never_approve (test_host_acceptance_all.Tests.test_complete_local_checks_never_approve) ... ok
+test_default_never_probes_or_audits (test_host_acceptance_all.Tests.test_default_never_probes_or_audits) ... ok
+test_missing_root (test_host_acceptance_all.Tests.test_missing_root) ... ok
+test_no_source_or_env_export (test_host_acceptance_all.Tests.test_no_source_or_env_export) ... ok
+test_public_endpoint_rejected_before_other_work (test_host_acceptance_all.Tests.test_public_endpoint_rejected_before_other_work) ... ok
+test_all_checks (test_host_sdk_smoke.Tests.test_all_checks) ... ok
+test_json_mismatch_detected (test_host_sdk_smoke.Tests.test_json_mismatch_detected) ... ok
+test_lost_image_detected (test_host_sdk_smoke.Tests.test_lost_image_detected) ... ok
+test_missing_sdk (test_host_sdk_smoke.Tests.test_missing_sdk) ... ok
+test_no_approval (test_host_sdk_smoke.Tests.test_no_approval) ... ok
+test_real_fixture_subprocess (test_host_sdk_smoke.Tests.test_real_fixture_subprocess) ... ok
+test_unreviewed_sdk (test_host_sdk_smoke.Tests.test_unreviewed_sdk) ... ok
+test_baseline_support_preserved (test_host_staging.StagingTests.test_baseline_support_preserved) ... ok
+test_changed_signature_refused (test_host_staging.StagingTests.test_changed_signature_refused) ... ok
+test_existing_destination_refused (test_host_staging.StagingTests.test_existing_destination_refused) ... ok
+test_inside_source_refused (test_host_staging.StagingTests.test_inside_source_refused) ... ok
+test_missing_source_refused (test_host_staging.StagingTests.test_missing_source_refused) ... ok
+test_original_contract_parity (test_host_staging.StagingTests.test_original_contract_parity) ... ok
+test_stage_preserves_working_and_does_not_copy_env (test_host_staging.StagingTests.test_stage_preserves_working_and_does_not_copy_env) ... ok
+test_symlink_refused (test_host_staging.StagingTests.test_symlink_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 2.021s
+
+OK

@@ -1,0 +1,25 @@
+test_arbitrary_module_denied (test_regression_acceptance.Runner.test_arbitrary_module_denied) ... ok
+test_bad_timeout (test_regression_acceptance.Runner.test_bad_timeout) ... ok
+test_expected_failure (test_regression_acceptance.Runner.test_expected_failure) ... ok
+test_fail (test_regression_acceptance.Runner.test_fail) ... ok
+test_partial_selection_not_full (test_regression_acceptance.Runner.test_partial_selection_not_full) ... ok
+test_pass (test_regression_acceptance.Runner.test_pass) ... ok
+test_skip (test_regression_acceptance.Runner.test_skip) ... ok
+test_timeout_and_continue (test_regression_acceptance.Runner.test_timeout_and_continue) ... ok
+test_zero_or_missing (test_regression_acceptance.Runner.test_zero_or_missing) ... ok
+test_collisions (test_regression_acceptance.WindowsArchive.test_collisions) ... ok
+test_invalid_names (test_regression_acceptance.WindowsArchive.test_invalid_names) ... ok
+test_valid (test_regression_acceptance.WindowsArchive.test_valid) ... ok
+test_benchmark (test_v39_verification.Tests.test_benchmark) ... ok
+test_case_duplicate (test_v39_verification.Tests.test_case_duplicate) ... ok
+test_external_mismatch (test_v39_verification.Tests.test_external_mismatch) ... ok
+test_extra_file (test_v39_verification.Tests.test_extra_file) ... ok
+test_invalid_benchmark (test_v39_verification.Tests.test_invalid_benchmark) ... ok
+test_tampered (test_v39_verification.Tests.test_tampered) ... ok
+test_traversal (test_v39_verification.Tests.test_traversal) ... ok
+test_valid (test_v39_verification.Tests.test_valid) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.064s
+
+OK

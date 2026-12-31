@@ -1,0 +1,19 @@
+test_closed_runtime (test_integrated_gateway.IntegratedTests.test_closed_runtime) ... ok
+test_config_change_before_call (test_integrated_gateway.IntegratedTests.test_config_change_before_call) ... ok
+test_config_change_during_call (test_integrated_gateway.IntegratedTests.test_config_change_during_call) ... ok
+test_discovery_and_native_call (test_integrated_gateway.IntegratedTests.test_discovery_and_native_call) ... ok
+test_expired_no_connect (test_integrated_gateway.IntegratedTests.test_expired_no_connect) ... ok
+test_local_mode_selected_server_only (test_integrated_gateway.IntegratedTests.test_local_mode_selected_server_only) ... ok
+test_no_replay (test_integrated_gateway.IntegratedTests.test_no_replay) ... ok
+test_progress_native (test_integrated_gateway.IntegratedTests.test_progress_native) ... ok
+test_remote_cannot_set_identity (test_integrated_gateway.IntegratedTests.test_remote_cannot_set_identity) ... ok
+test_resource_and_prompt_native (test_integrated_gateway.IntegratedTests.test_resource_and_prompt_native) ... ok
+test_reviewed_config_binding (test_integrated_gateway.IntegratedTests.test_reviewed_config_binding) ... ok
+test_revocation_mid_operation (test_integrated_gateway.IntegratedTests.test_revocation_mid_operation) ... ok
+test_unauthorized_route (test_integrated_gateway.IntegratedTests.test_unauthorized_route) ... ok
+test_unsupported_operation (test_integrated_gateway.IntegratedTests.test_unsupported_operation) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.085s
+
+OK

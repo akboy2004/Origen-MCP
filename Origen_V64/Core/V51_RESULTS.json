@@ -1,0 +1,245 @@
+{
+  "build": "Origen MCP 0.33.0 / Hardened V51",
+  "date": "2026-12-27",
+  "stage": "Local test build",
+  "public_release_approved": false,
+  "live_deployed": false,
+  "environment": {
+    "os": "Linux",
+    "python": "3.12.16",
+    "node": "24.24.0",
+    "blender": "4.3.2",
+    "mcp_fixture": "1.29.0",
+    "fastmcp_installed": false
+  },
+  "python_discovery": {
+    "passed": 847,
+    "failed": 0,
+    "seconds": 72.394
+  },
+  "python_note": "Execution counts include inherited cases. The focused rerun after a test compatibility change overlaps discovery.",
+  "v51_focused_rerun": {
+    "passed": 16,
+    "failed": 0,
+    "seconds": 8.15
+  },
+  "node": {
+    "tests": 466,
+    "suites": 0,
+    "pass": 465,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 1,
+    "todo": 0
+  },
+  "node_note": "Two concurrent test files with a local prlimit executable digest pin. The native Windows DPAPI case was skipped.",
+  "offline_wheelhouse": {
+    "passed": 7,
+    "failed": 0,
+    "seconds": 8.225
+  },
+  "windows_job": {
+    "status": "skipped",
+    "suite": "windows-job",
+    "counts": {
+      "tests": 4,
+      "skipped": 4,
+      "failures": 0,
+      "errors": 0,
+      "expectedFailures": 0,
+      "unexpectedSuccesses": 0
+    },
+    "failedTests": []
+  },
+  "local_stdio": {
+    "passed": true,
+    "transport": "stdio",
+    "client": "origen-local-probe",
+    "hostVerified": false,
+    "protocol": "2025-11-25",
+    "version": "0.33.0",
+    "platform": "linux",
+    "toolCount": 3,
+    "configuredServers": [],
+    "allConfiguredServersConnected": true,
+    "elapsedMs": 672
+  },
+  "local_http": {
+    "passed": true,
+    "transport": "streamable-http-subset",
+    "protocol": "2025-11-25",
+    "version": "0.33.0",
+    "toolCount": 3,
+    "authentication": true,
+    "initializationGuard": true,
+    "sessionTermination": true,
+    "hostVerified": false,
+    "configuredServers": [],
+    "elapsedMs": 146
+  },
+  "protocol_matrix": {
+    "passed": true,
+    "count": 8,
+    "officialConformance": false,
+    "hostVerified": false,
+    "results": [
+      {
+        "passed": true,
+        "transport": "stdio",
+        "client": "origen-local-probe",
+        "hostVerified": false,
+        "protocol": "2025-11-25",
+        "version": "0.33.0",
+        "platform": "linux",
+        "toolCount": 3,
+        "configuredServers": [],
+        "allConfiguredServersConnected": true,
+        "elapsedMs": 963
+      },
+      {
+        "passed": true,
+        "transport": "streamable-http-subset",
+        "protocol": "2025-11-25",
+        "version": "0.33.0",
+        "toolCount": 3,
+        "authentication": true,
+        "initializationGuard": true,
+        "sessionTermination": true,
+        "hostVerified": false,
+        "configuredServers": [],
+        "elapsedMs": 586
+      },
+      {
+        "passed": true,
+        "transport": "stdio",
+        "client": "origen-local-probe",
+        "hostVerified": false,
+        "protocol": "2025-06-18",
+        "version": "0.33.0",
+        "platform": "linux",
+        "toolCount": 3,
+        "configuredServers": [],
+        "allConfiguredServersConnected": true,
+        "elapsedMs": 732
+      },
+      {
+        "passed": true,
+        "transport": "streamable-http-subset",
+        "protocol": "2025-06-18",
+        "version": "0.33.0",
+        "toolCount": 3,
+        "authentication": true,
+        "initializationGuard": true,
+        "sessionTermination": true,
+        "hostVerified": false,
+        "configuredServers": [],
+        "elapsedMs": 83
+      },
+      {
+        "passed": true,
+        "transport": "stdio",
+        "client": "origen-local-probe",
+        "hostVerified": false,
+        "protocol": "2025-03-26",
+        "version": "0.33.0",
+        "platform": "linux",
+        "toolCount": 3,
+        "configuredServers": [],
+        "allConfiguredServersConnected": true,
+        "elapsedMs": 779
+      },
+      {
+        "passed": true,
+        "transport": "streamable-http-subset",
+        "protocol": "2025-03-26",
+        "version": "0.33.0",
+        "toolCount": 3,
+        "authentication": true,
+        "initializationGuard": true,
+        "sessionTermination": true,
+        "hostVerified": false,
+        "configuredServers": [],
+        "elapsedMs": 143
+      },
+      {
+        "passed": true,
+        "transport": "stdio",
+        "client": "origen-local-probe",
+        "hostVerified": false,
+        "protocol": "2024-11-05",
+        "version": "0.33.0",
+        "platform": "linux",
+        "toolCount": 3,
+        "configuredServers": [],
+        "allConfiguredServersConnected": true,
+        "elapsedMs": 738
+      },
+      {
+        "passed": true,
+        "transport": "streamable-http-subset",
+        "protocol": "2024-11-05",
+        "version": "0.33.0",
+        "toolCount": 3,
+        "authentication": true,
+        "initializationGuard": true,
+        "sessionTermination": true,
+        "hostVerified": false,
+        "configuredServers": [],
+        "elapsedMs": 66
+      }
+    ]
+  },
+  "soak": {
+    "passed": true,
+    "rounds": 5000,
+    "calls": 10000,
+    "reconnects": 49,
+    "elapsedMs": 50410,
+    "rssStartMiB": 40.2,
+    "rssPeakMiB": 69.5,
+    "syntheticOnly": true,
+    "hostVerified": false
+  },
+  "python_sdk": {
+    "status": "passed",
+    "sdk_version": "1.29.0",
+    "checks": {
+      "protocol_negotiation": true,
+      "capabilities": true,
+      "tool_discovery": true,
+      "native_content_order_values": true,
+      "native_structured_json": true,
+      "native_error_flag": true,
+      "resource_discovery": true,
+      "resource_text": true,
+      "prompt_discovery": true,
+      "prompt_content": true
+    },
+    "public_release_approved": false,
+    "scope": "Synthetic local STDIO peer only; real gateway, OAuth, HTTP/SSE, ChatGPT and Windows isolation are not certified."
+  },
+  "node_sdk": {
+    "status": "skipped",
+    "reason": "Official SDK v2 client not installed in the reviewed local project",
+    "gatewayVersion": "0.33.0"
+  },
+  "linux_isolation": {
+    "status": "skipped",
+    "reason": "System-installed Node runtime required by isolation profile"
+  },
+  "blender_offline": {
+    "synthetic_assets": true,
+    "pbr": true,
+    "hdri": true,
+    "core_gltf": true,
+    "local_enrollment_approval_one_use_import_and_revocation": true
+  },
+  "limitations": [
+    "Live OAuth entry point blocked here. FastMCP 4.2.9 absent and fixture SDK below the 1.30 stable 1.x floor. Tool registration was tested with a substitute.",
+    "No live GitHub consent, issuer failover, MFA, passkeys or ChatGPT acceptance. Provider tests used controlled local data.",
+    "No interactive browser preview verification. Static preview and sanitizer logic tested locally.",
+    "No Windows ACL, DPAPI, Job Object or Sandbox runtime validation. Check Linux isolation on a compatible host.",
+    "No live Unity, Unreal or Blender MCP connection and no real CDN import. The Blender importer ran locally on synthetic assets.",
+    "No public tunnel, automatic provider switch, remote PC control, deployment or production security certification."
+  ]
+}

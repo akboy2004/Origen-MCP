@@ -1,0 +1,13 @@
+test_benchmark (test_v39_verification.Tests.test_benchmark) ... ok
+test_case_duplicate (test_v39_verification.Tests.test_case_duplicate) ... ok
+test_external_mismatch (test_v39_verification.Tests.test_external_mismatch) ... ok
+test_extra_file (test_v39_verification.Tests.test_extra_file) ... ok
+test_invalid_benchmark (test_v39_verification.Tests.test_invalid_benchmark) ... ok
+test_tampered (test_v39_verification.Tests.test_tampered) ... ok
+test_traversal (test_v39_verification.Tests.test_traversal) ... ok
+test_valid (test_v39_verification.Tests.test_valid) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.116s
+
+OK

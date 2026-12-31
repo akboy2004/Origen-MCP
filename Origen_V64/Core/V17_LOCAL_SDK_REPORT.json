@@ -1,0 +1,7 @@
+{
+  "status": "sdk_not_installed",
+  "sdk_version": null,
+  "checks": {},
+  "public_release_approved": false,
+  "scope": "Synthetic local STDIO peer only; real gateway, OAuth, HTTP/SSE, ChatGPT and Windows isolation are not certified."
+}

@@ -1,0 +1,15 @@
+test_owner_rechecked_after_schema_before_execution (test_adapter_contract.AdapterTests.test_owner_rechecked_after_schema_before_execution) ... ok
+test_duplicate_and_oversize (test_oauth_metadata.MetadataTests.test_duplicate_and_oversize) ... ok
+test_external_probe_rejected (test_oauth_metadata.MetadataTests.test_external_probe_rejected) ... ok
+test_http_and_credentials (test_oauth_metadata.MetadataTests.test_http_and_credentials) ... ok
+test_missing_pkce (test_oauth_metadata.MetadataTests.test_missing_pkce) ... ok
+test_no_fetch_of_advertised_endpoint (test_oauth_metadata.MetadataTests.test_no_fetch_of_advertised_endpoint) ... ok
+test_success_is_not_release (test_oauth_metadata.MetadataTests.test_success_is_not_release) ... ok
+test_unavailable_fail_closed (test_oauth_metadata.MetadataTests.test_unavailable_fail_closed) ... ok
+test_wrong_audience (test_oauth_metadata.MetadataTests.test_wrong_audience) ... ok
+test_wrong_issuer (test_oauth_metadata.MetadataTests.test_wrong_issuer) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 3.114s
+
+OK

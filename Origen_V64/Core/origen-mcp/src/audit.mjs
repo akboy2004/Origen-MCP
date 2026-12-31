@@ -1,0 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {randomBytes} from 'node:crypto';
+// Optional, bounded, metadata-only local audit file. Not tamper-proof.
+export function openAudit(configFile){const dir=path.join(path.dirname(path.resolve(configFile)),'audit');fs.mkdirSync(dir,{recursive:true,mode:0o700});const file=path.join(dir,`session-${randomBytes(16).toString('hex')}.jsonl`);const fd=fs.openSync(file,'wx',0o600);let size=0,closed=false,state='active';return {file,get state(){return state;},write(entry){if(closed||state!=='active')return;try{const line=JSON.stringify({time:entry.time,server:String(entry.server).slice(0,80),tool:String(entry.tool).slice(0,160),status:String(entry.status).slice(0,80)})+'\n';const n=Buffer.byteLength(line);if(size+n>1024*1024){state='limit reached';return;}const written=fs.writeSync(fd,line);if(written!==n)throw Error('Incomplete audit write');size+=n;}catch{state='write failed';}},close(){if(closed)return;closed=true;try{fs.closeSync(fd);}catch{}if(state==='active')state='closed';}};}

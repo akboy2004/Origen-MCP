@@ -1,0 +1,14 @@
+test_actual_subprocess_byte_parity (test_native_local_stdio.NativeLocalTests.test_actual_subprocess_byte_parity) ... ok
+test_changed_configuration (test_native_local_stdio.NativeLocalTests.test_changed_configuration) ... ok
+test_child_exit_code (test_native_local_stdio.NativeLocalTests.test_child_exit_code) ... ok
+test_executable_digest_mismatch (test_native_local_stdio.NativeLocalTests.test_executable_digest_mismatch) ... ok
+test_explicit_trust (test_native_local_stdio.NativeLocalTests.test_explicit_trust) ... ok
+test_failed_approval_never_spawns (test_native_local_stdio.NativeLocalTests.test_failed_approval_never_spawns) ... ok
+test_remote_refused (test_native_local_stdio.NativeLocalTests.test_remote_refused) ... ok
+test_restricted_route (test_native_local_stdio.NativeLocalTests.test_restricted_route) ... ok
+test_unrelated_credentials_not_inherited (test_native_local_stdio.NativeLocalTests.test_unrelated_credentials_not_inherited) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 5.514s
+
+OK

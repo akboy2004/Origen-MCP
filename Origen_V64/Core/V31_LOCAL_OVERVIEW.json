@@ -1,0 +1,30 @@
+{
+  "metrics": {
+    "CPU": "0.0%",
+    "RAM": "1.2 / 5.8 GiB",
+    "Network totals": "Sent 0.2 MiB / received 0.2 MiB",
+    "Supervisor": "Unavailable / not configured",
+    "Network rate": "Waiting for second sample"
+  },
+  "routes": [],
+  "configuration": "Not supplied",
+  "sdk": "Not installed in this interpreter",
+  "evidence": {
+    "source": "Not supplied",
+    "sdk": "Not verified",
+    "audit": "Not verified",
+    "loopback": "Not verified",
+    "gates": [
+      "Original gateway source incomplete",
+      "SDK smoke check not passed",
+      "Dependency audit not clear",
+      "Negative loopback check not passed",
+      "Actual OAuth verifier review",
+      "Revocation and session tests",
+      "Windows process isolation",
+      "Real client output parity",
+      "Live performance and public endpoint review"
+    ]
+  },
+  "public_release": "Not approved"
+}

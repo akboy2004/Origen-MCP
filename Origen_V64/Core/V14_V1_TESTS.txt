@@ -1,0 +1,12 @@
+test_existing_process_untouched (test_personal_host.HostTests.test_existing_process_untouched) ... Port 8767 already in use; existing process was not touched.
+ok
+test_existing_tool_names_preserved (test_personal_host.HostTests.test_existing_tool_names_preserved) ... ok
+test_fail_closed (test_personal_host.HostTests.test_fail_closed) ... ok
+test_missing_model_prevents_start (test_personal_host.HostTests.test_missing_model_prevents_start) ... Missing prerequisites: model_server_present
+ok
+test_unauthenticated_denials (test_personal_host.HostTests.test_unauthenticated_denials) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.610s
+
+OK

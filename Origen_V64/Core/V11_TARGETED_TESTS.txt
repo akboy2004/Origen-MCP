@@ -1,0 +1,28 @@
+test_cache_hit_and_invalidation (test_persistent_router.PoolTests.test_cache_hit_and_invalidation) ... ok
+test_cache_miss_refreshes_dynamic_tool (test_persistent_router.PoolTests.test_cache_miss_refreshes_dynamic_tool) ... ok
+test_cancel_retires (test_persistent_router.PoolTests.test_cancel_retires) ... ok
+test_capacity_does_not_evict_active (test_persistent_router.PoolTests.test_capacity_does_not_evict_active) ... ok
+test_close_refuses_new_requests (test_persistent_router.PoolTests.test_close_refuses_new_requests) ... ok
+test_connect_cooldown (test_persistent_router.PoolTests.test_connect_cooldown) ... ok
+test_credential_rotation_partitions (test_persistent_router.PoolTests.test_credential_rotation_partitions) ... ok
+test_denied_cannot_reuse (test_persistent_router.PoolTests.test_denied_cannot_reuse) ... ok
+test_distinct_partitions (test_persistent_router.PoolTests.test_distinct_partitions) ... ok
+test_explicit_listing_refresh_and_no_mutation (test_persistent_router.PoolTests.test_explicit_listing_refresh_and_no_mutation) ... ok
+test_idle_expiry (test_persistent_router.PoolTests.test_idle_expiry) ... ok
+test_invalid_config (test_persistent_router.PoolTests.test_invalid_config) ... ok
+test_invalidation_during_listing (test_persistent_router.PoolTests.test_invalidation_during_listing) ... ok
+test_no_mutation_retry_then_reconnect (test_persistent_router.PoolTests.test_no_mutation_retry_then_reconnect) ... ok
+test_no_pool_route_unchanged (test_persistent_router.PoolTests.test_no_pool_route_unchanged) ... ok
+test_parallel_routes (test_persistent_router.PoolTests.test_parallel_routes) ... ok
+test_partition_change_before_call (test_persistent_router.PoolTests.test_partition_change_before_call) ... ok
+test_progress_native (test_persistent_router.PoolTests.test_progress_native) ... ok
+test_reuse_native_identity (test_persistent_router.PoolTests.test_reuse_native_identity) ... ok
+test_single_session_route_closes_prior_partition (test_persistent_router.PoolTests.test_single_session_route_closes_prior_partition) ... ok
+test_v10_partition_revocation_and_scope (test_persistent_router.PoolTests.test_v10_partition_revocation_and_scope) ... ok
+test_worker_context_and_same_task_close (test_persistent_router.PoolTests.test_worker_context_and_same_task_close) ... ok
+test_workflow_call_does_not_require_discover_grant (test_persistent_router.PoolTests.test_workflow_call_does_not_require_discover_grant) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.200s
+
+OK

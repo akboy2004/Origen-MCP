@@ -1,0 +1,31 @@
+test_config (test_strict_token_json.StrictJWT.test_config) ... ok
+test_duplicate_claim (test_strict_token_json.StrictJWT.test_duplicate_claim) ... ok
+test_duplicate_header (test_strict_token_json.StrictJWT.test_duplicate_header) ... ok
+test_header (test_strict_token_json.StrictJWT.test_header) ... ok
+test_invalid (test_strict_token_json.StrictJWT.test_invalid) ... ok
+test_malformed (test_strict_token_json.StrictJWT.test_malformed) ... ok
+test_nonfinite_nested (test_strict_token_json.StrictJWT.test_nonfinite_nested) ... ok
+test_revocation (test_strict_token_json.StrictJWT.test_revocation) ... ok
+test_signature (test_strict_token_json.StrictJWT.test_signature) ... ok
+test_signed_valid (test_strict_token_json.StrictJWT.test_signed_valid) ... ok
+test_valid (test_strict_token_json.StrictJWT.test_valid) ... ok
+test_denied_after_revoke (test_auth_assurance.IntrospectionTests.test_denied_after_revoke) ... ok
+test_fresh_access_token_not_fresh_login (test_auth_assurance.IntrospectionTests.test_fresh_access_token_not_fresh_login) ... ok
+test_missing_auth_time (test_auth_assurance.IntrospectionTests.test_missing_auth_time) ... ok
+test_valid (test_auth_assurance.IntrospectionTests.test_valid) ... ok
+test_wrong_assurance (test_auth_assurance.IntrospectionTests.test_wrong_assurance) ... ok
+test_active_recheck (test_auth_assurance.JWTTests.test_active_recheck) ... ok
+test_auth_after_issue (test_auth_assurance.JWTTests.test_auth_after_issue) ... ok
+test_config_rejects_unreviewed (test_auth_assurance.JWTTests.test_config_rejects_unreviewed) ... ok
+test_invalid_time (test_auth_assurance.JWTTests.test_invalid_time) ... ok
+test_managed_integration (test_auth_assurance.JWTTests.test_managed_integration) ... ok
+test_missing_claims (test_auth_assurance.JWTTests.test_missing_claims) ... ok
+test_signature_and_token_type (test_auth_assurance.JWTTests.test_signature_and_token_type) ... ok
+test_stale_refresh_fails (test_auth_assurance.JWTTests.test_stale_refresh_fails) ... ok
+test_valid_and_capped (test_auth_assurance.JWTTests.test_valid_and_capped) ... ok
+test_wrong_acr_or_method (test_auth_assurance.JWTTests.test_wrong_acr_or_method) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.262s
+
+OK

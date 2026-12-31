@@ -1,0 +1,17 @@
+test_cleanup_on_cancel (test_defense_gateway.Tests.test_cleanup_on_cancel) ... ok
+test_default_paused (test_defense_gateway.Tests.test_default_paused) ... ok
+test_global_budget_before_verification (test_defense_gateway.Tests.test_global_budget_before_verification) ... ok
+test_invalid_settings (test_defense_gateway.Tests.test_invalid_settings) ... ok
+test_log_redaction_and_bound (test_defense_gateway.Tests.test_log_redaction_and_bound) ... ok
+test_owner_budget_isolated (test_defense_gateway.Tests.test_owner_budget_isolated) ... ok
+test_owner_concurrency (test_defense_gateway.Tests.test_owner_concurrency) ... ok
+test_pause_during_authorize (test_defense_gateway.Tests.test_pause_during_authorize) ... ok
+test_pause_during_verifier (test_defense_gateway.Tests.test_pause_during_verifier) ... ok
+test_pause_invalidates_active_and_legacy (test_defense_gateway.Tests.test_pause_invalidates_active_and_legacy) ... ok
+test_scope_and_revocation (test_defense_gateway.Tests.test_scope_and_revocation) ... ok
+test_unified_native_result (test_defense_gateway.Tests.test_unified_native_result) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.025s
+
+OK

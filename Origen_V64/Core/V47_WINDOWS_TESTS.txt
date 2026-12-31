@@ -1,0 +1,11 @@
+test_confirmation_required (test_windows_acceptance.WindowsAcceptanceTests.test_confirmation_required) ... ok
+test_denied_vs_missing (test_windows_acceptance.WindowsAcceptanceTests.test_denied_vs_missing) ... ok
+test_fixed_probe_staging (test_windows_acceptance.WindowsAcceptanceTests.test_fixed_probe_staging) ... ok
+test_guest_scratch_and_read (test_windows_acceptance.WindowsAcceptanceTests.test_guest_scratch_and_read) ... ok
+test_modified_input_denied (test_windows_acceptance.WindowsAcceptanceTests.test_modified_input_denied) ... ok
+test_unexpected_write_does_not_modify (test_windows_acceptance.WindowsAcceptanceTests.test_unexpected_write_does_not_modify) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.011s
+
+OK

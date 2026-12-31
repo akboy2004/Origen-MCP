@@ -1,0 +1,19 @@
+test_config_change (test_protocol_extensions.ExtensionsTests.test_config_change) ... ok
+test_cross_task_and_expired_scope (test_protocol_extensions.ExtensionsTests.test_cross_task_and_expired_scope) ... ok
+test_immediate_result_unchanged (test_protocol_extensions.ExtensionsTests.test_immediate_result_unchanged) ... ok
+test_native_task_lifecycle (test_protocol_extensions.ExtensionsTests.test_native_task_lifecycle) ... ok
+test_no_extension_no_call (test_protocol_extensions.ExtensionsTests.test_no_extension_no_call) ... ok
+test_revocation (test_protocol_extensions.ExtensionsTests.test_revocation) ... ok
+test_subscription_denied_before_connection (test_protocol_extensions.ExtensionsTests.test_subscription_denied_before_connection) ... ok
+test_subscription_exact_native (test_protocol_extensions.ExtensionsTests.test_subscription_exact_native) ... ok
+test_subscription_not_honored (test_protocol_extensions.ExtensionsTests.test_subscription_not_honored) ... ok
+test_subscription_revocation (test_protocol_extensions.ExtensionsTests.test_subscription_revocation) ... ok
+test_unauthorized (test_protocol_extensions.ExtensionsTests.test_unauthorized) ... ok
+test_uncertain_call_not_retried (test_protocol_extensions.ExtensionsTests.test_uncertain_call_not_retried) ... ok
+test_unknown_input_and_duplicate (test_protocol_extensions.ExtensionsTests.test_unknown_input_and_duplicate) ... ok
+test_wrong_task_id (test_protocol_extensions.ExtensionsTests.test_wrong_task_id) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.105s
+
+OK

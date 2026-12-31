@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Origen V55 · Blender tests</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;background:#f5f4ee;color:#14292d;font:16px/1.5 system-ui,sans-serif;width:min(1120px,92vw);padding:38px 0 64px}header{display:flex;justify-content:space-between;border-bottom:2px solid;padding-bottom:12px;font-size:.83rem;font-weight:700;letter-spacing:.07em}h1{font-size:clamp(2rem,4.3vw,3.4rem);line-height:1.12;letter-spacing:-.045em;margin:34px 0 14px}h2{font-size:clamp(1.35rem,3vw,2rem);letter-spacing:-.035em;margin:0}p{max-width:76ch;margin:.65rem 0 1.25rem}section{margin-top:38px;border-top:1px solid #a1abaa;padding-top:20px}article{display:grid;gap:14px;grid-template-columns:repeat(3,1fr)}figure{margin:0}img{display:block;width:100%;background:#253a40;border-radius:6px;aspect-ratio:1;object-fit:contain}figcaption{font-size:.9rem;margin-top:8px}strong{color:#076351}small{display:block;margin-top:1em}a{color:#135961}footer{margin-top:44px;font-size:.86rem;border-top:1px solid #a1abaa;padding-top:14px}@media(max-width:600px){article{grid-template-columns:1fr}img{max-height:330px}header{font-size:.71rem}body{padding-top:22px}}
+</style></head><body>
+<header><span>ORIGEN MCP &nbsp; / &nbsp; V55</span><span>BLENDER 4.3.2</span></header>
+<h1>Geometry fit and reversible edits</h1>
+<p>These offline tests used disposable Blender scenes. They demonstrate what the local test system measured. Your own editor and ChatGPT account were outside both tests.</p>
+<section><h2>01 &nbsp; Fitting a roadside bollard</h2>
+<p>A calibrated front view provided the silhouette and two band widths. The fitted model came within <strong>1 mm</strong> of all three target dimensions. Values below show height, diameter and band width in millimetres.</p>
+<article>
+<figure><img src="target.png" alt="Reference, tall post with two white bands"><figcaption>Reference &nbsp; 900 / 160 / 70</figcaption></figure>
+<figure><img src="start.png" alt="Short initial model"><figcaption>Initial &nbsp; 645 / 112 / 38</figcaption></figure>
+<figure><img src="fitted.png" alt="Rebuilt geometry"><figcaption><strong>Fitted &nbsp; 901 / 161 / 71</strong></figcaption></figure>
+</article>
+<p>Mean absolute error on the 0–255 scale fell from 9.1609 to 0.3036 for RGB and from 11.7495 to 0.1748 for the alpha mask. This measurement applies only to the calibrated front view.</p>
+<details><summary>See the angled renders and editable file</summary>
+<article><figure><img src="initial.png" alt="Angled view before fitting"><figcaption>Initial model</figcaption></figure>
+<figure><img src="../V55_Blender.png" alt="Orange model displayed by the MCP sample tool"><figcaption>Fitted model · MCP image sample</figcaption></figure>
+<p><a href="bollard.blend">bollard.blend</a><br>19 editable mesh objects. The saved scene uses the measurement camera. The angled view uses a separate floor and camera setup.</p></article></details>
+</section>
+<section><h2>02 &nbsp; Checking a restore through MCP</h2>
+<p>A local test client requested a 380 mm move and a paint change, then restored the original values. The gateway returned three PNGs. The first and last frames have <strong>identical decoded pixels</strong>.</p>
+<article>
+<figure><img src="capture.png" alt="Orange test post at the center"><figcaption>Original</figcaption></figure>
+<figure><img src="change.png" alt="Blue test post shifted right"><figcaption>Changed</figcaption></figure>
+<figure><img src="restore.png" alt="Orange test post restored to the center"><figcaption><strong>Restored</strong></figcaption></figure>
+</article><small>Blender and the renders were real. A fixed fixture simulated operator approval. Restore used recorded property values for one object. This test did not exercise the editor's Undo command.</small></section>
+<footer>Private local evidence &nbsp; · &nbsp; 28 December 2026 &nbsp; · &nbsp; No live project modified</footer>
+</body></html>

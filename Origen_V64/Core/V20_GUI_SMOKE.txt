@@ -1,0 +1,4 @@
+PASS: actual Tk desktop created on Linux Xvfb; live telemetry displayed.
+CPU: 2.6%
+RAM: 1.2 / 5.8 GiB
+PASS: no automatic MCP probe

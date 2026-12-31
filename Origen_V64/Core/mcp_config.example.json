@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "local-example": {
+      "command": "C:\\REPLACE_WITH_REVIEWED_PATH\\python.exe",
+      "args": ["-m", "REPLACE_WITH_INSTALLED_MCP_MODULE"]
+    },
+    "remote-example": {
+      "type": "streamable-http",
+      "url": "https://example.invalid/mcp",
+      "headers": {"Authorization": "Bearer ${env:ORIGEN_REMOTE_TOKEN}"}
+    }
+  }
+}

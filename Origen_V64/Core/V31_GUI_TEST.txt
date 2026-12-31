@@ -1,0 +1,1 @@
+GUI rendered; actual local metrics and release evidence shown; no process controls or listener.

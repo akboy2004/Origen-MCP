@@ -1,0 +1,25 @@
+{
+  "environment": {
+    "os": "Linux",
+    "python": "3.13.5"
+  },
+  "scope": "Synthetic authorization only; no network, MCP SDK, editor, V1 or real user",
+  "baseline": {
+    "operations": 200,
+    "median_ms": 0.0096,
+    "p95_ms": 0.0217,
+    "max_ms": 0.3606,
+    "total_ms": 2.971
+  },
+  "audited_managed": {
+    "operations": 200,
+    "median_ms": 5.6962,
+    "p95_ms": 13.1147,
+    "max_ms": 20.9089,
+    "total_ms": 1338.809
+  },
+  "audit_records": 604,
+  "audit_verify_ms": 4.435,
+  "audit_bytes": 139264,
+  "public_release_approved": false
+}

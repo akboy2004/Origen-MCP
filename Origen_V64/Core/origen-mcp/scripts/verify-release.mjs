@@ -1,0 +1,4 @@
+import fs from 'node:fs/promises';import assert from 'node:assert/strict';import {VERSION} from '../src/config.mjs';
+const read=async p=>JSON.parse(await fs.readFile(new URL('../'+p,import.meta.url),'utf8'));
+const pkg=await read('package.json'),plugin=await read('plugin.json'),mcp=await read('mcp.json');
+assert.equal(pkg.version,VERSION);assert.equal(plugin.version,VERSION);assert.equal(plugin.name,'origen-mcp');assert.equal(plugin.$schema,'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json');assert.equal(mcp.$schema,'https://agent-plugins.org/schemas/1.0.0/mcp.schema.json');assert.equal(mcp.mcpServers['origen-mcp'].type,'stdio');assert.equal(mcp.mcpServers['origen-mcp'].args[0],'${PLUGIN_ROOT}/src/cli.mjs');await fs.access(new URL('../src/cli.mjs',import.meta.url));assert.ok(pkg.private);console.log('PASS: package, local plugin manifest, entrypoint, versions and private release gate. Host compatibility not tested.');

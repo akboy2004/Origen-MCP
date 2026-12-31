@@ -1,0 +1,24 @@
+test_actual_process_crash (test_durable_tasks.Jobs.test_actual_process_crash) ... ok
+test_cancel_before_dispatch (test_durable_tasks.Jobs.test_cancel_before_dispatch) ... ok
+test_capacity_and_remove (test_durable_tasks.Jobs.test_capacity_and_remove) ... ok
+test_changed_review (test_durable_tasks.Jobs.test_changed_review) ... ok
+test_crash_recovery_no_replay (test_durable_tasks.Jobs.test_crash_recovery_no_replay) ... ok
+test_duplicate_manager (test_durable_tasks.Jobs.test_duplicate_manager) ... ok
+test_error_no_replay (test_durable_tasks.Jobs.test_error_no_replay) ... ok
+test_expired (test_durable_tasks.Jobs.test_expired) ... ok
+test_invalid_id (test_durable_tasks.Jobs.test_invalid_id) ... ok
+test_list_scoped (test_durable_tasks.Jobs.test_list_scoped) ... ok
+test_mutation_after_submit (test_durable_tasks.Jobs.test_mutation_after_submit) ... ok
+test_native_and_reopen (test_durable_tasks.Jobs.test_native_and_reopen) ... ok
+test_oversized_no_truncation (test_durable_tasks.Jobs.test_oversized_no_truncation) ... ok
+test_progress_and_cancel (test_durable_tasks.Jobs.test_progress_and_cancel) ... ok
+test_revocation (test_durable_tasks.Jobs.test_revocation) ... ok
+test_revoked_and_reenabled_before_run (test_durable_tasks.Jobs.test_revoked_and_reenabled_before_run) ... ok
+test_scope_reduction (test_durable_tasks.Jobs.test_scope_reduction) ... ok
+test_tamper_and_wrong_key (test_durable_tasks.Jobs.test_tamper_and_wrong_key) ... ok
+test_wrong_owner (test_durable_tasks.Jobs.test_wrong_owner) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 1.217s
+
+OK

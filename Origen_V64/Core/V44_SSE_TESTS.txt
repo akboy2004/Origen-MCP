@@ -1,0 +1,27 @@
+test_bad_binding (test_local_sse.SSETests.test_bad_binding) ... ok
+test_invalid_assurance_no_connect (test_local_sse.SSETests.test_invalid_assurance_no_connect) ... ok
+test_local_revoke (test_local_sse.SSETests.test_local_revoke) ... ok
+test_native (test_local_sse.SSETests.test_native) ... ok
+test_no_plain_callback (test_local_sse.SSETests.test_no_plain_callback) ... ok
+test_paused (test_local_sse.SSETests.test_paused) ... ok
+test_provider_policy_removed (test_local_sse.SSETests.test_provider_policy_removed) ... ok
+test_revocation_during_call (test_local_sse.SSETests.test_revocation_during_call) ... ok
+test_sse_actual_tcp (test_local_sse.SSETests.test_sse_actual_tcp) ... /opt/pyvenv/lib/python3.13/site-packages/websockets/legacy/__init__.py:6: DeprecationWarning: websockets.legacy is deprecated; see https://websockets.readthedocs.io/en/stable/howto/upgrade.html for upgrade instructions
+  warnings.warn(  # deprecated in 14.0 - 2024-11-09
+/opt/pyvenv/lib/python3.13/site-packages/uvicorn/protocols/websockets/websockets_impl.py:17: DeprecationWarning: websockets.server.WebSocketServerProtocol is deprecated
+  from websockets.server import WebSocketServerProtocol
+ok
+test_sse_expired_after_execution (test_local_sse.SSETests.test_sse_expired_after_execution) ... ok
+test_sse_native_and_line_injection (test_local_sse.SSETests.test_sse_native_and_line_injection) ... ok
+test_sse_no_resume_or_get (test_local_sse.SSETests.test_sse_no_resume_or_get) ... ok
+test_sse_oversized_no_partial (test_local_sse.SSETests.test_sse_oversized_no_partial) ... ok
+test_sse_requires_session_mode (test_local_sse.SSETests.test_sse_requires_session_mode) ... ok
+test_sse_revoked_during_header_send (test_local_sse.SSETests.test_sse_revoked_during_header_send) ... ok
+test_sse_transport_failure_no_second_response (test_local_sse.SSETests.test_sse_transport_failure_no_second_response) ... ok
+test_sse_unauthorized_no_open (test_local_sse.SSETests.test_sse_unauthorized_no_open) ... ok
+test_unassured_provider (test_local_sse.SSETests.test_unassured_provider) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 1.002s
+
+OK

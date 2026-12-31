@@ -1,0 +1,62 @@
+Origen MCP Non-Commercial License 1.0
+
+Copyright (c) 2026 Origen Technologies. All rights reserved except as
+granted below.
+
+1. Scope
+
+This license covers the original Origen MCP software, documentation,
+website and examples distributed with this notice ("the Work"). It covers
+only rights the copyright holder can grant. By using rights under this
+license, you agree to these conditions.
+
+2. Permission
+
+You may read, download, clone, run, study and modify the Work worldwide,
+without a license fee, for non-commercial purposes. You may share original
+or modified copies for the same purposes under this license. Personal
+projects, classroom learning, independent non-commercial research and
+non-commercial demonstrations are permitted. Competition organizers and
+judges may copy, run, evaluate and demonstrate the submitted project for
+the purpose of judging and reporting on the competition, including a
+sponsored competition.
+
+3. Commercial use
+
+A commercial purpose is use primarily intended to obtain a commercial
+advantage or monetary compensation. Examples include selling the Work,
+offering it as part of a paid service, using it to deliver paid client
+work, or integrating it into a business's commercial product or internal
+production operations. You need separate written permission from the
+copyright holder before any such use. Public access alone grants no
+commercial rights.
+
+4. Copies and changes
+
+Keep the copyright, license and attribution notices with copies and
+substantial portions of the Work. Include this license with redistributed
+copies and identify material changes you make. Do not suggest endorsement
+by the author or an integration provider. This license does not grant
+trademark rights.
+
+5. Independent components
+
+Separate licenses remain in force. In particular, the nested gateway in
+Origen_V64/Core/origen-mcp (Core/origen-mcp in the desktop package)
+retains its MIT license. The website's fonts, icons and other separately
+licensed materials retain their own terms. See the accompanying notices.
+Nothing here restricts rights granted by those licenses, previous lawful
+licenses, or applicable law. Connected servers, models and services have
+their own terms. You retain your rights in your own project files.
+
+6. Termination and disclaimer
+
+Your permissions under this license end if you breach its conditions.
+To the extent permitted by law, the Work is provided "as is", without
+warranty of any kind, including merchantability, fitness for a particular
+purpose or non-infringement. The authors and copyright holders are not
+liable for claims or damages arising from use of the Work.
+
+For commercial permission, contact the project owner through the
+Origen MCP repository at https://github.com/akboy2004/Origen-MCP.
+Keep personal or confidential information out of public issues.

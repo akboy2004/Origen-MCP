@@ -1,0 +1,31 @@
+test_audit_failure_alert (test_v37_connectivity.AlertTests.test_audit_failure_alert) ... ok
+test_critical_connectivity_pauses_active_handle (test_v37_connectivity.AlertTests.test_critical_connectivity_pauses_active_handle) ... ok
+test_denial_alert_without_account_lockout (test_v37_connectivity.AlertTests.test_denial_alert_without_account_lockout) ... ok
+test_no_raw_identity_in_alert (test_v37_connectivity.AlertTests.test_no_raw_identity_in_alert) ... ok
+test_outage_does_not_pause (test_v37_connectivity.AlertTests.test_outage_does_not_pause) ... ok
+test_all_down (test_v37_connectivity.ConnectivityTests.test_all_down) ... ok
+test_duplicate_endpoint (test_v37_connectivity.ConnectivityTests.test_duplicate_endpoint) ... ok
+test_exact_urls (test_v37_connectivity.ConnectivityTests.test_exact_urls) ... ok
+test_failover_hysteresis_and_fresh_auth (test_v37_connectivity.ConnectivityTests.test_failover_hysteresis_and_fresh_auth) ... ok
+test_gate_exception (test_v37_connectivity.ConnectivityTests.test_gate_exception) ... ok
+test_gate_rechecked_after_probe (test_v37_connectivity.ConnectivityTests.test_gate_rechecked_after_probe) ... ok
+test_invalid_probe_result (test_v37_connectivity.ConnectivityTests.test_invalid_probe_result) ... ok
+test_probe_redirect_and_anonymous_success_rejected (test_v37_connectivity.ConnectivityTests.test_probe_redirect_and_anonymous_success_rejected) ... ok
+test_probe_sends_no_real_credentials (test_v37_connectivity.ConnectivityTests.test_probe_sends_no_real_credentials) ... ok
+test_probe_tls_failure_vs_outage (test_v37_connectivity.ConnectivityTests.test_probe_tls_failure_vs_outage) ... ok
+test_reject_temporary_private_and_wrong_audience (test_v37_connectivity.ConnectivityTests.test_reject_temporary_private_and_wrong_audience) ... ok
+test_revoked_gate_even_throttled (test_v37_connectivity.ConnectivityTests.test_revoked_gate_even_throttled) ... ok
+test_security_fault_no_fallback (test_v37_connectivity.ConnectivityTests.test_security_fault_no_fallback) ... ok
+test_throttle (test_v37_connectivity.ConnectivityTests.test_throttle) ... ok
+test_changed_credentials_stop_owned (test_v37_connectivity.ConnectorTests.test_changed_credentials_stop_owned) ... ok
+test_clean_exit_no_restart (test_v37_connectivity.ConnectorTests.test_clean_exit_no_restart) ... ok
+test_gate_revocation_stops_owned (test_v37_connectivity.ConnectorTests.test_gate_revocation_stops_owned) ... ok
+test_no_shell_or_credential_in_args (test_v37_connectivity.ConnectorTests.test_no_shell_or_credential_in_args) ... ok
+test_owned_restart_and_budget (test_v37_connectivity.ConnectorTests.test_owned_restart_and_budget) ... ok
+test_real_local_subprocess_restarts_without_network (test_v37_connectivity.ConnectorTests.test_real_local_subprocess_restarts_without_network) ... ok
+test_requires_confirmation_and_review (test_v37_connectivity.ConnectorTests.test_requires_confirmation_and_review) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 2.483s
+
+OK

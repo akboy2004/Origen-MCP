@@ -1,0 +1,24 @@
+test_app_changed (test_secure_interactions.Tests.test_app_changed) ... ok
+test_app_exact (test_secure_interactions.Tests.test_app_exact) ... ok
+test_app_external_permission (test_secure_interactions.Tests.test_app_external_permission) ... ok
+test_app_identity_switch (test_secure_interactions.Tests.test_app_identity_switch) ... ok
+test_app_resource_changed_at_consent (test_secure_interactions.Tests.test_app_resource_changed_at_consent) ... ok
+test_app_revocation (test_secure_interactions.Tests.test_app_revocation) ... ok
+test_callback_consent_denied (test_secure_interactions.Tests.test_callback_consent_denied) ... ok
+test_form_changed (test_secure_interactions.Tests.test_form_changed) ... ok
+test_free_text_even_if_pinned (test_secure_interactions.Tests.test_free_text_even_if_pinned) ... ok
+test_mutated_during_consent (test_secure_interactions.Tests.test_mutated_during_consent) ... ok
+test_no_negotiation (test_secure_interactions.Tests.test_no_negotiation) ... ok
+test_response_injection (test_secure_interactions.Tests.test_response_injection) ... ok
+test_reviewed_form_and_native_result (test_secure_interactions.Tests.test_reviewed_form_and_native_result) ... ok
+test_revoked_during_consent (test_secure_interactions.Tests.test_revoked_during_consent) ... ok
+test_sampling_budget (test_secure_interactions.Tests.test_sampling_budget) ... ok
+test_sampling_external_context (test_secure_interactions.Tests.test_sampling_external_context) ... ok
+test_sampling_native (test_secure_interactions.Tests.test_sampling_native) ... ok
+test_sampling_tools (test_secure_interactions.Tests.test_sampling_tools) ... ok
+test_url_mode (test_secure_interactions.Tests.test_url_mode) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.128s
+
+OK

@@ -1,0 +1,6 @@
+Supervisor refused or failed; check local config, entry integrity, port and lock. No existing server was intentionally stopped.
+/opt/pyvenv/lib/python3.13/site-packages/websockets/legacy/__init__.py:6: DeprecationWarning: websockets.legacy is deprecated; see https://websockets.readthedocs.io/en/stable/howto/upgrade.html for upgrade instructions
+  warnings.warn(  # deprecated in 14.0 - 2024-11-09
+/opt/pyvenv/lib/python3.13/site-packages/uvicorn/protocols/websockets/websockets_impl.py:17: DeprecationWarning: websockets.server.WebSocketServerProtocol is deprecated
+  from websockets.server import WebSocketServerProtocol
+Executing <Task finished name='Task-1721' coro=<ResourceWireTests.test_wire_resources_and_prompts() done, defined at [historical build]/v47/test_loopback_mcp_http.py:113> result=None created at /usr/lib/python3.13/asyncio/runners.py:100> took 0.265 seconds

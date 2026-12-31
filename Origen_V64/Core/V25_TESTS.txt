@@ -1,0 +1,12 @@
+test_config (test_oauth_access_verifier.TestJWT.test_config) ... ok
+test_header (test_oauth_access_verifier.TestJWT.test_header) ... ok
+test_invalid (test_oauth_access_verifier.TestJWT.test_invalid) ... ok
+test_malformed (test_oauth_access_verifier.TestJWT.test_malformed) ... ok
+test_revocation (test_oauth_access_verifier.TestJWT.test_revocation) ... ok
+test_signature (test_oauth_access_verifier.TestJWT.test_signature) ... ok
+test_valid (test_oauth_access_verifier.TestJWT.test_valid) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.219s
+
+OK

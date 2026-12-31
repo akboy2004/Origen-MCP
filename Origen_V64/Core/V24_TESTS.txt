@@ -1,0 +1,25 @@
+test_advertise (test_remote_callbacks.Tests.test_advertise) ... ok
+test_cancel_cleanup (test_remote_callbacks.Tests.test_cancel_cleanup) ... ok
+test_concurrent_budget (test_remote_callbacks.Tests.test_concurrent_budget) ... ok
+test_inactive (test_remote_callbacks.Tests.test_inactive) ... ok
+test_isolation (test_remote_callbacks.Tests.test_isolation) ... ok
+test_native (test_remote_callbacks.Tests.test_native) ... ok
+test_no_auth (test_remote_callbacks.Tests.test_no_auth) ... ok
+test_no_consent (test_remote_callbacks.Tests.test_no_consent) ... ok
+test_one_use (test_remote_callbacks.Tests.test_one_use) ... ok
+test_revoke_after_consent (test_remote_callbacks.Tests.test_revoke_after_consent) ... ok
+test_revoke_after_result (test_remote_callbacks.Tests.test_revoke_after_result) ... ok
+test_unknown (test_remote_callbacks.Tests.test_unknown) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.015s
+
+OK
+test_config_change (test_interactive_gateway.Tests.test_config_change) ... ok
+test_denied (test_interactive_gateway.Tests.test_denied) ... ok
+test_native (test_interactive_gateway.Tests.test_native) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.021s
+
+OK

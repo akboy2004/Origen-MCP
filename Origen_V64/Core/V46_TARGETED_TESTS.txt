@@ -1,0 +1,22 @@
+test_actual_sdk_http_progress (test_v46_integration.StrictIntegration.test_actual_sdk_http_progress) ... Executing <Task pending name='Task-2' coro=<StrictIntegration.test_actual_sdk_http_progress() running at <staging-dir>/test_v46_integration.py:158> wait_for=<Future pending cb=[Task.task_wakeup()] created at <python-stdlib>/asyncio/base_events.py:448> cb=[_run_until_complete_cb() at <python-stdlib>/asyncio/base_events.py:181] created at <python-stdlib>/asyncio/runners.py:100> took 0.261 seconds
+<python-stdlib>/contextlib.py:105: DeprecationWarning: Use `streamable_http_client` instead.
+  self.gen = func(*args, **kwds)
+ok
+test_app_forged_callback (test_v46_integration.StrictIntegration.test_app_forged_callback) ... ok
+test_app_pause_resume_during_consent (test_v46_integration.StrictIntegration.test_app_pause_resume_during_consent) ... ok
+test_app_provider_revokes (test_v46_integration.StrictIntegration.test_app_provider_revokes) ... ok
+test_foreign_owner_blocked_before_connect (test_v46_integration.StrictIntegration.test_foreign_owner_blocked_before_connect) ... ok
+test_grouped_denial_preserved (test_v46_integration.StrictIntegration.test_grouped_denial_preserved) ... ok
+test_grouped_mixed_failure_not_retried (test_v46_integration.StrictIntegration.test_grouped_mixed_failure_not_retried) ... ok
+test_pinned_credential_cannot_survive_epoch (test_v46_integration.StrictIntegration.test_pinned_credential_cannot_survive_epoch) ... ok
+test_poll_and_mutate_refreshed_token (test_v46_integration.StrictIntegration.test_poll_and_mutate_refreshed_token) ... ok
+test_revoked_task_before_connect (test_v46_integration.StrictIntegration.test_revoked_task_before_connect) ... ok
+test_sdk_actual_reverse_consent_denied (test_v46_integration.StrictIntegration.test_sdk_actual_reverse_consent_denied) ... ok
+test_sdk_actual_reverse_revocation (test_v46_integration.StrictIntegration.test_sdk_actual_reverse_revocation) ... ok
+test_sdk_actual_reverse_sampling_and_form (test_v46_integration.StrictIntegration.test_sdk_actual_reverse_sampling_and_form) ... ok
+test_strict_app_native (test_v46_integration.StrictIntegration.test_strict_app_native) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.911s
+
+OK

@@ -1,0 +1,12 @@
+Actual Linux fixture probe as non-privileged nobody account
+uid=65534(nobody) gid=65534(nogroup) groups=65534(nogroup)
+{
+  "checks": {
+    "allowed_read": "allowed",
+    "allowed_write_open": "allowed",
+    "protected_read": "denied",
+    "protected_write_open": "denied"
+  },
+  "fixture_pass": true,
+  "scope": "synthetic fixture file open only; not proof of sandbox or complete ACL enforcement"
+}

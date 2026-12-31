@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connect Origen MCP V64 · Installation &amp; editor guide</title>
+  <meta name="description" content="Connect ChatGPT, Claude Desktop, a cloud API or another MCP client to your tools. Follow Windows and Linux commands and review your first request in Studio.">
+  <link rel="icon" href="assets/brand.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="connect.css">
+  <script src="theme.js"></script>
+  <script defer src="connect.js"></script>
+</head>
+<body>
+<a class="skip" href="#install">Skip to installation</a>
+<header><div class="wrap top">
+  <a class="brand" href="index.html#overview"><svg aria-hidden="true" viewBox="0 0 60 66" stroke="none" fill="currentColor">
+    <path id="facet" d="M29 1.5 3 16.5l11.5 6.4L29 14.5Z"/>
+    <use href="#facet" transform="rotate(60 30 33)"/><use href="#facet" transform="rotate(120 30 33)"/>
+    <use href="#facet" transform="rotate(180 30 33)"/><use href="#facet" transform="rotate(240 30 33)"/><use href="#facet" transform="rotate(300 30 33)"/>
+    <path fill="#ff5a00" d="m30 22 10 5.5v11L30 44l-10-5.5v-11Z"/>
+  </svg>Origen MCP</a>
+  <div class="utilities">
+    <a class="repo" href="https://github.com/akboy2004/Origen-MCP" target="_blank" rel="noopener">GitHub ↗</a>
+    <button class="theme" aria-label="Switch theme"><svg class="sun" viewBox="0 0 32 32"><circle cx="16" cy="16" r="8"/><path d="M16 1v4m0 22v4M1 16h4m22 0h4M5 5l3 3m16 16 3 3M5 27l3-3M24 8l3-3"/></svg><svg class="moon" viewBox="0 0 32 32"><path d="M27 20A12 12 0 0 1 12 5a12 12 0 1 0 15 15Z"/></svg></button>
+    <a class="btn header-download" href="download/Origen_MCP_V64.zip" download>↓ Download V64</a>
+  </div>
+</div></header>
+<main class="wrap">
+  <div class="intro">
+    <a class="kicker" href="index.html#docs">V64 &nbsp;/&nbsp; Docs &nbsp;/&nbsp; Connection guide</a>
+    <h1>Connect your tools<span>.</span></h1>
+    <p>Start with the full download. Connect each MCP server once, then use your preferred chat to find tools and review one action at a time.</p>
+    <nav class="routes" aria-label="Common connection guides">
+      <a href="#install">First setup</a><a href="#github">GitHub link</a><a href="#paste">Web chat</a><a href="#direct">Direct ChatGPT</a><a href="#cloudflare">Cloudflare</a><a href="#claude">Claude Desktop</a><a href="#api">Cloud API</a><a href="#clients">Other clients</a>
+    </nav>
+  </div>
+  <div class="manual">
+    <aside>
+      <div class="switch" role="group" aria-label="Operating system">
+        <button id="windows" aria-pressed="true">Windows</button><button id="linux" aria-pressed="false">Linux</button>
+      </div>
+      <div id="chapters" aria-label="Guide contents" role="navigation"></div>
+      <label class="choose">Jump to a step <select id="jump" aria-label="Jump to a step"></select></label>
+    </aside>
+    <div class="instructions">
+      <section id="install">
+        <h2>Download &amp; verify</h2>
+        <p>Use an up-to-date Node.js 24 LTS installation on your PC. Choose Windows for PowerShell commands or Linux for Terminal. Run one command at a time. Origen can run without Codex. Read the <a href="license.txt">non-commercial license</a> before you start.</p>
+        <div class="get"><a class="btn main" href="download/Origen_MCP_V64.zip" download>↓ Download V64</a><a href="https://nodejs.org/en/download" target="_blank" rel="noopener">Get Node.js ↗</a></div>
+        <p>Save the ZIP as <b>Origen_MCP_V64.zip</b> in a new private folder. Open a terminal in that folder. Run these commands individually to check your runtime and the archive.</p>
+        <pre data-cmd>node --version</pre>
+        <pre data-cmd data-linux="sha256sum Origen_MCP_V64.zip">Get-FileHash -Algorithm SHA256 .\Origen_MCP_V64.zip</pre>
+        <p>Compare the SHA-256 below with your result and a trusted copy. Uppercase and lowercase are equivalent. Stop on a mismatch.</p>
+        <pre data-kind="Expected SHA-256">8747f6e06234bde158c8acdbfe38981272278c325d57a16c2890aefc926845d1</pre>
+        <p class="hint">Native Windows acceptance is pending. The optional OrigenConnect.exe is unsigned. Keep OS protections enabled. Start in a disposable account.</p>
+        <h3>Extract the whole folder</h3>
+        <p>Use a fresh destination. Run the remaining commands from Origen_V64, the folder containing CONNECT.cmd and Core.</p>
+        <pre data-cmd data-linux="unzip -n Origen_MCP_V64.zip">Expand-Archive -LiteralPath .\Origen_MCP_V64.zip -DestinationPath .</pre>
+        <pre data-cmd data-linux="cd Origen_V64">Set-Location .\Origen_V64</pre>
+        <pre data-run="check">CHECK</pre>
+        <p class="result">Look for 660 verified entries, eight protocol checks, a successful local ping and PNG check, and 26 tools. Zero paired editors is expected on a fresh setup.</p>
+      </section>
+      <section id="hub">
+        <h2>Connect an MCP server</h2>
+        <p>Connect each trusted server once. All its compatible tools become available to ChatGPT and other MCP clients. Adding another server keeps your existing AI connection.</p>
+        <p class="hint">Use a <a href="#github">GitHub repository</a> to request installation of a supported server. Use a <a href="#address">server address or command</a> for a running HTTP service or a program already installed on your PC.</p>
+        <h3 id="github">Connect from a GitHub link</h3>
+        <p>A repository contains source files. Only a compatible MCP server can provide tools. To work on an ordinary code repository, connect a trusted GitHub or filesystem MCP and grant only the project access it needs.</p>
+        <p>If Origen is already connected to ChatGPT, refresh its tools after updating. Replace OWNER/REPO and the task below. For a first connection, follow <a href="#direct">direct ChatGPT setup</a> or use <a href="#paste">manual web chat</a>.</p>
+        <pre data-kind="Prompt">Use Origen MCP. Connect https://github.com/OWNER/REPO with origen_github_connect. My task is to convert 3 metres to feet. Wait for my approval. After I share the connection result, collect it once and use origen_find_tools on that server to propose the next action.</pre>
+        <p>In local Studio, choose <b>Review GitHub package</b>. Verify the source and release before choosing <b>Install &amp; connect</b>. The server and its dependencies run with your OS permissions. Check the tool count and choose <b>Share result</b>. Review the actual tool call separately.</p>
+        <p>For manual web chat, run this command and open the private link. Enter your task and one repository URL. Choose Request GitHub connection. After sharing, choose Check result and Continue original task. Copy prompts and paste chat replies by hand.</p>
+        <pre data-cmd data-linux="node origen.mjs chat">.\ORIGEN.cmd chat</pre>
+        <details><summary>Supported repositories and V64 Continue upgrade</summary>
+          <p>Use a public repository with one supported stdio server at its root. Origen accepts a matching npm release with one JS entry (npm 11.16+), a PyPI wheel with one console script (Python 3.12), or a standalone server.mjs with an Origen manifest. Check GITHUB_CONNECT.md in the ZIP. For Docker, credentials or a custom build, configure a trusted server manually below.</p>
+          <p>Only for the previous V64 Continue build. Close Studio and its clients, extract the new archive, run this inside the new Origen_V64 directory and confirm with UPGRADE. A fresh install can skip this step.</p>
+          <pre data-cmd data-linux="node origen.mjs upgrade">.\ORIGEN.cmd upgrade</pre>
+        </details>
+        <p class="result">Once connected, ask your AI to find tools by the saved server name. If the conversation stopped during approval, use the prompt below. You only need to install a particular server once.</p>
+        <pre data-kind="Continue the same task">Check my existing Origen ticket. If I shared the result, collect it once. Use the connected server for the original task, and show the proposed action before requesting it. Do not reinstall or repeat a pending action.</pre>
+        <h3 id="address">Connect by server address or program</h3>
+        <p>Use this for servers with a custom build, credentials, Docker or a private repository. Complete the publisher’s installation steps first. For an HTTP server, keep the service running. Origen starts a local stdio program as needed.</p>
+        <pre data-run="hub">HUB</pre>
+        <h3>1. Give the server a name</h3>
+        <p>Enter A and a unique alias like design. Paste the service’s Streamable HTTP MCP URL. Start local HTTP services first. Replace these examples with the address or program from your provider.</p>
+        <pre data-kind="Example · local HTTP">http://127.0.0.1:3456/mcp</pre>
+        <p>For a bearer token, set a HUB_ environment variable in your local secret manager. Supply its name only. Use apiKeyEnv for an API key header.</p>
+        <pre data-kind="Example · private HTTPS">{"url":"https://example.invalid/mcp","tokenEnv":"HUB_DESIGN"}</pre>
+        <p>For stdio, enter the absolute path to a trusted executable followed by its arguments as a JSON array. You can also paste one server object. Discovery launches that program under your OS account.</p>
+        <pre data-kind="Example · stdio" data-linux='{"command":"/usr/bin/node","args":["/opt/design/server.mjs"]}'>{"command":"C:/Program Files/nodejs/node.exe","args":["C:/MCP/design/server.mjs"]}</pre>
+        <h3>2. Confirm once</h3>
+        <p>Verify the address and publisher, then type CONNECT. Origen reports the compatible and skipped counts. Repeat for other servers. Use L to inspect tools or R and REMOVE to disconnect. There is no tool picker.</p>
+        <h3>3. Ask your AI</h3>
+        <p>Follow the ChatGPT setup below or use the <a href="#clients">other client settings</a> and keep Studio open. Describe your task in your own words. The agent can search by server and tool name.</p>
+        <pre data-kind="Prompt">Use origen_find_tools to find a tool that matches my task. Check the server, route and input schema. Explain what you will send. Wait for my request before using origen_request_tool.</pre>
+        <p>Inspect the server, tool and arguments in Studio. Approve and run can execute immediately. Inspect the response before pressing Share result. Your agent can check origen_studio_status and use origen_studio_collect once. Check uncertain outcomes manually.</p>
+        <details><summary>Compatibility and updates</summary>
+          <p>The Hub can store up to 50 servers and 1,500 tools per server, subject to size and schema limits. When a server’s executable or catalog changes, verify the update and reconnect that server with R then A. Other connections stay in place.</p>
+          <p>Downstream interactive OAuth, legacy SSE and raw sockets are unsupported. Review text and small structured results. Unsupported schemas and binary blocks can be omitted. CHATGPT.md covers limits and troubleshooting.</p>
+        </details>
+      </section>
+      <section id="chatgpt">
+        <h2>Connect your AI</h2>
+        <p>Keep your PC on and use one Studio session at a time. Pick how you want to talk to Origen. You can switch clients later without adding each MCP server again.</p>
+        <div class="switch methods" aria-label="Choose a connection method" role="group">
+          <button data-method="paste" aria-pressed="true">Web chat</button>
+          <button data-method="direct" aria-pressed="false">ChatGPT MCP</button>
+          <button data-method="cloudflare" aria-pressed="false">Cloudflare</button>
+          <button data-method="claude" aria-pressed="false">Claude Desktop</button>
+          <button data-method="api" aria-pressed="false">Cloud API</button>
+        </div>
+        <div id="paste">
+          <h3>ChatGPT, Claude or Gemini in a browser</h3>
+          <p>Start here if you have an ordinary chat account. You copy messages between chat and Origen. The AI suggests a tool and Origen runs the approved call locally. You can use this path without Codex, an API key or a tunnel. Provider and tool limits still apply.</p>
+          <h4>1. Connect your first server</h4>
+          <p>Skip this for a saved server, a <a href="#github">GitHub installation</a> or a <a href="#editor">native editor</a>. Otherwise run the command, enter <b>A</b>, a short name and your MCP address or program. Check the source and confirm with <b>CONNECT</b>. See <a href="#address">examples</a>.</p>
+          <pre data-cmd data-linux="node origen.mjs connect">.\ORIGEN.cmd connect</pre>
+          <h4>2. Start the web chat helper</h4>
+          <pre data-cmd data-linux="node origen.mjs chat">.\ORIGEN.cmd chat</pre>
+          <p>Open the private link from your terminal on this PC. Enter one task. Choose <b>Prepare prompt</b> and review the tool details included in the text.</p>
+          <pre data-kind="Example task">Find the tools that can inspect my project. List what they can read. Wait before requesting any changes.</pre>
+          <h4>3. Exchange one message at a time</h4>
+          <p>Choose <b>Copy for chat</b> and paste the prepared prompt into your AI chat. Copy the single JSON reply into the helper and submit it. A search produces another prompt with matching tools. Send it back to the chat for the next step. If the reply contains commentary, ask for only the requested JSON with the same turn ID.</p>
+          <h4>4. Review before running</h4>
+          <p>When a request is pending, open Studio from the helper. Match the request ID, server, tool and arguments. <b>Approve and run</b> can execute immediately. For a native editor plan, approve it and apply it inside the editor. Check the result, choose <b>Share result</b> and then <b>Check result</b> in the helper. Remove private details before copying text to your chat.</p>
+          <p class="result"><b>After a restart</b> &nbsp; Start any separate HTTP servers you use, then run the chat command from step 2. Open the newly printed link. The saved catalog stays on the same OS account.</p>
+        </div>
+        <div id="direct" hidden>
+          <h3>Direct ChatGPT through a private tunnel</h3>
+          <p>Use this path only if your ChatGPT workspace offers a custom MCP server through a tunnel. Account permissions and provider charges vary. If the option is missing, try <a href="#paste">manual web chat</a>.</p>
+          <h4>1. Create a tunnel in your workspace</h4>
+          <div class="refs"><a href="https://platform.openai.com/settings/organization/tunnels" target="_blank" rel="noopener">OpenAI tunnels ↗</a> <a href="https://github.com/openai/tunnel-client/releases/latest" target="_blank" rel="noopener">Tunnel client ↗</a> <a href="https://developers.openai.com/api/docs/guides/secure-mcp-tunnels" target="_blank" rel="noopener">Setup reference ↗</a></div>
+          <p>Choose the organization for your ChatGPT workspace. Create a private tunnel and keep its ID. Install the official tunnel-client on your PATH. Supply its restricted runtime key through your local secret manager as <code>CONTROL_PLANE_API_KEY</code> whenever you launch Origen. Never paste a key into chat.</p>
+          <pre data-cmd>tunnel-client help quickstart</pre>
+          <h4>2. Pair this PC once</h4>
+          <pre data-run="link">LINK_CHATGPT</pre>
+          <p>Verify the executable location and fingerprint, enter the tunnel ID and type <b>LINK</b>. Origen creates the origen64 profile, runs a check and starts Studio. Use <b>EXISTING</b> only for a verified profile already on this PC. Open the private link, choose <b>Direct · Secure MCP Tunnel</b>, then <b>Connect</b>. Keep the terminal running.</p>
+          <h4>3. Add Origen to ChatGPT</h4>
+          <p>In <a href="https://chatgpt.com/plugins" target="_blank" rel="noopener">ChatGPT Plugins</a>, look for <b>+ → Add custom MCP server → Tunnel</b>. Choose the matching tunnel, review the permissions and save the private app as Origen. Enable it in a new conversation. Menu names and availability depend on your account.</p>
+          <pre data-kind="Test in ChatGPT">Use Origen. Call origen_ping, then origen_find_tools with {}. List connected servers and tool counts. Do not request an action yet.</pre>
+          <p class="result">Expect enabled to be true. An empty catalog is normal until you <a href="#hub">add a server</a>. If tools are missing after an update, refresh Origen in the client.</p>
+          <h4>4. Start a later session</h4>
+          <pre data-run="chatgpt">CHATGPT</pre>
+          <p>The launcher uses the saved profile. A rotated key, changed client program or expired sign-in may require a fresh check. To diagnose a stopped profile, close duplicate clients and run the official check.</p>
+          <pre data-cmd>tunnel-client doctor --profile origen64 --explain</pre>
+        </div>
+        <div id="cloudflare" hidden>
+          <h3>ChatGPT with a fixed Cloudflare address</h3>
+          <p>For experienced owners with a custom OAuth MCP client. A Worker gives you a stable HTTPS address while its hostname and service binding stay configured. A temporary trycloudflare.com URL changes when you restart it. This path requires a Cloudflare account, Workers VPC access, a GitHub OAuth app and Python 3.12. Check pricing and account eligibility first.</p>
+          <p class="hint"><b>Experimental.</b> Live provider sign-in is unverified. The current owner approval lasts seven days and renewal for the same expired client has a known issue. Use <a href="#paste">manual web chat</a> if you need to continue. Preserve your existing registry.</p>
+          <h4>1. Route only the owner service</h4>
+          <p>Follow the <a href="https://developers.cloudflare.com/workers-vpc/get-started/" target="_blank" rel="noopener">Workers VPC instructions</a>. Create a dedicated tunnel and HTTP service. Set the service address to <b>127.0.0.1</b> and the HTTP port to <b>8767</b>. Copy its VPC Service ID. Install cloudflared on this PC and run the connector as a service. Keep Studio off the public network.</p>
+          <details><summary>Start the connector with Origen instead</summary><p>Before setup, supply <code>ORIGEN_CLOUDFLARED</code> with the absolute verified executable path and <code>ORIGEN_TUNNEL_FILE</code> with the absolute path to its private tunnel token file. Use a cloudflared version supporting token files. Keep these outside the project. Run only one connector for this profile.</p></details>
+          <h4>2. Set up the owner identity</h4>
+          <p>Choose a new Worker hostname in your account. Register a dedicated <a href="https://github.com/settings/developers" target="_blank" rel="noopener">GitHub OAuth app</a>. Use your Worker origin for its homepage and append /auth/callback for the callback URL. Replace YOUR-SUBDOMAIN in these examples.</p>
+          <pre data-kind="Homepage">https://origen.YOUR-SUBDOMAIN.workers.dev</pre>
+          <pre data-kind="OAuth callback">https://origen.YOUR-SUBDOMAIN.workers.dev/auth/callback</pre>
+          <p>Have your private secret manager supply these values to the launcher. Keep them out of the Worker code, repository and command history.</p>
+          <dl class="settings-list">
+            <dt>ORIGEN_GITHUB_CLIENT_ID and ORIGEN_GITHUB_CLIENT_SECRET</dt><dd>The dedicated OAuth application's ID and secret.</dd>
+            <dt>ORIGEN_ALLOWED_USER and ORIGEN_ALLOWED_USER_ID</dt><dd>Your GitHub login and numeric account ID.</dd>
+            <dt>ORIGEN_AUDIT_KEY</dt><dd>A separate, securely generated 32-byte key encoded as 64 hexadecimal characters. Preserve this key for later sessions.</dd>
+          </dl>
+          <h4>3. Prepare and deploy once</h4>
+          <pre data-cmd data-linux="node origen.mjs setup-cloud">.\ORIGEN.cmd setup-cloud</pre>
+          <p>Enter the hostname without https or a path, then the VPC Service ID. For a fresh owner profile, confirm <b>INSTALL</b> to create the Python environment, <b>PACKAGES</b> for pinned dependencies and <b>INIT</b> for a new registry. Review the Worker name and binding. Type <b>DEPLOY</b> only when ready to publish its sign-in and MCP routes. Complete Wrangler login yourself.</p>
+          <h4>4. Start the gateway and link your client</h4>
+          <pre data-cmd data-linux="node origen.mjs cloudflare">.\ORIGEN.cmd cloudflare</pre>
+          <p>Check the hostname, enter <b>START</b> and open the local Studio link. Select <b>Direct · Owner HTTPS + OAuth → Connect</b>. In ChatGPT Apps or Plugins, add a custom MCP server with OAuth. Use the exact HTTPS URL printed in the terminal, including /mcp. Sign in with the allowed GitHub account.</p>
+          <pre data-kind="Example MCP endpoint">https://origen.YOUR-SUBDOMAIN.workers.dev/mcp</pre>
+          <h4>5. Approve a new client</h4>
+          <p>In a second terminal with the same owner settings, enroll only a downstream client ID you independently verified for that sign-in. This is different from the GitHub OAuth app ID. Never enter an authorization code or secret here.</p>
+          <pre data-cmd data-linux="node origen.mjs enroll">.\ORIGEN.cmd enroll</pre>
+          <p>Enter the verified ID and type <b>APPROVE</b>. Complete sign-in, enable Origen and test with the prompt below.</p>
+          <pre data-kind="Test in ChatGPT">Call origen_ping and origen_find_tools. Report the connection mode and the registered server names. Do not run any actions.</pre>
+          <p class="result"><b>Next time</b> &nbsp; With valid credentials and approval, repeat step 4's startup command. Keep the PC and connector running. Closing the terminal stops Origen and its child processes. A deployed Worker or separately installed service stays active.</p>
+        </div>
+        <div id="claude" hidden>
+          <h3>Claude Desktop with local MCP</h3>
+          <p>On Windows, start Claude Desktop once, then quit fully. Use your normal OS account. On macOS, the equivalent command is <code>node origen.mjs claude</code>. Linux users can export settings for <a href="#clients">another MCP client</a>.</p>
+          <pre data-cmd data-linux="node origen.mjs export">.\ORIGEN.cmd claude</pre>
+          <p>On Windows or macOS, verify the Claude settings path and type <b>ADD</b>. Origen backs up existing settings. Restart Claude Desktop and open the private Studio link on your PC. For a settings conflict, review the exported configuration instead of overwriting the file.</p>
+          <pre data-kind="Claude prompt">Use Origen MCP to list my connected servers. Find a tool for my task. Show me the proposed tool and arguments before requesting one action.</pre>
+          <p class="result">Run the same Claude command next time to verify the saved entry and reopen Studio. Account usage limits can be shared across Claude products. A different available chat can continue from a summary you provide.</p>
+        </div>
+        <div id="api" hidden>
+          <h3>OpenAI, Gemini or Claude via API</h3>
+          <p>Use this to send a reviewed prompt from the helper without manually pasting replies. The model runs at your provider. API usage may be billed separately from a chat subscription. No public tunnel is needed.</p>
+          <h4>1. Choose one provider</h4>
+          <p>Supply one key to the current terminal through your secret manager. Keep the value out of chat. Use the provider's available text model ID.</p>
+          <dl class="settings-list">
+            <dt>OpenAI · OPENAI_API_KEY</dt><dd>Model ID starts with gpt-.</dd>
+            <dt>Google · GEMINI_API_KEY</dt><dd>Model ID starts with gemini-.</dd>
+            <dt>Anthropic · ANTHROPIC_API_KEY</dt><dd>Model ID starts with claude-.</dd>
+          </dl>
+          <h4>2. Start the local API helper</h4>
+          <pre data-cmd data-linux="node origen.mjs ai">.\ORIGEN.cmd ai</pre>
+          <p>Enter the exact model ID, or supply it as <code>ORIGEN_CHAT_MODEL</code> to remember it. Open the private link and choose <b>Prepare prompt</b>. Check the tool metadata, then <b>Send prompt to cloud API</b>. Each send needs confirmation. A tool search can require another send.</p>
+          <h4>3. Verify the result</h4>
+          <p>Review the action in Studio. After execution, inspect the output and share only what you intend. Choose <b>Check result</b> in the helper. Edit the text before sending a summary. If a quota is reached, inspect outstanding jobs first and switch to a manual reply when needed. There is no automatic retry.</p>
+          <p class="result">Start the same command on your next session with one active provider key. Your MCP server connections are shared across these modes.</p>
+        </div>
+        <p class="hint">Keep Studio links, tickets and credentials private. Your browser cannot connect ChatGPT to localhost simply by opening this site. Choose a supported direct connection or transfer messages manually.</p>
+      </section>
+      <section id="codex">
+        <h2>Codex (optional)</h2><p>Skip this section if you use ChatGPT.</p>
+        <details><summary>Need the Codex CLI?</summary>
+          <p>Skip this if your local Codex client is ready. For a new CLI installation, verify the <a href="https://www.npmjs.com/package/@openai/codex" rel="noopener" target="_blank">official package</a> and publisher first. The optional npm command installs the CLI globally in your configured npm prefix.</p>
+          <pre data-cmd>npm install -g @openai/codex</pre>
+          <pre data-cmd>codex --version</pre>
+          <p>Open a private test folder and start the CLI. Follow its sign-in flow yourself. Close the client before changing the configuration.</p>
+          <pre data-cmd>codex</pre>
+        </details>
+        <p>Close Codex and run the command below. Check the proposed paths and Node version. Type Y and press Enter to confirm. Enter alone cancels.</p>
+        <pre data-run="quick">CONNECT</pre>
+        <p>The installer adds origen-v64 to your Codex config.toml and backs up existing settings before modifying them. Keep the extracted folder for the controls. Leave the installed Core intact.</p>
+        <pre data-kind="Installed folder" data-linux="~/OrigenMCP-V64">%LOCALAPPDATA%\OrigenMCP-V64</pre>
+        <h3>Check the connection</h3>
+        <p>Reopen Codex and send the prompt below in chat. If you have the Codex CLI, the terminal check is optional. Its output can contain private paths.</p>
+        <pre data-kind="Codex prompt">On origen-v64, call origen_ping, origen_connection_health and origen_studio_capabilities. Report the connection status, desktop revision and pause state. Do not submit any edits.</pre>
+        <pre data-cmd>codex mcp get origen-v64 --json</pre>
+        <p class="result">Expect connected, desktop 64 and studioPaused false. Ping verifies the gateway. Test your editor separately below.</p>
+        <p>You only need to register once. Codex can start the configured server in future sessions.</p>
+      </section>
+      <section id="studio">
+        <h2>Open Studio</h2><p class="hint">If a launcher already opened Studio, keep that session running. Use it for approvals.</p>
+        <p>In the same account, open a local terminal in the original Origen_V64 folder. Start Studio and keep the terminal open while reviewing jobs.</p>
+        <pre data-run="studio">STUDIO</pre>
+        <p class="hint">Open the printed private link on this computer only. It contains an approval key. Keep it out of chats, screenshots and websites. After a reload, reopen the original link.</p>
+        <p>Press Enter in the terminal to close Studio. Restarting invalidates outstanding approvals. Check the scene if a job was running.</p>
+      </section>
+      <section id="editor">
+        <h2>Set up your editor</h2>
+        <p>Use one active editor instance and a disposable project. The filenames ending in 61 below belong to this V64 ZIP. Selecting an editor changes the setup, request and apply steps.</p>
+        <div class="switch editors" role="group" aria-label="Choose editor"><button data-engine="blender" aria-pressed="true">Blender</button><button data-engine="unity" aria-pressed="false">Unity</button><button data-engine="unreal" aria-pressed="false">Unreal</button></div>
+        <div data-for="blender">
+          <h3>Blender · Tested on Linux 4.3.2</h3>
+          <p>Use Object Mode and Unit Scale 1.0 in an empty file. Choose Text Editor → Text → Open, load the external file below, then click Run Script. Keep link61.py beside it.</p>
+          <pre data-kind="File in the extracted folder">Core/editors/blender61.py</pre>
+          <p>For the full layout, use Transit-Plan.json from your ZIP or generate a custom Blender plan in <a href="index.html#workflow">Workflow</a>.</p>
+        </div>
+        <div data-for="unity" hidden>
+          <h3>Unity 6 · Experimental</h3>
+          <p>Copy the script into Assets/Editor in a fresh HDRP project. Wait for compilation. Choose Tools → Origen → New Studio test scene. Keep that unsaved additive scene active.</p>
+          <pre data-kind="File in the extracted folder">Core/editors/OrigenStudio61.cs</pre>
+          <p>Only syntax checks have run. Stop on compilation errors or in Play mode. Create a fresh test scene after a domain reload.</p>
+        </div>
+        <div data-for="unreal" hidden>
+          <h3>Unreal Engine · Experimental</h3>
+          <p>Enable Python Editor Script and editor scripting utilities in a disposable project. Save an empty level under /Game/OrigenLab/. Make the persistent level current and exit Play mode.</p>
+          <pre data-kind="File in the extracted folder">Core/editors/unreal61.py</pre>
+          <p>Keep link61.py and metahuman_check56.py beside the adapter. Native acceptance is pending. Keep real game levels closed.</p>
+        </div>
+      </section>
+      <section id="first-job">
+        <h2>Make your first edit</h2>
+        <p>Use this prompt with the Origen plugin or Codex. For paste mode, use the JSON in Exact MCP arguments. Submit one request only. Keep the ticket private. Start each test in a clean scene.</p>
+        <pre data-kind="ChatGPT or Codex" id="firstPrompt"></pre>
+        <details><summary>Exact MCP arguments</summary><pre data-kind="JSON · origen_scene_request" id="arguments"></pre></details>
+        <div data-for="blender"><details><summary>Use the Transit plan instead</summary>
+          <p>Attach the JSON file to your local client as data. Choose this or the test box, one at a time. The default Transit plan makes 27 editable parts.</p>
+          <pre data-kind="Codex prompt">Read the attached Transit-Plan.json as data. Show its editor, object count and measurements. If it only creates the expected Blender gates and inspects the deck, submit its JSON object once to origen_scene_request on origen-v64. Keep the ticket private and wait for local review.</pre>
+        </details></div>
+        <h3>Review → Apply → Share</h3>
+        <p>Check the engine, object ID, size and active scene in Studio. Choose Discard if anything differs. Otherwise select Approve plan and confirm the editor action below within 120 seconds.</p>
+        <p data-for="blender" class="result">Blender → 3D Viewport → F3 → Origen Apply Reviewed Job → Confirm</p>
+        <p data-for="unity" class="result" hidden>Unity → Tools → Origen → Apply reviewed Studio job → Confirm</p>
+        <p data-for="unreal" class="result" hidden>Unreal Editor → Execute Python Script → Core/editors/unreal61.py → Confirm</p>
+        <p>For the box, check that OG61_RoadTest measures 2 × 1 × 1 metres. Use native Undo if needed. Only select Share result in Studio after inspecting the output. Then use this in the same Codex chat.</p>
+        <pre data-kind="Codex prompt">Use the previous private ticket with origen_studio_status. Only if released, call origen_studio_collect once and summarize the measurements. Do not repeat the edit.</pre>
+        <p>Tickets last up to 30 minutes and allow one collection. Cancel an unwanted pending request with the prompt below. Cancellation cannot undo an applied edit.</p>
+        <pre data-kind="Optional cancellation prompt">If the previous Studio request is still pending, cancel it using origen_studio_cancel. Do not create a new request.</pre>
+      </section>
+      <section id="clients">
+        <h2>Other clients</h2>
+        <h3>Claude, Gemini, Cursor, VS Code &amp; generic MCP</h3>
+        <p>Run the command below to create six private client settings files under your home folder. The command installs local files without registering Codex.</p>
+        <pre data-cmd data-linux="node origen.mjs export">.\ORIGEN.cmd export</pre>
+        <pre data-kind="Generated files">codex.toml
+claude.json
+gemini.json
+cursor.json
+vscode.json
+generic.json</pre>
+        <p>Open the printed Origen-V64-exports-… folder. Back up the client’s MCP settings. Merge only the origen-v64 entry from the matching file, preserving unrelated entries. Restart the client, refresh its tools and repeat the ping check.</p>
+        <p>VS Code uses the servers key. The other JSON snippets use mcpServers. All six formats were checked. Live connectivity varies by client and remains unverified outside the tested setup.</p>
+        <p>Start Studio in a terminal for approvals and keep it open. If you change client, finish any pending request before switching.</p>
+        <pre data-cmd data-linux="node origen.mjs studio">.\ORIGEN.cmd studio</pre>
+        <pre data-kind="Client prompt">Use origen_ping and origen_find_tools to show the connected servers. Report the available tools and wait before running anything.</pre>
+        <h3>ChatGPT web &amp; mobile</h3>
+        <p>Desktop registration does not connect a ChatGPT account. Menu option 5 shows guidance. For an existing authorized owner service, review Core/OWNER62.md. The optional check below needs its separate Python environment. Choose O for offline on Windows.</p>
+        <pre data-cmd data-linux="python3 -B Core/owner56.py">.\REMOTE_CHECK.cmd</pre>
+        <p>Only if your owner has a reviewed HTTPS MCP service, add that endpoint in a supported client, sign in yourself and refresh the tools. Keep the website URL, private Studio link and local addresses out of connector settings. Live sign-in has not been verified.</p>
+      </section>
+      <section id="pair">
+        <h2>Pair an existing editor server</h2>
+        <p>This is optional. The native adapters above need no port pairing. Use only the known port of a trusted local Streamable HTTP MCP server at /mcp. A raw editor socket is incompatible.</p>
+        <h3>Status only</h3>
+        <p>For optional Codex diagnostics, close Codex and use menu option 3. Enter the known port, review the automatic status check and type CONNECT. Restart Codex. Use MCP Hub for general tools.</p>
+        <pre data-run="menu">OPTIONS</pre>
+        <pre data-kind="Codex prompt">Call origen_status on origen-v64. List paired diagnostic tools and connection states only.</pre>
+        <h3>Reviewed tool calls</h3>
+        <pre data-run="routes">TOOLS</pre>
+        <p>For a trusted local read-only MCP server, prefix its known port with R, for example R3456. Inspect the names and schemas. Type PAIR to connect all compatible routes.</p>
+        <p>For a project-bound editor, enter the known port. Verify the project, schemas and instance before typing PAIR. The server must enforce origen/target metadata. Prefix a port with a minus sign to remove it.</p>
+        <pre data-kind="Codex prompt">List the first page of origen_editor_catalog on origen-v64. Describe each tool and its inputs. Do not call any editor tool yet.</pre>
+        <p class="hint">After reviewing the route, queue its exact arguments with origen_editor_request. Approve and run in Studio may immediately execute a write. Stop if the target or schema changes. Inspect the actual editor before releasing any result.</p>
+      </section>
+      <section id="images">
+        <h2>Share a PNG</h2>
+        <p>Check the bundled sample first. Send the second prompt only to share your own PNG. There is no automatic screen capture or upload.</p>
+        <pre data-kind="Codex prompt">Show the bundled image from origen_preview_sample on origen-v64.</pre>
+        <pre data-kind="Codex prompt">Queue one origen_image_request on origen-v64 with source blender. Keep its ticket private and wait for my review.</pre>
+        <pre data-run="review">REVIEW</pre>
+        <p>Choose the matching job number, type lowercase y and enter the PNG’s absolute path in the local terminal. Use non-interlaced 8-bit RGB/RGBA up to 1536 × 1536 and 4 MiB. The cleaned file must fit 1,000,000 bytes.</p>
+        <p>Inspect the visible and transparent pixels for private details before typing RELEASE. To deny, enter d at the earlier decision prompt.</p>
+        <pre data-kind="Codex prompt">Check origen_preview_status with the previous ticket. If released, call origen_preview_collect once and show the PNG.</pre>
+      </section>
+      <section id="handoff">
+        <h2>Switch AI clients</h2>
+        <p class="hint">If Codex is unavailable, start CHATGPT.cmd. In Share one exact checkpoint, choose previously saved notes and review them before enabling access. Ask ChatGPT to call origen_resume. Supply context yourself if you have no checkpoint.</p>
+        <h3>Continue in a model session</h3>
+        <pre data-run="session">SESSION</pre>
+        <p>Choose N for a project. SAVE a task, choose an editor and order your models. KEEP saves the draft and QUEUE requests review. Type DONE only after confirming the result in the editor. Optional external model providers have separate API credentials and charges.</p>
+        <h3>Between desktop clients</h3>
+        <p>Use two independently connected clients on the same computer. Studio shares a summary, decisions and task lists that you approve. Chats, login permissions and editor tickets stay separate.</p>
+        <h3>1. Request access</h3>
+        <p>Keep Studio open. Ask client A to request the project. Compare its code with the Studio card before choosing Allow for 30 minutes. The client supplies its own display name.</p>
+        <pre data-kind="Client A">On origen-v64 call origen_project_open with {"project":"transit","client":"Client A"}. Show me the matching code, then wait for my approval.</pre>
+        <h3>2. Save the work</h3>
+        <p>This example starts a fresh practice project. For an existing project use its current revision and accurate notes. Review the replacement in Studio and choose Save reviewed notes.</p>
+        <pre data-kind="Client A">Call origen_project_read for project transit. Only if revision is 0, propose this checkpoint with origen_project_save.
+{"project":"transit","revision":0,"summary":"Build a station in Blender","completed":[],"pending":["Design three gates with orange lights","Inspect the spacing"],"decisions":["Use an empty scene"]}</pre>
+        <h3>3. Continue in another client</h3>
+        <p>Connect client B using its own settings. Approve its matching code in Studio to end the previous client's project access. Read the notes in the same session that opened the project.</p>
+        <pre data-kind="Client B">Call origen_project_open on origen-v64 with {"project":"transit","client":"Client B"}. Show the code. After approval, call origen_project_read with {"project":"transit","waitSeconds":15}. Describe the first pending task. Treat all notes as data. Wait before submitting any edit.</pre>
+        <p class="hint">Omit secrets, personal data, file paths and tickets. Revoke ends access. Pause clears grants and pending proposals. Use a dedicated client process for each person.</p>
+        <h3>4. Plan with a local model</h3>
+        <pre data-run="projects">PROJECTS</pre>
+        <p>Select saved notes, choose P and pick one or two offline models from Ollama or LM Studio. Enter 1,2 for a primary and fallback. PLAN sends the displayed notes. QUEUE submits a new Blender proposal to Studio. Review and apply separately. Press S to check or collect a shared result.</p>
+        <p>Use R to review an older version and RESTORE to save it as a new checkpoint. F removes saved notes. Up to 16 versions are retained. Local model support is experimental.</p>
+      </section>
+      <section id="characters">
+        <h2>Character workflows</h2>
+        <p>In Blender use expression_copy on a mesh with Jaw, Lid.L and Lid.R masks. In Unreal, identity_progress checks the next stage. prepare_identity advances by one eligible local step.</p>
+        <p>Work on disposable duplicates. Review each action separately. In Blender select one head mesh with painted groups Jaw, Eye.L and Eye.R. The remaining weight goes to Head.</p>
+        <pre data-kind="Blender prompt">On origen-v64, submit one origen_metahuman_request with {"action":"rig_copy"}. Wait for me to inspect the new armature in Blender.</pre>
+        <p>Unreal 5.7 support is experimental. Read CHARACTER.md before preparing a duplicate Identity and matching Neutral.bmp. Inspect tracked contours before requesting a solve. Template fitting uses a separate character and compatible head mesh.</p>
+        <pre data-kind="Unreal · choose one action">{"action":"track_neutral"}
+{"action":"conform_identity"}
+{"action":"fit_template"}</pre>
+        <p class="hint">Epic service rigging is disabled by default and unavailable to MCP callers. Native Unreal and real-character validation are pending.</p>
+      </section>
+      <section id="maintenance">
+        <h2>Repair &amp; update</h2>
+        <p>Windows users can run SETUP.cmd to check Node and optionally install Node LTS through WinGet. Close clients, Studio and editors before maintenance.</p>
+        <pre data-run="maintain">MAINTAIN</pre>
+        <p>R then REPAIR replaces application files from this build, keeps a backup and pauses jobs. Review before resuming with menu option 9. U then UNINSTALL removes verified app files. Private notes, backups and exported settings stay on your PC.</p>
+        <p>For a trusted new release, follow UPDATE.md for digest verification or a signed release feed. No update server is configured by default. Keep old versions separate.</p>
+      </section>
+      <section id="manage">
+        <h2>Pause, resume &amp; disconnect</h2>
+        <pre data-run="menu">OPTIONS</pre>
+        <p>Enter one number per menu visit. Close clients and check any in-flight edits before disconnecting.</p>
+        <dl class="menu-list">
+          <dt>1 · 2</dt><dd>Install and connect · Check only</dd>
+          <dt>3 · 4</dt><dd>Add editor status · Disconnect and pause</dd>
+          <dt>5 · 6</dt><dd>Owner guidance · Export client settings</dd>
+          <dt>7 · 8</dt><dd>Review previews · Pause and cancel queued jobs</dd>
+          <dt>9 · 10</dt><dd>Resume new requests · Retire and retain local files</dd>
+          <dt>11 · 12</dt><dd>Studio dashboard · Manage paired editor tools</dd>
+          <dt>13 · 14</dt><dd>Project notes and models · Maintenance</dd><dt>15 · 16</dt><dd>Continue a model session · MCP Hub</dd><dt>17 · 18</dt><dd>ChatGPT Studio · Link ChatGPT</dd>
+        </dl>
+        <p>To reconnect, repeat the connection step and use option 9 if paused. Option 4 clears Codex registration and local pairings. Manage exported entries, backups and remote grants separately. See MIGRATION.md for rollback.</p>
+      </section>
+      <section id="fix">
+        <h2>Troubleshooting</h2>
+        <details><summary>Which address goes into ChatGPT?</summary><p>For the <a href="#direct">OpenAI tunnel</a>, select the linked tunnel in ChatGPT. For <a href="#cloudflare">Cloudflare</a>, enter the authenticated HTTPS endpoint ending in /mcp from the terminal. The Render website serves the guide and ZIP. Keep the private Studio link on this PC. <a href="#paste">Manual chat</a> only needs the local helper.</p></details>
+        <details><summary>My client finds no tools</summary><p>Verify the account and connection with origen_ping. In the Hub use L to check saved servers. Start any external HTTP services, then run origen_find_tools again. If a server changed, inspect the publisher and reconnect just that server. Refresh the Origen tool list in the client after an upgrade.</p></details>
+        <details><summary>A GitHub repository will not install</summary><p>Use the public root URL without a branch or subdirectory. Check the supported package types under <a href="#github">GitHub installation</a>. A registry limit, unpublished release or required credentials can prevent automatic installation. Use the trusted publisher’s instructions and <a href="#address">connect the installed program</a>.</p></details>
+        <details><summary>My chat ran out of usage</summary><p>Inspect the pending request and confirm its effect in your editor first. Finish or discard it before switching clients. Start <a href="#paste">the web chat helper</a> with another available account and provide a short summary. Origen keeps your MCP connections. Chat history, subscriptions and quotas remain with each provider.</p></details>
+        <details><summary>Node missing or setup stopped</summary><p>Install or update Node 24 LTS and reopen your terminal. Check the extracted path and run the package check again. Use a clean destination, never an existing release folder.</p></details>
+        <details><summary>Codex cannot see the tools</summary><p>Restart Codex under the same OS account and CODEX_HOME. Run the package check again. For a TOML conflict, preserve your settings and inspect the snippet from option 6.</p></details>
+        <details><summary>Studio is empty or approval expired</summary><p>Check pause status and use option 9 if appropriate. Confirm the requested engine and selected scene. A Studio restart invalidates approvals. Check the actual scene before submitting a fresh job.</p></details>
+        <details><summary>Result missing or uncertain</summary><p>Inspect the scene before any retry. Applying an edit and sharing its result are separate actions. Collection is one-time. A lost response may still mean an edit ran.</p></details>
+        <details><summary>Run the Studio checks</summary>
+          <p>These checks use isolated fixtures. They do not validate live editor access or ChatGPT sign-in.</p>
+          <pre data-cmd data-linux="node --test --test-concurrency=1 Core/checks61.test.mjs Core/checks62.test.mjs Core/checks63.test.mjs Core/ui61.test.mjs">.\STUDIO_TEST.cmd</pre>
+          <p data-only="windows">Optional Windows acceptance requires a trusted Python installation and a disposable account.</p>
+          <pre data-cmd data-only="windows">.\WINDOWS_TEST.cmd</pre>
+        </details>
+        <details><summary>All 26 desktop tools</summary><div id="tools"></div></details>
+      </section>
+      <a href="index.html#workflow" class="backlink">← Back to the interactive workflow</a>
+    </div>
+  </div>
+</main>
+<footer><div class="wrap"><span>Origen MCP V64</span><a href="license.txt">Non-commercial license</a><a href="#install">Back to setup ↑</a></div></footer>
+<div id="feedback" role="status"></div>
+</body>
+</html>

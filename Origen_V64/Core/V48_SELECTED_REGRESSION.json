@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "profile": "bundled local synthetic fixtures",
+  "full_suite_selected": false,
+  "modules": [
+    {
+      "module": "test_regression_acceptance",
+      "status": "passed",
+      "executions": 12,
+      "skipped": 0,
+      "expected_failures": 0,
+      "seconds": 1.0
+    },
+    {
+      "module": "test_v39_verification",
+      "status": "passed",
+      "executions": 8,
+      "skipped": 0,
+      "expected_failures": 0,
+      "seconds": 1.05
+    },
+    {
+      "module": "test_windows_acceptance",
+      "status": "passed",
+      "executions": 6,
+      "skipped": 0,
+      "expected_failures": 0,
+      "seconds": 0.98
+    },
+    {
+      "module": "test_oauth_access_verifier",
+      "status": "passed",
+      "executions": 7,
+      "skipped": 0,
+      "expected_failures": 0,
+      "seconds": 0.99
+    },
+    {
+      "module": "test_oauth_metadata",
+      "status": "passed",
+      "executions": 9,
+      "skipped": 0,
+      "expected_failures": 0,
+      "seconds": 1.04
+    },
+    {
+      "module": "test_secure_interactions",
+      "status": "passed",
+      "executions": 19,
+      "skipped": 0,
+      "expected_failures": 0,
+      "seconds": 2.57
+    },
+    {
+      "module": "test_release_check",
+      "status": "passed",
+      "executions": 4,
+      "skipped": 0,
+      "expected_failures": 0,
+      "seconds": 1.01
+    }
+  ],
+  "successful_module_executions": 65,
+  "all_selected_modules_passed": true,
+  "full_regression_passed": false,
+  "public_release_approved": false,
+  "limitations": "Not unique tests or live-host certification. Windows child-process containment is not verified."
+}

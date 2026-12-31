@@ -1,0 +1,13 @@
+test_baseline_support_preserved (test_host_staging.StagingTests.test_baseline_support_preserved) ... ok
+test_changed_signature_refused (test_host_staging.StagingTests.test_changed_signature_refused) ... ok
+test_existing_destination_refused (test_host_staging.StagingTests.test_existing_destination_refused) ... ok
+test_inside_source_refused (test_host_staging.StagingTests.test_inside_source_refused) ... ok
+test_missing_source_refused (test_host_staging.StagingTests.test_missing_source_refused) ... ok
+test_original_contract_parity (test_host_staging.StagingTests.test_original_contract_parity) ... ok
+test_stage_preserves_working_and_does_not_copy_env (test_host_staging.StagingTests.test_stage_preserves_working_and_does_not_copy_env) ... ok
+test_symlink_refused (test_host_staging.StagingTests.test_symlink_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.082s
+
+OK

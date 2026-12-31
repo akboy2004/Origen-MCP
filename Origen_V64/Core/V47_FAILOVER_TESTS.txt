@@ -1,0 +1,17 @@
+test_concurrent_session_denied (test_failover_session.FailoverTests.test_concurrent_session_denied) ... ok
+test_credential_reuse_denied (test_failover_session.FailoverTests.test_credential_reuse_denied) ... ok
+test_gate_closed_during_login (test_failover_session.FailoverTests.test_gate_closed_during_login) ... ok
+test_initial_and_automatic_alternate_fresh_session (test_failover_session.FailoverTests.test_initial_and_automatic_alternate_fresh_session) ... ok
+test_multi_audience_not_sent (test_failover_session.FailoverTests.test_multi_audience_not_sent) ... ok
+test_no_retry_on_uncertain_execution (test_failover_session.FailoverTests.test_no_retry_on_uncertain_execution) ... ok
+test_revoked_during_login (test_failover_session.FailoverTests.test_revoked_during_login) ... ok
+test_security_fault_no_login (test_failover_session.FailoverTests.test_security_fault_no_login) ... ok
+test_stale_authentication (test_failover_session.FailoverTests.test_stale_authentication) ... ok
+test_verifier_configuration_change (test_failover_session.FailoverTests.test_verifier_configuration_change) ... ok
+test_wrong_audience_not_sent (test_failover_session.FailoverTests.test_wrong_audience_not_sent) ... ok
+test_wrong_identity_not_sent (test_failover_session.FailoverTests.test_wrong_identity_not_sent) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.244s
+
+OK

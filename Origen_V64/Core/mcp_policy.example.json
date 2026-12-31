@@ -1,0 +1,13 @@
+{
+  "servers": {
+    "local-example": {
+      "all_tools": false,
+      "tools": [],
+      "all_resources": false,
+      "all_templates": false,
+      "all_prompts": false,
+      "pool": false,
+      "timeout": 240
+    }
+  }
+}

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Origen MCP — Connect AI to all your tools</title>
+  <meta name="description" content="Connect your MCP servers once. ChatGPT and other AI agents can discover their tools and request actions for you to review locally.">
+  <meta name="theme-color" content="#090a0c">
+  <link rel="icon" href="assets/brand.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+  <script defer src="scene.js"></script>
+  <script defer src="assembly.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="brand" viewBox="0 0 60 66" stroke="none" fill="currentColor">
+    <path id="facet" d="M29 1.5 3 16.5l11.5 6.4L29 14.5Z"/>
+    <use href="#facet" transform="rotate(60 30 33)"/><use href="#facet" transform="rotate(120 30 33)"/>
+    <use href="#facet" transform="rotate(180 30 33)"/><use href="#facet" transform="rotate(240 30 33)"/><use href="#facet" transform="rotate(300 30 33)"/>
+    <path fill="#ff5a00" d="m30 22 10 5.5v11L30 44l-10-5.5v-11Z"/>
+  </symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v14m-6-6 6 6 6-6M2 17v2q0 3 3 3h14q3 0 3-3v-2"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5"/><path d="m9.5 7 8 5-8 5Z" stroke="none" fill="currentColor"/></symbol>
+  <symbol id="hold" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5"/><path d="M10 8v8m4-8v8" stroke-width="2.5" stroke-linecap="butt"/></symbol>
+  <symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"/></symbol>
+  <symbol id="rotate" viewBox="0 0 32 24"><path d="M10 5C-2 7-3 18 16 18m-4-4 4 4-4 4m10-4C34 16 35 5 16 5m4-4-4 4 4 4"/></symbol>
+  <symbol id="sun" viewBox="0 0 32 32"><circle cx="16" cy="16" r="8"/><path d="M16 1v4m0 22v4M1 16h4m22 0h4M5 5l3 3m16 16 3 3M5 27l3-3M24 8l3-3"/></symbol>
+  <symbol id="moon" viewBox="0 0 32 32"><path d="M27 20A12 12 0 0 1 12 5a12 12 0 1 0 15 15Z"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 4V3H3v13h1"/></symbol>
+</svg>
+<a href="#workflow" class="skip">Skip to the interactive demo</a>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="#overview"><svg><use href="#brand"/></svg>Origen MCP</a>
+    <nav id="nav" aria-label="Main">
+      <a href="#overview" aria-current="location">Overview</a>
+      <a href="#workflow">Workflow</a>
+      <a href="#integrations">Integrations</a>
+      <a href="#docs">Docs</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="utilities">
+      <button class="theme" aria-label="Switch to light theme"><svg class="sun"><use href="#sun"/></svg><svg class="moon"><use href="#moon"/></svg></button>
+      <span class="divider"></span>
+      <a href="download/Origen_MCP_V64.zip" download class="btn header-download"><svg><use href="#down"/></svg>Download</a>
+      <button id="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="hero wrap" id="overview">
+    <div class="copy">
+      <div class="badge"><span></span>V64 &nbsp;/&nbsp; PUBLIC PREVIEW</div>
+      <h1>Connect AI to<br>all your tools<span>.</span></h1>
+      <p><span class="desktop">Connect your MCP servers once.</span><span class="mobile">Connect your MCP servers once.</span><br>Use them in ChatGPT or another agent.<br>Review each request before it runs.</p>
+      <div class="actions">
+        <a href="download/Origen_MCP_V64.zip" class="btn main" download><svg><use href="#down"/></svg>Download V64</a>
+        <a href="#workflow" class="btn outline"><svg><use href="#play"/></svg>See workflow</a>
+      </div>
+      <div class="meta"><svg viewBox="0 0 24 24" style="stroke:none;fill:currentColor"><path d="M1 4 10 2.8v8.5H1zm10.3-1.4L23 1v10.3H11.3zM1 12.6h9v8.6L1 20zm10.3 0H23V23l-11.7-1.6Z"/></svg>Windows x64 <b>·</b> 4.34 MiB <b>·</b> ZIP</div>
+    </div>
+    <div class="device">
+      <div class="stage">
+        <div class="dots"></div>
+        <canvas id="assembly" width="1200" height="1050" tabindex="0" aria-label="Three layers of Origen MCP. Drag or use left and right arrow keys to rotate. Home resets the view."></canvas>
+        <svg class="labels" viewBox="0 0 800 700" aria-hidden="true">
+          <g class="upper"><path d="m567 104 61-61h41"/><circle cx="567" cy="104" r="4.7"/><text x="678" y="48">01 AI CLIENT</text></g>
+          <g><path d="M8 341h126l46 43"/><circle cx="180" cy="384" r="4.7"/><text x="8" y="330">02 ORIGEN MCP</text></g>
+          <g class="lower"><path d="m608 545 50 50h40"/><circle cx="608" cy="545" r="4.7"/><text x="706" y="601">03 TOOLS</text></g>
+        </svg>
+      </div>
+      <div class="controls">
+        <button id="reset" title="Reset the view" aria-label="Reset the view"><svg><use href="#rotate"/></svg><span class="desktop">Drag to rotate</span><span class="mobile">Swipe to rotate</span></button>
+        <i></i><button id="collapse"><svg><use href="#layers"/></svg><span>Collapse</span></button>
+        <i></i><button id="pause" aria-label="Pause animation"><svg class="play"><use href="#play"/></svg><svg class="hold"><use href="#hold"/></svg></button>
+      </div>
+    </div>
+  </section>
+  <div class="partners">
+    <div class="wrap">
+      <span>Integrations</span>
+      <a href="connect.html#chatgpt"><img src="assets/openai.svg" alt="">ChatGPT</a>
+      <a href="#blender"><img src="assets/blender.svg" alt="">Blender</a>
+      <a href="#unity"><img src="assets/unity.svg" alt="">Unity</a>
+      <a href="#unreal"><img src="assets/unrealengine.svg" alt="">Unreal Engine</a>
+    </div>
+  </div>
+  <section class="wrap block" id="workflow">
+    <div class="kicker">01 &nbsp;/&nbsp; Workflow</div>
+    <h2>Build a transit gate<span>.</span></h2>
+    <p class="lead">Pick a layout and inspect each part. Export the scene as glTF or take the plan into Origen MCP for local review in Blender.</p>
+    <div class="workbench">
+      <div class="viewer">
+        <div class="readout"><span>TRANSIT &nbsp;/&nbsp; <b id="phase">PREVIEW</b></span><span id="metrics"></span></div>
+        <canvas id="scene" width="1200" height="850" tabindex="0" aria-label="Transit gate preview. Drag or use arrow keys to rotate."></canvas>
+        <div class="view-actions"><button id="home"><svg><use href="#rotate"/></svg>Reset view</button><button id="photo" aria-haspopup="dialog">Blender render ↗</button><button aria-pressed="false" id="wire">Wireframe</button></div>
+      </div>
+      <div class="work">
+        <ol id="steps"><li aria-current="step">01 Propose</li><li>02 Review</li><li>03 Export</li></ol>
+        <div id="propose">
+          <h3>Set the scene</h3>
+          <p id="prompt" aria-live="polite"></p>
+          <fieldset><legend>Gates</legend><div id="numbers"></div></fieldset>
+          <fieldset><legend>Light color</legend><div id="accents"></div></fieldset>
+          <button class="btn main next" id="inspect">Review plan <svg><use href="#arrow"/></svg></button>
+          <small>Preset example · Runs entirely in your browser</small>
+        </div>
+        <div hidden id="review">
+          <h3 tabindex="-1">Review the parts</h3>
+          <p id="reviewSummary"></p>
+          <div class="plan" tabindex="0"><table><thead><tr><th>Object</th><th>Size in mm (X × Y × Z)</th></tr></thead><tbody></tbody></table></div>
+          <button class="btn main next" id="approve">Prepare files <svg><use href="#arrow"/></svg></button>
+          <button class="back">Change plan</button>
+        </div>
+        <div hidden id="export">
+          <h3 tabindex="-1">Your scene is ready.</h3>
+          <p id="result"></p>
+          <a id="planSave" class="btn main next" download="Transit-Plan.json"><svg><use href="#down"/></svg>Get V64 plan</a>
+          <a id="save" class="btn outline next" download="Origen-Transit.gltf"><svg><use href="#down"/></svg>Download glTF</a>
+          <a class="guide-link" href="connect.html#first-job">Use this plan with V64 <svg><use href="#arrow"/></svg></a><button class="back">Build another scene</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="wrap block" id="integrations">
+    <div class="kicker">02 &nbsp;/&nbsp; Integrations</div>
+    <h2>Where it works<span>.</span></h2>
+    <p class="lead">Connect a server and its compatible tools appear automatically in Origen. Use the same connection for design, data, 3D editing and more.</p>
+    <div class="apps">
+      <article id="chatgpt"><img src="assets/openai.svg" alt=""><h3>ChatGPT</h3><b>Web or direct</b><p>Use a regular chat with a manual handoff, or connect a supported workspace through an authenticated MCP endpoint.</p><a class="guide-link" href="connect.html#chatgpt">Connect ChatGPT <svg><use href="#arrow"/></svg></a></article>
+      <article id="blender"><img src="assets/blender.svg" alt=""><h3>Blender</h3><b>Tested on Linux</b><p>Choose File → Import → glTF 2.0. We checked 27 mesh objects, scene dimensions and an individual transform in Blender 4.3.2.</p></article>
+      <article id="unity"><img src="assets/unity.svg" alt=""><h3>Unity</h3><b>Experimental</b><p>Use a glTF importer in a disposable project. The ZIP includes a C# adapter and a Unity 6 test scene workflow. Native compilation and scene edits still need testing.</p></article>
+      <article id="unreal"><img src="assets/unrealengine.svg" alt=""><h3>Unreal Engine</h3><b>Experimental</b><p>Try the glTF file in a scratch project. The included Python adapter has been tested with simulated editor APIs. Native execution remains unverified.</p></article>
+    </div>
+  </section>
+  <section class="wrap block split" id="docs">
+    <div>
+      <div class="kicker">03 &nbsp;/&nbsp; Docs</div>
+      <h2>Run it locally<span>.</span></h2>
+      <a href="connect.html" class="guide-link">Step-by-step connection guide <svg><use href="#arrow"/></svg></a>
+      <p class="lead">For non-commercial use. Run Node.js 24 LTS in a disposable project. This preview includes an unsigned optional Windows launcher. Windows acceptance is pending. Keep OS protections enabled.</p>
+      <a class="btn main" href="download/Origen_MCP_V64.zip" download><svg><use href="#down"/></svg>Download V64</a>
+      <a class="checksum" href="download/SHA256SUMS.txt" target="_blank" rel="noopener">View ZIP checksum ↗</a>
+      <div class="source-links"><a href="https://github.com/akboy2004/Origen-MCP" target="_blank" rel="noopener">GitHub ↗</a><a href="license.txt">Non-commercial license</a></div>
+      <div class="verify"><label for="file">Check your ZIP locally</label>
+        <input id="file" type="file" accept=".zip">
+        <output for="file" id="verdict">The file stays on your device.</output>
+      </div>
+    </div>
+    <div class="guide">
+      <h3>1. Verify the full ZIP</h3>
+      <p>Compare the SHA-256 with a trusted copy of the checksum. Extract everything to a new folder. On Windows, open CHECK.cmd. On Linux, run this from the extracted folder.</p>
+      <div class="command"><code>node Core/launch61.mjs check</code><button aria-label="Copy Linux check command"><svg><use href="#copy"/></svg></button></div>
+      <h3>2. Add your MCP servers</h3>
+      <p>Run <code>.\ORIGEN.cmd connect</code> on Windows. Enter A, a name and the MCP address or program. Check the source and type CONNECT.</p>
+      <div class="command"><code>node Core/launch61.mjs hub</code><button aria-label="Copy MCP Hub command"><svg><use href="#copy"/></svg></button></div>
+      <a class="guide-link" href="connect.html#hub">Connect by GitHub link or server address <svg><use href="#arrow"/></svg></a>
+      <h3>3. Connect your AI</h3>
+      <p>Use <code>ORIGEN.cmd claude</code> for Claude Desktop. For ChatGPT or another web chat, run <code>ORIGEN.cmd chat</code> and paste the model’s JSON reply. With your own cloud API key, use <code>ORIGEN.cmd ai</code>. API charges may apply. All three work without a tunnel.</p>
+      <div class="command"><code>node origen.mjs chat</code><button aria-label="Copy ChatGPT launch command"><svg><use href="#copy"/></svg></button></div>
+      <a class="guide-link" href="connect.html#chatgpt">Compare chat options <svg><use href="#arrow"/></svg></a>
+      <div class="source-links"><a href="connect.html#paste">Web chat</a><a href="connect.html#direct">Direct ChatGPT</a><a href="connect.html#cloudflare">Cloudflare</a><a href="connect.html#claude">Claude Desktop</a><a href="connect.html#api">Cloud API</a></div>
+      <h3>4. Review a Blender job</h3>
+      <p>Open a disposable scene and run <code>Core/editors/blender61.py</code> in Blender’s Text Editor. Queue a plan in Studio. After review, press F3 and choose Origen Apply Reviewed Job. Inspect the result before sharing.</p>
+      <a class="guide-link" href="connect.html#handoff">Switch AI clients and resume tasks <svg><use href="#arrow"/></svg></a>
+      <a class="guide-link" href="connect.html#editor">Unity, Unreal &amp; other editors <svg><use href="#arrow"/></svg></a>
+      <span role="status" id="copied"></span>
+    </div>
+  </section>
+  <section class="wrap block split" id="faq">
+    <div><div class="kicker">04 &nbsp;/&nbsp; FAQ</div><h2>Questions<span>.</span></h2></div>
+    <div>
+      <details><summary>What does MCP do here?</summary><p>The Model Context Protocol lets AI clients find tools on your connected servers. Origen routes each request to the right server after local approval. The browser example generates a plan locally. Only your installed copy of Studio can approve it for the editor.</p></details>
+      <details><summary>Can I use Origen commercially?</summary><p>The <a href="license.txt">non-commercial license</a> permits personal projects, education and competition evaluation. Commercial use of the original Origen software requires written permission. The nested MIT gateway and other separately licensed components retain their own terms.</p></details>
+      <details><summary>What does the download include?</summary><p>The button downloads the full V64 desktop project, including its launchers, MCP gateway, Studio, editor adapters, tests, guides and a sample Blender plan. AI accounts and 3D applications are separate.</p></details>
+      <details><summary>Can I keep working without Codex?</summary><p>Yes. Start ChatGPT Studio on your computer and use a saved connection or paste a plan from chat. A direct connection requires a supported ChatGPT workspace and a configured tunnel or owner service. You can share an approved checkpoint. Private conversations and account limits stay with each provider.</p></details>
+      <details><summary>Can I switch AI clients?</summary><p>Save a reviewed project summary, decisions and next steps. Approve the new client in Studio to continue on the same computer. Each client uses its own account. <a href="connect.html#handoff">Read the handoff guide</a>.</p></details>
+      <details><summary>Can Origen connect to other MCP servers?</summary><p>Yes. Open HUB.cmd to connect local stdio programs or Streamable HTTP servers. Origen supports up to 50 servers and 1,500 tools per server within size and schema limits. <a href="connect.html#hub">Check compatibility</a>.</p></details>
+      <details><summary>Does my project leave my computer?</summary><p>This site builds the example locally. In Studio a connected client can receive all connected tool schemas, explicitly shared notes and results you release. External model planning requires separate confirmation. Keep personal information and private links out of chat.</p></details>
+      <details><summary>Can I edit each part separately?</summary><p>Yes. Each post, track, beam, light and foot is a named object. Objects with the same material share mesh data. In Blender, make a mesh single-user before editing its vertices independently.</p></details>
+      <details><summary>What if I change my mind?</summary><p>Change the plan before exporting or deny a pending job in Studio. A paired tool may run immediately on approval. Cancellation cannot reverse an applied edit. Check the editor before retrying an interrupted operation.</p></details>
+    </div>
+  </section>
+</main>
+<dialog aria-labelledby="render-title">
+  <div class="modal-head"><span id="render-title">Blender 4.3.2 · Native output</span><button aria-label="Close render" autofocus>×</button></div>
+  <img id="native" src="assets/transit.png" alt="Three orange-trimmed gates built with the V64 Blender adapter">
+  <p>V64 created 27 editable objects from the default plan. This render uses a separate camera, floor and lights. The local test used scripted approval.</p>
+</dialog>
+<footer><div class="wrap"><a class="brand" href="#overview"><svg><use href="#brand"/></svg>Origen MCP</a><span>Origen Technologies</span><a href="connect.html">Connection guide</a><a href="#overview">Back to top ↑</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,40 @@
+test_denied_tool_never_connects (test_adapter_contract.AdapterTests.test_denied_tool_never_connects) ... ok
+test_four_tools_and_annotations (test_adapter_contract.AdapterTests.test_four_tools_and_annotations) ... ok
+test_owner_rechecked_after_schema_before_execution (test_adapter_contract.AdapterTests.test_owner_rechecked_after_schema_before_execution) ... ok
+test_owner_rechecked_before_output (test_adapter_contract.AdapterTests.test_owner_rechecked_before_output) ... ok
+test_owner_rechecked_before_spawn (test_adapter_contract.AdapterTests.test_owner_rechecked_before_spawn) ... ok
+test_search_stays_polyhaven (test_adapter_contract.AdapterTests.test_search_stays_polyhaven) ... ok
+test_success_and_error_contract (test_adapter_contract.AdapterTests.test_success_and_error_contract) ... ok
+test_unauthorized_never_connects (test_adapter_contract.AdapterTests.test_unauthorized_never_connects) ... ok
+test_view_contract (test_adapter_contract.AdapterTests.test_view_contract) ... ok
+test_invalid_pagination_and_duplicate (test_adversarial.AsyncAdversarialTests.test_invalid_pagination_and_duplicate) ... ok
+test_rate_limit_window_and_recovery (test_adversarial.AsyncAdversarialTests.test_rate_limit_window_and_recovery) ... ok
+test_total_timeout_cleanup (test_adversarial.AsyncAdversarialTests.test_total_timeout_cleanup) ... ok
+test_worker_cancel_kills_child (test_adversarial.AsyncAdversarialTests.test_worker_cancel_kills_child) ... ok
+test_worker_rejects_malformed_schema (test_adversarial.AsyncAdversarialTests.test_worker_rejects_malformed_schema) ... ok
+test_worker_timeout_and_event_loop_responsive (test_adversarial.AsyncAdversarialTests.test_worker_timeout_and_event_loop_responsive) ... ok
+test_worker_valid_schema_with_ref (test_adversarial.AsyncAdversarialTests.test_worker_valid_schema_with_ref) ... ok
+test_executable_not_path_fallback_and_hash (test_adversarial.PayloadTests.test_executable_not_path_fallback_and_hash) ... ok
+test_false_bearer_challenge (test_adversarial.PayloadTests.test_false_bearer_challenge) ... ok
+test_loopback_only_both_probes (test_adversarial.PayloadTests.test_loopback_only_both_probes) ... ok
+test_result_unicode_byte_limit (test_adversarial.PayloadTests.test_result_unicode_byte_limit) ... ok
+test_schema_metadata_and_reference_targets (test_adversarial.PayloadTests.test_schema_metadata_and_reference_targets) ... ok
+test_schema_only_size_cap (test_adversarial.PayloadTests.test_schema_only_size_cap) ... ok
+test_seeded_json_fuzz (test_adversarial.PayloadTests.test_seeded_json_fuzz) ... ok
+test_shape_depth_cycle_and_bytes (test_adversarial.PayloadTests.test_shape_depth_cycle_and_bytes) ... ok
+test_cancel_cleanup (test_security.AsyncTests.test_cancel_cleanup) ... ok
+test_pagination (test_security.AsyncTests.test_pagination) ... ok
+test_queue_bound (test_security.AsyncTests.test_queue_bound) ... ok
+test_queue_timeout_cleanup (test_security.AsyncTests.test_queue_timeout_cleanup) ... ok
+test_repeated_cursor (test_security.AsyncTests.test_repeated_cursor) ... ok
+test_external_ref (test_security.SyncTests.test_external_ref) ... ok
+test_output_size (test_security.SyncTests.test_output_size) ... ok
+test_probe_no_remote (test_security.SyncTests.test_probe_no_remote) ... ok
+test_probe_status (test_security.SyncTests.test_probe_status) ... ok
+test_schema_bad (test_security.SyncTests.test_schema_bad) ... ok
+test_schema_valid (test_security.SyncTests.test_schema_valid) ... ok
+
+----------------------------------------------------------------------
+Ran 35 tests in 23.209s
+
+OK

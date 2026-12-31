@@ -1,0 +1,26 @@
+[
+  {
+    "module": "test_adapter_contract",
+    "status": "passed",
+    "executions": 9,
+    "skipped": 0,
+    "expected_failures": 0,
+    "seconds": 16.43
+  },
+  {
+    "module": "test_adversarial",
+    "status": "passed",
+    "executions": 15,
+    "skipped": 0,
+    "expected_failures": 0,
+    "seconds": 13.16
+  },
+  {
+    "module": "test_host_supervisor",
+    "status": "passed",
+    "executions": 17,
+    "skipped": 0,
+    "expected_failures": 0,
+    "seconds": 10.05
+  }
+]

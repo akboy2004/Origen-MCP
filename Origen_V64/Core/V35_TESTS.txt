@@ -1,0 +1,19 @@
+test_bad_paths (test_v35_boundary.BoundaryTests.test_bad_paths) ... ok
+test_budget (test_v35_boundary.BoundaryTests.test_budget) ... ok
+test_changed (test_v35_boundary.BoundaryTests.test_changed) ... ok
+test_closed (test_v35_boundary.BoundaryTests.test_closed) ... ok
+test_directory_symlink (test_v35_boundary.BoundaryTests.test_directory_symlink) ... ok
+test_fifo (test_v35_boundary.BoundaryTests.test_fifo) ... ok
+test_hardlink (test_v35_boundary.BoundaryTests.test_hardlink) ... ok
+test_native_bytes (test_v35_boundary.BoundaryTests.test_native_bytes) ... ok
+test_probe_missing_not_denial (test_v35_boundary.BoundaryTests.test_probe_missing_not_denial) ... ok
+test_probe_open_protected_fails (test_v35_boundary.BoundaryTests.test_probe_open_protected_fails) ... ok
+test_probe_overlap (test_v35_boundary.BoundaryTests.test_probe_overlap) ... ok
+test_root_symlink (test_v35_boundary.BoundaryTests.test_root_symlink) ... ok
+test_symlink (test_v35_boundary.BoundaryTests.test_symlink) ... ok
+test_unknown (test_v35_boundary.BoundaryTests.test_unknown) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.007s
+
+OK

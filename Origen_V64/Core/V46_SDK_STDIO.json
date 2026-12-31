@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "sdk_version": "1.29.0",
+  "checks": {
+    "protocol_negotiation": true,
+    "capabilities": true,
+    "tool_discovery": true,
+    "native_content_order_values": true,
+    "native_structured_json": true,
+    "native_error_flag": true,
+    "resource_discovery": true,
+    "resource_text": true,
+    "prompt_discovery": true,
+    "prompt_content": true
+  },
+  "public_release_approved": false,
+  "scope": "Synthetic local STDIO peer only; real gateway, OAuth, HTTP/SSE, ChatGPT and Windows isolation are not certified."
+}

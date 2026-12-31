@@ -1,0 +1,11 @@
+test_native_body_same_origin (test_wire_acceptance.HttpWire.test_native_body_same_origin) ... Executing <Task pending name='Task-2' coro=<HttpWire.test_native_body_same_origin() running at [historical build]/origen_v15/test_wire_acceptance.py:92> cb=[_run_until_complete_cb() at /usr/lib/python3.13/asyncio/base_events.py:181] created at /usr/lib/python3.13/asyncio/runners.py:100> took 0.233 seconds
+Executing <Task finished name='Task-2' coro=<HttpWire.test_native_body_same_origin() done, defined at [historical build]/origen_v15/test_wire_acceptance.py:88> result=None created at /usr/lib/python3.13/asyncio/runners.py:100> took 0.507 seconds
+ok
+test_redirect_never_reaches_other_origin (test_wire_acceptance.HttpWire.test_redirect_never_reaches_other_origin) ... Executing <Task finished name='Task-7' coro=<HttpWire.test_redirect_never_reaches_other_origin() done, defined at [historical build]/origen_v15/test_wire_acceptance.py:94> result=None created at /usr/lib/python3.13/asyncio/runners.py:100> took 0.990 seconds
+ok
+test_bidirectional_workflow (test_wire_acceptance.NativeWire.test_bidirectional_workflow) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 5.321s
+
+OK

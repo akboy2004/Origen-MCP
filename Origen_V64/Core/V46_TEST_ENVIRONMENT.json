@@ -1,0 +1,16 @@
+{
+  "python": "3.12.16",
+  "dependencies": {
+    "mcp": "1.29.0",
+    "PyJWT": "2.13.0",
+    "cryptography": "50.0.0",
+    "pydantic": "2.13.4",
+    "httpx": "0.28.1",
+    "uvicorn": "0.52.1",
+    "starlette": "1.6.0",
+    "jsonschema": "4.26.0"
+  },
+  "host_environment": "Linux workspace, not target Windows",
+  "dependency_vulnerability_audit": "not performed",
+  "public_release_approved": false
+}

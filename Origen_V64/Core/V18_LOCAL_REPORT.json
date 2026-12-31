@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "host": {
+    "source_files": {
+      "server.py": {
+        "present": false
+      },
+      "bridge_server.py": {
+        "present": false
+      },
+      "model_server.py": {
+        "present": false
+      },
+      "professional_server.py": {
+        "present": true,
+        "sha256": "b2aeb67a96391331700c71325d473edea43bd3305ddcead29563af60df15bf07",
+        "bytes": 7911
+      },
+      "uv.lock": {
+        "present": false
+      },
+      "requirements.lock": {
+        "present": false
+      },
+      "requirements.txt": {
+        "present": false
+      },
+      "pyproject.toml": {
+        "present": false
+      }
+    },
+    "core_versions": {
+      "fastmcp": null,
+      "mcp": null,
+      "jsonschema": "4.26.0",
+      "referencing": "0.37.0",
+      "pip-audit": null
+    },
+    "base_source_available": false,
+    "dependency_audit": {
+      "status": "not_run"
+    },
+    "public_release_approved": false,
+    "remaining_manual_checks": [
+      "review actual OAuth provider and token verification",
+      "verify issuer/audience, expiry, revocation and owner checks with controlled identities",
+      "verify state, PKCE and redirect URI binding",
+      "test session isolation and bearer token replay behavior",
+      "isolate existing arbitrary-code Blender tool",
+      "verify native results with actual SDK and client",
+      "verify Windows and public origin security"
+    ]
+  },
+  "sdk": {
+    "status": "sdk_not_installed",
+    "sdk_version": null,
+    "checks": {},
+    "public_release_approved": false,
+    "scope": "Synthetic local STDIO peer only; real gateway, OAuth, HTTP/SSE, ChatGPT and Windows isolation are not certified."
+  },
+  "negative_loopback": {
+    "status": "not_run"
+  },
+  "remaining_blockers": [
+    "gateway_source_incomplete",
+    "sdk_smoke_not_passed",
+    "dependency_audit_not_clear",
+    "negative_loopback_gate_not_passed",
+    "actual_oauth_verifier_review",
+    "token_revocation_and_session_tests",
+    "windows_process_isolation",
+    "real_client_native_output_parity",
+    "live_performance_and_public_endpoint_review"
+  ],
+  "public_release_approved": false,
+  "scope": "Local diagnostics only; no installation, source export, credential access or production changes."
+}

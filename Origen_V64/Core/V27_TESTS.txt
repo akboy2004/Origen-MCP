@@ -1,0 +1,10 @@
+test_app (test_v27.Tests.test_app) ... ok
+test_bad_uri (test_v27.Tests.test_bad_uri) ... ok
+test_hooks (test_v27.Tests.test_hooks) ... ok
+test_native (test_v27.Tests.test_native) ... ok
+test_version (test_v27.Tests.test_version) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.009s
+
+OK

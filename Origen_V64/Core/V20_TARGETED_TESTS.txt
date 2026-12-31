@@ -1,0 +1,25 @@
+test_invalid_sample (test_v20.DashboardTests.test_invalid_sample) ... ok
+test_no_secret_in_config_summary (test_v20.DashboardTests.test_no_secret_in_config_summary) ... ok
+test_ram_and_network (test_v20.DashboardTests.test_ram_and_network) ... ok
+test_unavailable_not_zero (test_v20.DashboardTests.test_unavailable_not_zero) ... ok
+test_changed_config_no_factory (test_v20.IntegrationTests.test_changed_config_no_factory) ... ok
+test_only_approved_scope_passed (test_v20.IntegrationTests.test_only_approved_scope_passed) ... ok
+test_unapproved_never_unlocks (test_v20.IntegrationTests.test_unapproved_never_unlocks) ... ok
+test_bad_secret_no_mutation (test_v20.VaultTests.test_bad_secret_no_mutation) ... ok
+test_config_change_denied (test_v20.VaultTests.test_config_change_denied) ... ok
+test_cross_server_denied (test_v20.VaultTests.test_cross_server_denied) ... ok
+test_delete (test_v20.VaultTests.test_delete) ... ok
+test_metadata_no_secret (test_v20.VaultTests.test_metadata_no_secret) ... ok
+test_missing_crypto_fails_closed (test_v20.VaultTests.test_missing_crypto_fails_closed) ... ok
+test_no_overwrite (test_v20.VaultTests.test_no_overwrite) ... ok
+test_randomized_ciphertext (test_v20.VaultTests.test_randomized_ciphertext) ... ok
+test_roundtrip_encrypted (test_v20.VaultTests.test_roundtrip_encrypted) ... ok
+test_symlink_rejected (test_v20.VaultTests.test_symlink_rejected) ... ok
+test_tampered_ciphertext (test_v20.VaultTests.test_tampered_ciphertext) ... ok
+test_world_readable_rejected (test_v20.VaultTests.test_world_readable_rejected) ... ok
+test_wrong_password (test_v20.VaultTests.test_wrong_password) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 6.488s
+
+OK

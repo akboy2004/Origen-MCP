@@ -1,0 +1,6 @@
+import readline from 'node:readline';
+const schema={type:'object',properties:{value:{type:'string'}},required:['value'],additionalProperties:false};
+const tools=[{name:'work',description:'Synthetic progress fixture',inputSchema:schema}];
+const send=m=>console.log(JSON.stringify({jsonrpc:'2.0',...m}));
+let timer;
+for await(const line of readline.createInterface({input:process.stdin})){const m=JSON.parse(line);if(m.method==='notifications/cancelled'){clearTimeout(timer);continue;}if(m.id===undefined)continue;let result;if(m.method==='initialize')result={protocolVersion:m.params.protocolVersion,capabilities:{tools:{}},serverInfo:{name:'progress-fixture',version:'1'}};else if(m.method==='tools/list')result={tools};else if(m.method==='tools/call'){const progressToken=m.params._meta?.progressToken;if(progressToken!==undefined){for(const [token,p] of [['wrong',99],[progressToken,1],[progressToken,1],[progressToken,0],[progressToken,2]])send({method:'notifications/progress',params:{progressToken:token,progress:p,total:3,message:'untrusted text'}});}timer=setTimeout(()=>send({id:m.id,result:{content:[{type:'text',text:m.params.arguments.value}]}}),m.params.arguments.value==='slow'?1000:20);continue;}else result={};send({id:m.id,result});}

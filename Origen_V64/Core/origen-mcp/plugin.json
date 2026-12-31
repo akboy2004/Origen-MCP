@@ -1,0 +1,8 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "origen-mcp",
+  "version": "0.34.0",
+  "description": "Local MCP gateway with diagnostic tools and opt-in, fingerprint-pinned upstream tools.",
+  "author": {"name":"OrigenTechnologies"},
+  "extensions": {"com.openai":{"interface":{"displayName":"Origen MCP","shortDescription":"Local MCP gateway","longDescription":"Connect approved local MCP servers through a single gateway. Inspect connections and approve write operations locally. Requires a supported desktop host and Node.js 22 or newer.","developerName":"OrigenTechnologies","category":"Productivity","defaultPrompt":"Run origen_ping and show the actual tool response."}}}
+}

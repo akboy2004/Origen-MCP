@@ -1,0 +1,95 @@
+{
+  "build": "Origen MCP v0.34.0 Hardened V52",
+  "date": "2026-12-27",
+  "base_zip_sha256": "8ff2878bcae5e95a01aa9ae1dbfdd864ddc3312ff6031508539ba6c95d436c52",
+  "status": "Local test build",
+  "public_release_approved": false,
+  "deployed": false,
+  "environment": {
+    "os": "Linux",
+    "python": "3.12.16",
+    "node": "v24.24.0",
+    "blender": "4.3.2",
+    "mcp_fixture": "1.29.0",
+    "pillow": "13.0.0",
+    "fastmcp_installed": false
+  },
+  "python_discovery": {
+    "passed": 860,
+    "failed": 0,
+    "seconds": 48.591,
+    "note": "Includes inherited executions. The 13 focused V52 tests are included. Historical SDK fixtures run separately from the bridge runtime."
+  },
+  "node_gateway": {
+    "tests": 469,
+    "suites": 0,
+    "pass": 468,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 1,
+    "todo": 0
+  },
+  "node_gateway_note": "2 concurrent files with local prlimit digest pin. Windows DPAPI skipped on Linux.",
+  "node_additional": {
+    "tests": 4,
+    "suites": 0,
+    "pass": 4,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "node_additional_note": "Git apply --check, review and restore, concurrent change, duplicate and deceptive text checks, setup and overwrite refusal. Setup performed 8 local protocol probes.",
+  "synthetic_soak": {
+    "passed": true,
+    "rounds": 5000,
+    "calls": 10000,
+    "reconnects": 49,
+    "elapsedMs": 54370,
+    "rssStartMiB": 40.2,
+    "rssPeakMiB": 68.7,
+    "syntheticOnly": true,
+    "hostVerified": false
+  },
+  "studio": {
+    "actual_blender": true,
+    "offline_sphere_reopened_with_material": true,
+    "synthetic_texture_swatch": true,
+    "synthetic_hdri": true,
+    "synthetic_gltf": true,
+    "same_camera_cube": {
+      "width": 448,
+      "height": 448,
+      "before": {
+        "mean_absolute_rgb_error": 22.306,
+        "worst_tile_xy": [
+          1,
+          1
+        ],
+        "grid": 4
+      },
+      "after": {
+        "mean_absolute_rgb_error": 1.275,
+        "worst_tile_xy": [
+          1,
+          2
+        ],
+        "grid": 4
+      },
+      "applied_rgb": "d15b37"
+    },
+    "native_image_result": "Tested with a local ToolResult substitute and native MCP content blocks",
+    "live_chatgpt_image": false
+  },
+  "controls": [
+    "Studio tools disabled by default. Separate operator review, release, owner binding, timeout, revocation and persistent pause tested locally.",
+    "Fixture tool registration 17 default, 21 reviewed. Local OAuth callback, host approval and changed App content checks passed.",
+    "Two mock upstream processes, ordered progress, image blocks, approval denial, cancellation and fail-stop verified."
+  ],
+  "limitations": [
+    "Live OAuth preflight blocked by absent FastMCP 4.2.9, SDK below stable 1.30 1.x floor and missing operator credentials, state and pins.",
+    "No public deployment, live client, real provider switch, MFA/passkey, mobile or independent second-PC test.",
+    "No Unity or Unreal editor test, MetaHuman fitting, target Blender MCP session, real CDN ingestion or arbitrary geometry matching.",
+    "No browser or Tk GUI acceptance, Windows host isolation, DPAPI, signed EXE, production publication, external audit or rollback guarantee."
+  ]
+}

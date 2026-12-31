@@ -1,0 +1,50 @@
+// Legacy stdio host callbacks. No model/API fallback, no synthetic host responses.
+import {randomUUID} from 'node:crypto';
+import {plain} from './config.mjs';
+import {checkArguments,checkSchema} from './policy.mjs';
+import {UpstreamRpcError,responseValue,rpc} from './rpc.mjs';
+const bounded=value=>{checkArguments(value);if(Buffer.byteLength(JSON.stringify(value))>128*1024)throw Error('Callback payload exceeds limit');};
+// Advanced modes are separately reviewed. Never execute sampled tool calls in the gateway.
+export function callbackCapabilities(s,caps){const modes=s.hostCallbacks??[];const sampling=modes.includes('sampling')&&plain(caps?.sampling);const form=modes.includes('elicitation')&&plain(caps?.elicitation)&&(plain(caps.elicitation.form)||Object.keys(caps.elicitation).length===0);const url=modes.includes('elicitation-url')&&plain(caps?.elicitation?.url);return {...(sampling?{sampling:{...(modes.includes('sampling-tools')&&plain(caps.sampling.tools)?{tools:{}}:{})}}:{}),...(form||url?{elicitation:{...(form?{form:{}}:{}),...(url?{url:{}}:{})}}:{})};}
+export function modernInputCapabilities(s){return s.modernInput?{elicitation:{form:{},...(s.modernInputModes?.includes('url')?{url:{}}:{})},...(s.modernInputModes?.includes('sampling')?{sampling:{...(s.modernInputModes.includes('sampling-tools')?{tools:{}}:{})}}:{})}:{};}
+const shortString=(s,max=256)=>typeof s==='string'&&s.length>0&&s.length<=max&&!/[\u0000-\u001f\u007f]/.test(s);
+function safeUrl(v){if(!shortString(v,4096))return false;try{const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password;}catch{return false;}}
+function samplingTools(params){const tools=params.tools??[];if(!Array.isArray(tools)||tools.length>64||tools.some(t=>!plain(t)||!shortString(t.name,128)||!plain(t.inputSchema))||new Set(tools.map(t=>t.name)).size!==tools.length)throw Error('Invalid sampling tool catalog');return new Map(tools.map(t=>[t.name,t]));}
+function blocks(value){const a=Array.isArray(value)?value:[value];if(!a.length||a.length>64||a.some(c=>!plain(c)))throw Error('Invalid sampling content');return a;}
+function validateBlock(c,{allowTools=false,tools,request=false,validate=checkSchema}={}){switch(c.type){case 'text':if(typeof c.text==='string')return;break;case 'image':case 'audio':if(typeof c.data==='string'&&typeof c.mimeType==='string')return;break;case 'tool_use':if(allowTools&&shortString(c.id)&&shortString(c.name,128)&&plain(c.input)&&(request||tools?.has(c.name))){if(!request)validate(tools.get(c.name).inputSchema,c.input);return;}break;case 'tool_result':if(request&&allowTools&&shortString(c.toolUseId)&&Array.isArray(c.content)&&c.content.length<=64&&c.content.every(v=>plain(v)&&['text','image','audio','resource','resource_link'].includes(v.type))&&(c.isError===undefined||typeof c.isError==='boolean'))return;break;}throw Error('Invalid or unsupported sampling content');}
+export function validateCallback(method,params,caps,{modern=false}={}){if(!plain(params))throw Error('Callback parameters required');bounded(params);if(method==='sampling/createMessage'&&caps.sampling){const advanced=plain(caps.sampling.tools);if((params.tools!==undefined||params.toolChoice!==undefined)&&!advanced||params.task!==undefined||params.includeContext!==undefined&&params.includeContext!=='none'||!Array.isArray(params.messages)||!params.messages.length||params.messages.length>128||!Number.isSafeInteger(params.maxTokens)||params.maxTokens<1||params.maxTokens>8192)throw Error('Unsupported sampling request');samplingTools(params);if(params.toolChoice!==undefined&&(!plain(params.toolChoice)||!['auto','required','none'].includes(params.toolChoice.mode??'auto')))throw Error('Invalid sampling tool choice');let pending=new Set();for(const m of params.messages){if(!plain(m)||!['user','assistant'].includes(m.role))throw Error('Invalid sampling message');const cs=blocks(m.content);for(const c of cs)validateBlock(c,{allowTools:advanced,request:true});const results=cs.filter(c=>c.type==='tool_result');const uses=cs.filter(c=>c.type==='tool_use');if(pending.size){if(m.role!=='user'||results.length!==cs.length||results.length!==pending.size||new Set(results.map(c=>c.toolUseId)).size!==results.length||results.some(c=>!pending.has(c.toolUseId)))throw Error('Unmatched sampling tool results');pending.clear();}else if(results.length)throw Error('Unexpected sampling tool result');if(uses.length){if(m.role!=='assistant'||new Set(uses.map(c=>c.id)).size!==uses.length)throw Error('Invalid sampling tool-use IDs');pending=new Set(uses.map(c=>c.id));}}if(pending.size)throw Error('Unanswered sampling tool use');return;}
+ if(method==='elicitation/create'&&caps.elicitation){if(params.task!==undefined||typeof params.message!=='string')throw Error('Invalid elicitation request');if(params.mode==='url'){if(!plain(caps.elicitation.url)||!safeUrl(params.url)||!modern&&!shortString(params.elicitationId)||modern&&params.elicitationId!==undefined||params.requestedSchema!==undefined)throw Error('URL elicitation unavailable or invalid');return;}if(params.mode!==undefined&&params.mode!=='form'||!plain(params.requestedSchema)||!(plain(caps.elicitation.form)||Object.keys(caps.elicitation).length===0))throw Error('Only approved form elicitation supported');return;}
+ throw Error('Callback not negotiated');}
+export function validateCallbackResult(method,params,result,{validate=checkSchema}={}){
+ if(!plain(result))throw Error('Invalid host callback result');bounded(result);
+ if(method==='elicitation/create'){
+  if(!['accept','decline','cancel'].includes(result.action))throw Error('Invalid elicitation action');
+  if(params.mode==='url'){if(result.content!==undefined)throw Error('URL consent cannot carry credentials or form content');}
+  else if(result.action==='accept'){if(!plain(result.content))throw Error('Accepted form requires content');validate(params.requestedSchema,result.content);}
+  else if(result.content!==undefined)throw Error('Declined or cancelled form cannot carry content');
+ }else if(method==='sampling/createMessage'){
+  if(typeof result.model!=='string'||!result.model||result.role!=='assistant'||result.stopReason!==undefined&&typeof result.stopReason!=='string')throw Error('Invalid sampling response');
+  const content=blocks(result.content),tools=samplingTools(params),uses=content.filter(c=>c.type==='tool_use');for(const c of content)validateBlock(c,{allowTools:tools.size>0,tools,validate});
+  if(new Set(uses.map(c=>c.id)).size!==uses.length||uses.length&&params.toolChoice?.mode==='none'||!uses.length&&params.toolChoice?.mode==='required')throw Error('Sampling tool choice or IDs invalid');
+ }else throw Error('Unknown callback response');
+ return result;
+}
+// Use the reviewed standards backend consistently for callback schemas when configured.
+// Collect checks only after structural validation; never mutate or execute sampled content.
+export async function validateReviewedCallbackResult(method,params,result,validator,signal){
+ if(signal?.aborted)throw Error('Callback validation cancelled');
+ if(!validator)return validateCallbackResult(method,params,result);
+ const checks=[];
+ validateCallbackResult(method,params,result,{validate:(schema,value)=>checks.push([schema,value])});
+ for(const [schema,value] of checks){await validator.check(schema,signal);await validator.validate(schema,value,signal);}
+ if(signal?.aborted)throw Error('Callback validation cancelled');
+ return result;
+}
+export class HostCallbacks {
+ constructor(send){this.send=send;this.pending=new Map();this.closed=false;this.capabilities={};}
+ request(method,params,signal){if(this.closed||signal?.aborted||this.pending.size>=8)return Promise.reject(Error('Host callback unavailable'));bounded(params);const id='origen-callback-'+randomUUID();return new Promise((resolve,reject)=>{const finish=(error,value)=>{const p=this.pending.get(id);if(!p)return;this.pending.delete(id);clearTimeout(p.timer);signal?.removeEventListener('abort',abort);error?reject(error):resolve(value);};const abort=()=>{try{this.send(rpc(undefined,'notifications/cancelled',{requestId:id}));}catch{}finish(Error('Host callback cancelled'));};const timer=setTimeout(()=>abort(),60000);this.pending.set(id,{finish,timer});signal?.addEventListener('abort',abort,{once:true});try{this.send(rpc(id,method,params));}catch(e){finish(e);}if(signal?.aborted)abort();});}
+ receive(message){const p=this.pending.get(message?.id);if(!p)return false;try{bounded(message);p.finish(null,responseValue(message,message.id));}catch(e){p.finish(e);}return true;}
+ close(){this.closed=true;for(const p of this.pending.values())p.finish(Error('Host disconnected'));}
+}
+export async function reviewedCallback(g,s,method,params,signal){if(!g.hostCallbacks||!await g.checkConfig()||signal?.aborted)throw Error('Host callback unavailable');const caps=callbackCapabilities(s,g.hostCallbacks.capabilities);validateCallback(method,params,caps);const request={method,params,notice:'Untrusted MCP requests. Approve sending this exact payload to the AI host.'};const {hash}=await import('./policy.mjs');if(!await g.approvals.request(s.id+'/host-callback',request,hash(request),signal)||!await g.checkConfig()||signal?.aborted)throw Error('Host callback denied');let result;try{result=await g.hostCallbacks.request(method,params,signal);}catch(e){if(!(e instanceof UpstreamRpcError))throw e;const response={method,error:e.payload,notice:'Approve sending exact host error to upstream MCP.'};if(!await g.approvals.request(s.id+'/host-response',response,hash(response),signal)||!await g.checkConfig()||signal?.aborted)throw Error('Host response denied');throw e;}
+ if(!plain(result))throw Error('Invalid host callback result');bounded(result);const response={method,result,notice:'Approve sending exact host response to upstream MCP.'};if(!await g.approvals.request(s.id+'/host-response',response,hash(response),signal)||!await g.checkConfig()||signal?.aborted)throw Error('Host response denied');await validateReviewedCallbackResult(method,params,result,g.schemaValidator,signal);if(!await g.checkConfig()||signal?.aborted)throw Error('Host response interrupted');return result;}

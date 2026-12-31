@@ -1,0 +1,184 @@
+{
+  "build": "Origen MCP V56 Advanced",
+  "date": "2026-12-28",
+  "gateway_version": "0.34.0",
+  "private": true,
+  "public_release_approved": false,
+  "verified_V55_archive_sha256": "c4a7e6455e4fe6403c36ac3cd675e78d0f622b2ba5a463dbb60280f8b0c8c159",
+  "environment": {
+    "os": "Linux x86_64",
+    "node": "24.24.0",
+    "blender": "4.3.2",
+    "python": "3.12.16",
+    "fixture_mcp": "1.29.0",
+    "fastmcp": null
+  },
+  "gateway": {
+    "tests": 469,
+    "pass": 468,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 1,
+    "todo": 0
+  },
+  "gateway_skip": "Windows DPAPI requires native Windows",
+  "local_tests": {
+    "tests": 43,
+    "pass": 43,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "local_tests_details": "4 V52 + 18 V55 + 21 V56, including simulated handoffs, clock-controlled expiry, pause, recovery and geometry input cases.",
+  "python_discovery": {
+    "executions": 874,
+    "seconds": 41.952,
+    "failed": 0,
+    "scope": "Includes inherited tests. UE APIs mocked. Unity C# not compiled."
+  },
+  "desktop": {
+    "platform": "linux",
+    "terminal": true,
+    "check_only_no_persistence": true,
+    "export_first_no_codex": true,
+    "verified_snippets": 5,
+    "install_twice": true,
+    "pause_resume": true,
+    "disconnect_reconnect_paused": true,
+    "retire_retains_data": true
+  },
+  "codex_and_sdk": {
+    "client": "codex-cli 0.172.0-alpha.2",
+    "codex_app_server_tools": 8,
+    "call_client": "MCP Python SDK",
+    "local_ping": true,
+    "queue_request_and_cancel": true,
+    "png_bytes": 478765,
+    "png_sha256": "6cd9d40e826ea98a08e785b52bf83358d8c1cbd8a20eb9606f58b9947a27321e",
+    "original_config_restored": true,
+    "temporary_home": true,
+    "model_turns": 0
+  },
+  "blender": [
+    {
+      "setup": true,
+      "tools": 8,
+      "shape": "sphere",
+      "restarted": true,
+      "rendered": true,
+      "realBlender": true,
+      "operatorApprovals": "simulated",
+      "bytes": 151827,
+      "sha256": "1ed3c8bc2a0953216e73266739c2817df3caf0b970ff003bcbb13dddfdb22621",
+      "refusedBeforeRelease": true,
+      "replayDenied": true,
+      "originalConfigRestored": true,
+      "retired": true
+    },
+    {
+      "setup": true,
+      "tools": 8,
+      "shape": "local_mesh",
+      "vertices": 12312,
+      "faces": 24548,
+      "changedMeshRefused": true,
+      "restarted": true,
+      "rendered": true,
+      "realBlender": true,
+      "operatorApprovals": "simulated",
+      "bytes": 134117,
+      "sha256": "c0973529ec704fa26f896fb6ec42d7e9b4f447cc377bbf553d7dde02a3715170",
+      "refusedBeforeRelease": true,
+      "replayDenied": true,
+      "originalConfigRestored": true,
+      "retired": true
+    }
+  ],
+  "preview_concurrency": {
+    "disposable": true,
+    "writerInterrupted": true,
+    "uncommittedReleaseRolledBack": true,
+    "readers": 4,
+    "imagesDelivered": 1,
+    "duplicatesDenied": 3,
+    "integrityCheck": true
+  },
+  "synthetic_only": {
+    "passed": true,
+    "rounds": 5000,
+    "calls": 10000,
+    "reconnects": 49,
+    "elapsedMs": 40732,
+    "rssStartMiB": 40.2,
+    "rssPeakMiB": 68.3,
+    "syntheticOnly": true,
+    "hostVerified": false
+  },
+  "transport": {
+    "passed": 8,
+    "profile": "Local stdio and Streamable HTTP subset across four protocol versions",
+    "official_conformance": false
+  },
+  "windows": {
+    "source": "windows56/launcher.c",
+    "format": "PE32+ Windows x64 GUI",
+    "simulated_branch_cases": 12,
+    "identical_builds": 2,
+    "exe_sha256": "0721c84db2e7f268058a3321831075eb726291e5860c209efbec127b1b177e46",
+    "authenticode_signed": false,
+    "windows_execution_verified": false
+  },
+  "owner_checks_in_this_environment": {
+    "checks": {
+      "python_3_11_or_newer": true,
+      "package_contents": true,
+      "mcp_1_30_or_newer_1x": false,
+      "fastmcp_matches_original": false,
+      "packages_present": false,
+      "private_state_files": false,
+      "audit_key_format": false,
+      "owner_oauth_settings_present": false,
+      "expected_origin": false,
+      "owner_identity_format": false
+    },
+    "diagnostics": {
+      "loopback_checked": false,
+      "anonymous_denied": null,
+      "discovery_match": null
+    },
+    "missing": [
+      "mcp_1_30_or_newer_1x",
+      "fastmcp_matches_original",
+      "packages_present",
+      "private_state_files",
+      "audit_key_format",
+      "owner_oauth_settings_present",
+      "expected_origin",
+      "owner_identity_format"
+    ],
+    "preflight_ok": false,
+    "provider_login_verified": false,
+    "mfa_verified": false,
+    "public_release_approved": false,
+    "action": "Review missing checks on this PC. No credential, user identifier, host URL or project path is included."
+  },
+  "connector": {
+    "auth_check": "MCP -32603 Internal error",
+    "connected": false,
+    "diagnosis": "No root cause established"
+  },
+  "corrections": [
+    "An initial pause test opened a second database handle on a wall clock instead of the controlled clock. Both now use the same clock. Separate tests cover expiry and revocation.",
+    "External job plans and receipts include a random job ID so identical plans in different jobs cannot reuse an old receipt.",
+    "Recovery requires a local review and cannot automatically release an interrupted render."
+  ],
+  "limitations": [
+    "Private test build. No user PC or public deployment changed.",
+    "Codex app-server tool listing and independent Python MCP client calls in a disposable profile. No logged-in ChatGPT, mobile, named third-party host or second PC test.",
+    "Real Linux Blender in factory-empty mode. Operator confirmations simulated. Geometry-only OBJ preview. No live addon, Unity or Unreal editor test, full asset transfer, native Undo or MetaHuman fit.",
+    "No Windows runtime, signing key, ACL, Job Object, DPAPI, VM, startup, alert delivery, browser or GUI host acceptance.",
+    "Owner runtime needs compatible MCP 1.30+ in the 1.x family, FastMCP 4.2.9, private state and credentials. No live OAuth, MFA, revoke, failover or remote image evidence.",
+    "Synthetic endurance and temporary database interruption tests do not establish production throughput, editor recovery or token savings."
+  ]
+}

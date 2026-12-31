@@ -1,0 +1,14 @@
+node_modules/
+.venv/
+*.sqlite*
+*.gltf
+*.blend*
+*.log
+__pycache__/
+.env*
+.DS_Store
+
+!Origen_V64/Core/evidence/V55/bollard.blend
+*.pem
+*.key
+*.pfx

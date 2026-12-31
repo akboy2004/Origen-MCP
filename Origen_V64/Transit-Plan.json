@@ -1,0 +1,222 @@
+{
+  "engine": "blender",
+  "steps": [
+    {
+      "op": "box",
+      "id": "Deck",
+      "position_mm": [
+        0,
+        0,
+        90
+      ],
+      "scale_percent": [
+        470,
+        560,
+        18
+      ],
+      "rgb": "424754"
+    },
+    {
+      "op": "box",
+      "id": "Left_track",
+      "position_mm": [
+        -1170,
+        0,
+        185
+      ],
+      "scale_percent": [
+        6,
+        560,
+        1
+      ],
+      "rgb": "ff6000"
+    },
+    {
+      "op": "box",
+      "id": "Right_track",
+      "position_mm": [
+        1170,
+        0,
+        185
+      ],
+      "scale_percent": [
+        6,
+        560,
+        1
+      ],
+      "rgb": "ff6000"
+    },
+    {
+      "op": "box",
+      "id": "Gate_1_L_foot",
+      "position_mm": [
+        -1800,
+        1800,
+        360
+      ],
+      "scale_percent": [
+        62,
+        74,
+        36
+      ],
+      "rgb": "acb6c5",
+      "copies": 3,
+      "step_mm": [
+        0,
+        -1800,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "id": "Gate_1_L_post",
+      "position_mm": [
+        -1800,
+        1800,
+        1830
+      ],
+      "scale_percent": [
+        36,
+        44,
+        258
+      ],
+      "rgb": "424754",
+      "copies": 3,
+      "step_mm": [
+        0,
+        -1800,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "id": "Gate_1_L_strip",
+      "position_mm": [
+        -1650,
+        1570,
+        1830
+      ],
+      "scale_percent": [
+        6,
+        2,
+        258
+      ],
+      "rgb": "ff6000",
+      "copies": 3,
+      "step_mm": [
+        0,
+        -1800,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "id": "Gate_1_R_foot",
+      "position_mm": [
+        1800,
+        1800,
+        360
+      ],
+      "scale_percent": [
+        62,
+        74,
+        36
+      ],
+      "rgb": "acb6c5",
+      "copies": 3,
+      "step_mm": [
+        0,
+        -1800,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "id": "Gate_1_R_post",
+      "position_mm": [
+        1800,
+        1800,
+        1830
+      ],
+      "scale_percent": [
+        36,
+        44,
+        258
+      ],
+      "rgb": "424754",
+      "copies": 3,
+      "step_mm": [
+        0,
+        -1800,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "id": "Gate_1_R_strip",
+      "position_mm": [
+        1650,
+        1570,
+        1830
+      ],
+      "scale_percent": [
+        6,
+        2,
+        258
+      ],
+      "rgb": "ff6000",
+      "copies": 3,
+      "step_mm": [
+        0,
+        -1800,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "id": "Gate_1_beam",
+      "position_mm": [
+        0,
+        1800,
+        3280
+      ],
+      "scale_percent": [
+        396,
+        44,
+        32
+      ],
+      "rgb": "acb6c5",
+      "copies": 3,
+      "step_mm": [
+        0,
+        -1800,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "id": "Gate_1_light",
+      "position_mm": [
+        0,
+        1570,
+        3150
+      ],
+      "scale_percent": [
+        336,
+        2,
+        6
+      ],
+      "rgb": "ff6000",
+      "copies": 3,
+      "step_mm": [
+        0,
+        -1800,
+        0
+      ]
+    },
+    {
+      "op": "inspect",
+      "id": "Deck"
+    }
+  ]
+}

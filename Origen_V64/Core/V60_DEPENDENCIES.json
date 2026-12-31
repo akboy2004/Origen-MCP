@@ -1,0 +1,338 @@
+{
+  "profile": "V60 build host only",
+  "python": "3.12.16",
+  "owner_roots": [
+    "mcp",
+    "fastmcp",
+    "PyJWT",
+    "cryptography",
+    "httpx",
+    "uvicorn",
+    "jsonschema",
+    "pydantic",
+    "referencing"
+  ],
+  "optional_roots": [
+    "Pillow",
+    "psutil",
+    "playwright",
+    "pexpect",
+    "httpx2"
+  ],
+  "npm_declared_dependencies": {},
+  "node_gateway": "0.34.0",
+  "python_distributions": [
+    {
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "dependencies": [],
+      "incompatible": []
+    },
+    {
+      "name": "anyio",
+      "version": "4.14.2",
+      "dependencies": [
+        "idna",
+        "typing-extensions"
+      ],
+      "incompatible": []
+    },
+    {
+      "name": "attrs",
+      "version": "26.1.0",
+      "dependencies": [],
+      "incompatible": []
+    },
+    {
+      "name": "certifi",
+      "version": "2026.10.19",
+      "dependencies": [],
+      "incompatible": []
+    },
+    {
+      "name": "cffi",
+      "version": "2.1.1",
+      "dependencies": [
+        "pycparser"
+      ],
+      "incompatible": []
+    },
+    {
+      "name": "click",
+      "version": "8.4.2",
+      "dependencies": [],
+      "incompatible": []
+    },
+    {
+      "name": "cryptography",
+      "version": "50.0.0",
+      "dependencies": [
+        "cffi"
+      ],
+      "incompatible": []
+    },
+    {
+      "name": "fastmcp",
+      "version": null,
+      "dependencies": [],
+      "incompatible": []
+    },
+    {
+      "name": "greenlet",
+      "version": "3.5.5",
+      "dependencies": [],
+      "incompatible": []
+    },
+    {
+      "name": "h11",
+      "version": "0.16.0",
+      "dependencies": [],
+      "incompatible": []
+    },
+    {
+      "name": "httpcore",
+      "version": "1.0.9",
+      "dependencies": [
+        "certifi",
+        "h11"
+      ],
+      "incompatible": []
+    },
+    {
+      "name": "httpx",
+      "version": "0.28.1",
+      "dependencies": [
+        "anyio",
+        "certifi",
+        "httpcore",
+        "idna"
+      ],
+      "incompatible": []
+    },
+    {
+      "name": "httpx-sse",
+      "version": "0.4.3",
+      "dependencies": [],
+      "incompatible": []
+    },
+    {
+      "name": "httpx2",
+      "version": null,
+      "dependencies": [],
+      "incompatible": []
+    },
+    {
+      "name": "idna",
+      "version": "3.18",
+      "dependencies": [],
+      "incompatible": []
+    },
+    {
+      "name": "jsonschema",
+      "version": "4.26.0",
+      "dependencies": [
+        "attrs",
+        "jsonschema-specifications",
+        "referencing",
+        "rpds-py"
+      ],
+      "incompatible": []
+    },
+    {
+      "name": "jsonschema-specifications",
+      "version": "2025.9.1",
+      "dependencies": [
+        "referencing"
+      ],
+      "incompatible": []
+    },
+    {
+      "name": "mcp",
+      "version": "1.29.0",
+      "dependencies": [
+        "anyio",
+        "httpx",
+        "httpx-sse",
+        "jsonschema",
+        "pydantic",
+        "pydantic-settings",
+        "pyjwt",
+        "python-multipart",
+        "sse-starlette",
+        "starlette",
+        "typing-extensions",
+        "typing-inspection",
+        "uvicorn"
+      ],
+      "incompatible": []
+    },
+    {
+      "name": "pexpect",
+      "version": "4.9.0",
+      "dependencies": [
+        "ptyprocess"
+      ],
+      "incompatible": []
+    },
+    {
+      "name": "pillow",
+      "version": "13.0.0",
+      "dependencies": [],
+      "incompatible": []
+    },
+    {
+      "name": "playwright",
+      "version": "1.62.0",
+      "dependencies": [
+        "greenlet",
+        "pyee"
+      ],
+      "incompatible": []
+    },
+    {
+      "name": "psutil",
+      "version": "7.2.2",
+      "dependencies": [],
+      "incompatible": []
+    },
+    {
+      "name": "ptyprocess",
+      "version": "0.7.0",
+      "dependencies": [],
+      "incompatible": []
+    },
+    {
+      "name": "pycparser",
+      "version": "3.0",
+      "dependencies": [],
+      "incompatible": []
+    },
+    {
+      "name": "pydantic",
+      "version": "2.13.4",
+      "dependencies": [
+        "annotated-types",
+        "pydantic-core",
+        "typing-extensions",
+        "typing-inspection"
+      ],
+      "incompatible": []
+    },
+    {
+      "name": "pydantic-core",
+      "version": "2.46.4",
+      "dependencies": [
+        "typing-extensions"
+      ],
+      "incompatible": []
+    },
+    {
+      "name": "pydantic-settings",
+      "version": "2.15.0",
+      "dependencies": [
+        "pydantic",
+        "python-dotenv",
+        "typing-inspection"
+      ],
+      "incompatible": []
+    },
+    {
+      "name": "pyee",
+      "version": "13.0.1",
+      "dependencies": [
+        "typing-extensions"
+      ],
+      "incompatible": []
+    },
+    {
+      "name": "pyjwt",
+      "version": "2.13.0",
+      "dependencies": [
+        "cryptography"
+      ],
+      "incompatible": []
+    },
+    {
+      "name": "python-dotenv",
+      "version": "1.2.2",
+      "dependencies": [],
+      "incompatible": []
+    },
+    {
+      "name": "python-multipart",
+      "version": "0.0.32",
+      "dependencies": [],
+      "incompatible": []
+    },
+    {
+      "name": "referencing",
+      "version": "0.37.0",
+      "dependencies": [
+        "attrs",
+        "rpds-py",
+        "typing-extensions"
+      ],
+      "incompatible": []
+    },
+    {
+      "name": "rpds-py",
+      "version": "2026.6.3",
+      "dependencies": [],
+      "incompatible": []
+    },
+    {
+      "name": "sse-starlette",
+      "version": "3.4.8",
+      "dependencies": [
+        "anyio",
+        "starlette"
+      ],
+      "incompatible": []
+    },
+    {
+      "name": "starlette",
+      "version": "1.6.0",
+      "dependencies": [
+        "anyio",
+        "typing-extensions"
+      ],
+      "incompatible": []
+    },
+    {
+      "name": "typing-extensions",
+      "version": "4.16.0",
+      "dependencies": [],
+      "incompatible": []
+    },
+    {
+      "name": "typing-inspection",
+      "version": "0.4.3",
+      "dependencies": [
+        "typing-extensions"
+      ],
+      "incompatible": []
+    },
+    {
+      "name": "uvicorn",
+      "version": "0.52.1",
+      "dependencies": [
+        "click",
+        "h11"
+      ],
+      "incompatible": []
+    }
+  ],
+  "version_checks": {
+    "pyjwt_supported": false,
+    "mcp_1_30_or_newer_1x": false,
+    "starlette_minimum": true,
+    "fastmcp_matches_original": false
+  },
+  "sources": {
+    "mcp": "https://github.com/modelcontextprotocol/python-sdk/security/advisories/GHSA-fmmv-w9g8-j3gc",
+    "PyJWT": "https://github.com/jpadilla/pyjwt/security/advisories/GHSA-r6x4-923q-g947",
+    "starlette": "https://github.com/advisories/GHSA-jp82-jpqv-5vv3"
+  },
+  "coverage": "Selected advisories. Local metadata only. No integrity or publisher attestation. Missing packages have no resolved graph.",
+  "public_release_approved": false
+}

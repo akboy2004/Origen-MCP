@@ -1,0 +1,14 @@
+# Windows containment acceptance checklist — not an installed sandbox
+
+No OS-level isolation was implemented or tested in V10. The MCP gateway and Blender may currently run as the interactive owner. An allowlisted arbitrary Python tool is still capable of actions available to that process. Do not treat AST filtering, readOnlyHint, a separate child process, virtualenv, safe-mode flags or a tool allowlist as a sandbox.
+
+For a no-additional-license-cost staging deployment on the existing Windows machine:
+
+1. Save the live scene and create a separate test copy of the project. Do not stop or move the current production/editor processes automatically.
+2. Review every locally approved MCP executable, its interpreter, command line, working directory, package pin and transitive dependencies. Use trusted absolute paths and reviewed hashes. Do not allow remote configuration imports to start arbitrary commands automatically.
+3. For untrusted or high-risk tasks, use a separate non-administrator OS account or supported isolated VM/sandbox with its own workspace. Check Windows edition and hardware support; no purchase is authorized. Grant only the required project directory and application access. Keep OAuth secrets, browser profiles, SSH keys, personal documents and other project files outside the worker's permissions. Separate the gateway credential store from the worker. A normal Windows account is not necessarily a complete sandbox, and an existing interactive Blender instance cannot be retroactively isolated by starting its MCP bridge in another process.
+4. Restrict worker network access as appropriate for the integration, permit only necessary endpoints, and verify actual effective ACLs/firewall policy. Don't block unrelated user apps. For tools that need a live editor GUI, first verify that the restricted process can actually connect to the correct isolated editor; use local-only staging if not.
+5. Test with a disposable non-sensitive fixture: permitted project read/write, denied secret directory access, denied unrelated process/file access, allowed required network endpoints, denied unauthorized outbound access, cancellation and bounded CPU/RAM/disk usage. Confirm denial at OS level, not only at the gateway API. Verify child processes cannot escape the intended boundary. If the host lacks adequate containment, keep high-risk tools local and supervised instead of publicly exposing them.
+6. Keep model output native, including text/images/structured content. Do not forward credentials or unauthorized data. Confirm actual ChatGPT behavior; downstream client limits remain outside gateway control.
+
+These are manual acceptance criteria, not evidence of completed deployment. Use reviewed OS-specific controls such as Windows ACLs and a separately reviewed job-object/VM strategy for limits; no automated account creation, firewall changes or service restarts are included in this archive.

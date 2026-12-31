@@ -1,0 +1,15 @@
+{
+  "scope": "Offline synthetic JSON serialization and parity only; not MCP wire, real SDK or live throughput",
+  "dimensions": [
+    1536,
+    1536
+  ],
+  "encoded_bytes": 18888864,
+  "native_result_identical": true,
+  "content_order_match": true,
+  "structured_content_match": true,
+  "binary_block_count": 2,
+  "serialize_parse_seconds": 0.325414,
+  "compare_seconds": 0.795335,
+  "public_release_approved": false
+}

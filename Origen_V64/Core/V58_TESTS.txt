@@ -1,0 +1,6 @@
+..............................Executing <Task finished name='Task-152' coro=<JWTTests.test_signature_and_token_type() done, defined at /tmp/origen58/Origen_V56/Core/test_auth_assurance.py:52> result=None created at /usr/lib/python3.13/asyncio/runners.py:100> took 0.117 seconds
+......
+----------------------------------------------------------------------
+Ran 36 tests in 0.436s
+
+OK

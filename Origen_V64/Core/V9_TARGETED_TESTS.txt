@@ -1,0 +1,28 @@
+test_budget_no_truncation (test_capability_router.CapabilityTests.test_budget_no_truncation) ... ok
+test_cancellation_cleanup (test_capability_router.CapabilityTests.test_cancellation_cleanup) ... ok
+test_cross_task (test_capability_router.CapabilityTests.test_cross_task) ... ok
+test_default_deny (test_capability_router.CapabilityTests.test_default_deny) ... ok
+test_disallowed_tool (test_capability_router.CapabilityTests.test_disallowed_tool) ... ok
+test_invalid_grants (test_capability_router.CapabilityTests.test_invalid_grants) ... ok
+test_invalid_prompt_args (test_capability_router.CapabilityTests.test_invalid_prompt_args) ... ok
+test_native_prompt (test_capability_router.CapabilityTests.test_native_prompt) ... ok
+test_native_resource (test_capability_router.CapabilityTests.test_native_resource) ... ok
+test_paginated_resource_filter (test_capability_router.CapabilityTests.test_paginated_resource_filter) ... ok
+test_pagination_loop (test_capability_router.CapabilityTests.test_pagination_loop) ... ok
+test_per_resource_policy (test_capability_router.CapabilityTests.test_per_resource_policy) ... ok
+test_progress_and_late_callback (test_capability_router.CapabilityTests.test_progress_and_late_callback) ... ok
+test_prompt_filter (test_capability_router.CapabilityTests.test_prompt_filter) ... ok
+test_reported_capabilities_unchanged (test_capability_router.CapabilityTests.test_reported_capabilities_unchanged) ... ok
+test_revoked_listing (test_capability_router.CapabilityTests.test_revoked_listing) ... ok
+test_revoked_result (test_capability_router.CapabilityTests.test_revoked_result) ... ok
+test_session_reuse (test_capability_router.CapabilityTests.test_session_reuse) ... ok
+test_template_does_not_grant_read (test_capability_router.CapabilityTests.test_template_does_not_grant_read) ... ok
+test_unauthorized_no_connect (test_capability_router.CapabilityTests.test_unauthorized_no_connect) ... ok
+test_unknown_capabilities_not_fabricated (test_capability_router.CapabilityTests.test_unknown_capabilities_not_fabricated) ... ok
+test_v1_uri_bridge (test_capability_router.CapabilityTests.test_v1_uri_bridge) ... ok
+test_v1_wrapper_version_check (test_capability_router.CapabilityTests.test_v1_wrapper_version_check) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.073s
+
+OK

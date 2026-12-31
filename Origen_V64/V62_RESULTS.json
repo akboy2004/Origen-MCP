@@ -1,0 +1,989 @@
+{
+  "build": "Origen MCP V62",
+  "channel": "private candidate",
+  "assembled_utc_date": "2026-12-30",
+  "base": {
+    "release": "V61",
+    "archive_files": 640,
+    "sha256": "43dece72cb62cc65b60794ea6328a4762f1673202c4de7f33e1236ad4c7d446e",
+    "manifests_passed": 2,
+    "external_digest_available": false,
+    "git_rollback": "e974348"
+  },
+  "platform": {
+    "os": "Linux x64",
+    "node": "24.22.3",
+    "python": "3.12.14",
+    "blender": "4.3.2"
+  },
+  "core_manifest_sha256": "814244d364439562ecb84d20a6b37c5b9a561f5e34a38bc882bd1f1dc97283ac",
+  "decisions": {
+    "public_release_approved": false,
+    "production_ready": false,
+    "independent_review": false,
+    "live_owner_verified": false,
+    "owner_incident_cause_confirmed": false,
+    "windows_signed": false
+  },
+  "desktop": {
+    "tests": 72,
+    "pass": 72,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "duration_ms": 14705.997259
+  },
+  "gateway": {
+    "tests": 475,
+    "pass": 474,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 1,
+    "todo": 0,
+    "duration_ms": 169637.638345
+  },
+  "python_regression": {
+    "schema_version": 1,
+    "profile": "bundled local synthetic fixtures",
+    "unlisted_modules": [],
+    "full_suite_selected": true,
+    "modules": [
+      {
+        "module": "test_adapter_contract",
+        "status": "passed",
+        "executions": 9,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 0.73
+      },
+      {
+        "module": "test_admin_console",
+        "status": "passed",
+        "executions": 8,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 0.33
+      },
+      {
+        "module": "test_adversarial",
+        "status": "passed",
+        "executions": 15,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 2.28
+      },
+      {
+        "module": "test_assured_gateway",
+        "status": "passed",
+        "executions": 9,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 0.47
+      },
+      {
+        "module": "test_auth_assurance",
+        "status": "passed",
+        "executions": 15,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 0.34
+      },
+      {
+        "module": "test_capability_router",
+        "status": "passed",
+        "executions": 23,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 0.24
+      },
+      {
+        "module": "test_connectivity",
+        "status": "passed",
+        "executions": 17,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 0.13
+      },
+      {
+        "module": "test_defense_gateway",
+        "status": "passed",
+        "executions": 12,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 0.2
+      },
+      {
+        "module": "test_durable_tasks",
+        "status": "passed",
+        "executions": 19,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 0.47
+      },
+      {
+        "module": "test_failover_session",
+        "status": "passed",
+        "executions": 12,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 0.4
+      },
+      {
+        "module": "test_gateway_security",
+        "status": "passed",
+        "executions": 25,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 0.15
+      },
+      {
+        "module": "test_guarded_failover",
+        "status": "passed",
+        "executions": 33,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 0.7
+      },
+      {
+        "module": "test_host_acceptance",
+        "status": "passed",
+        "executions": 5,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 0.13
+      },
+      {
+        "module": "test_host_acceptance_all",
+        "status": "passed",
+        "executions": 7,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 0.22
+      },
+      {
+        "module": "test_host_sdk_smoke",
+        "status": "passed",
+        "executions": 7,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 0.22
+      },
+      {
+        "module": "test_host_staging",
+        "status": "passed",
+        "executions": 8,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 0.14
+      },
+      {
+        "module": "test_host_supervisor",
+        "status": "passed",
+        "executions": 17,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 1.35
+      },
+      {
+        "module": "test_integrated_gateway",
+        "status": "passed",
+        "executions": 14,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 0.23
+      },
+      {
+        "module": "test_interactive_gateway",
+        "status": "passed",
+        "executions": 3,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 0.17
+      },
+      {
+        "module": "test_isolated_python",
+        "status": "passed",
+        "executions": 17,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 0.11
+      },
+      {
+        "module": "test_local_progress",
+        "status": "passed",
+        "executions": 45,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 3.96
+      },
+      {
+        "module": "test_local_sessions",
+        "status": "passed",
+        "executions": 33,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 1.77
+      },
+      {
+        "module": "test_local_sse",
+        "status": "passed",
+        "executions": 27,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 1.7
+      },
+      {
+        "module": "test_loopback_mcp_http",
+        "status": "passed",
+        "executions": 40,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 2.1
+      },
+      {
+        "module": "test_managed_enrollment",
+        "status": "passed",
+        "executions": 9,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 0.23
+      },
+      {
+        "module": "test_managed_server",
+        "status": "passed",
+        "executions": 5,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 0.89
+      },
+      {
+        "module": "test_mcp_manager",
+        "status": "passed",
+        "executions": 19,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 0.26
+      },
+      {
+        "module": "test_native_local_stdio",
+        "status": "passed",
+        "executions": 9,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 0.36
+      },
+      {
+        "module": "test_oauth_access_verifier",
+        "status": "passed",
+        "executions": 7,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 0.21
+      },
+      {
+        "module": "test_oauth_metadata",
+        "status": "passed",
+        "executions": 9,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 0.17
+      },
+      {
+        "module": "test_persistent_audit",
+        "status": "passed",
+        "executions": 13,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 0.31
+      },
+      {
+        "module": "test_persistent_router",
+        "status": "passed",
+        "executions": 23,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 0.29
+      },
+      {
+        "module": "test_personal_host",
+        "status": "passed",
+        "executions": 5,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 2.2
+      },
+      {
+        "module": "test_protocol_extensions",
+        "status": "passed",
+        "executions": 14,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 0.26
+      },
+      {
+        "module": "test_regression_acceptance",
+        "status": "passed",
+        "executions": 12,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 0.16
+      },
+      {
+        "module": "test_release_check",
+        "status": "passed",
+        "executions": 4,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 0.24
+      },
+      {
+        "module": "test_remote_callbacks",
+        "status": "passed",
+        "executions": 12,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 0.13
+      },
+      {
+        "module": "test_result_fidelity",
+        "status": "passed",
+        "executions": 12,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 0.11
+      },
+      {
+        "module": "test_sdk_transports",
+        "status": "passed",
+        "executions": 6,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 0.29
+      },
+      {
+        "module": "test_secure_interactions",
+        "status": "passed",
+        "executions": 19,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 0.35
+      },
+      {
+        "module": "test_security",
+        "status": "passed",
+        "executions": 11,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 0.2
+      },
+      {
+        "module": "test_strict_token_json",
+        "status": "passed",
+        "executions": 18,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 0.49
+      },
+      {
+        "module": "test_tool_policy",
+        "status": "passed",
+        "executions": 4,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 0.16
+      },
+      {
+        "module": "test_universal_router",
+        "status": "passed",
+        "executions": 18,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 0.15
+      },
+      {
+        "module": "test_v20",
+        "status": "passed",
+        "executions": 20,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 9.05
+      },
+      {
+        "module": "test_v27",
+        "status": "passed",
+        "executions": 5,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 0.21
+      },
+      {
+        "module": "test_v29",
+        "status": "passed",
+        "executions": 36,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 0.56
+      },
+      {
+        "module": "test_v30",
+        "status": "passed",
+        "executions": 26,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 0.59
+      },
+      {
+        "module": "test_v31_safe",
+        "status": "passed",
+        "executions": 12,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 0.39
+      },
+      {
+        "module": "test_v35_boundary",
+        "status": "passed",
+        "executions": 14,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 0.1
+      },
+      {
+        "module": "test_v37_connectivity",
+        "status": "passed",
+        "executions": 26,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 0.48
+      },
+      {
+        "module": "test_v39_verification",
+        "status": "passed",
+        "executions": 8,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 0.27
+      },
+      {
+        "module": "test_v46_integration",
+        "status": "passed",
+        "executions": 14,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 2.76
+      },
+      {
+        "module": "test_v51_bridge",
+        "status": "passed",
+        "executions": 9,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 1.91
+      },
+      {
+        "module": "test_v51_wire",
+        "status": "passed",
+        "executions": 7,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 1.99
+      },
+      {
+        "module": "test_v52",
+        "status": "passed",
+        "executions": 13,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 2.47
+      },
+      {
+        "module": "test_v55",
+        "status": "passed",
+        "executions": 4,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 0.16
+      },
+      {
+        "module": "test_v56",
+        "status": "passed",
+        "executions": 10,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 0.2
+      },
+      {
+        "module": "test_v57_hardening",
+        "status": "passed",
+        "executions": 2,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 0.21
+      },
+      {
+        "module": "test_v59_security",
+        "status": "passed",
+        "executions": 17,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 0.46
+      },
+      {
+        "module": "test_v60",
+        "status": "passed",
+        "executions": 11,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 0.32
+      },
+      {
+        "module": "test_v61",
+        "status": "passed",
+        "executions": 13,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 1.33
+      },
+      {
+        "module": "test_owner62",
+        "status": "passed",
+        "executions": 9,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 4.84
+      },
+      {
+        "module": "test_editors62",
+        "status": "passed",
+        "executions": 21,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 0.46
+      },
+      {
+        "module": "test_windows_acceptance",
+        "status": "passed",
+        "executions": 6,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 0.14
+      },
+      {
+        "module": "test_wire_acceptance",
+        "status": "passed",
+        "executions": 3,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 2.14
+      },
+      {
+        "module": "test_workload_profile",
+        "status": "passed",
+        "executions": 13,
+        "skipped": 0,
+        "expected_failures": 0,
+        "seconds": 0.19
+      }
+    ],
+    "successful_module_executions": 948,
+    "all_selected_modules_passed": true,
+    "full_regression_passed": true,
+    "public_release_approved": false,
+    "limitations": "Not unique tests or live-host certification. Windows child-process containment is not verified."
+  },
+  "desktop_terminal": {
+    "platform": "linux",
+    "terminal": true,
+    "quick_cancel": true,
+    "quick_register": true,
+    "check_only_no_persistence": true,
+    "export_first_no_codex": true,
+    "verified_snippets": 5,
+    "install_twice": true,
+    "pause_resume": true,
+    "disconnect_reconnect_paused": true,
+    "retire_retains_data": true
+  },
+  "codex": {
+    "client": "codex-cli 0.172.0-alpha.2",
+    "codex_app_server_tools": 18,
+    "call_client": "MCP Python SDK",
+    "local_ping": true,
+    "queue_request_and_cancel": true,
+    "png_bytes": 478765,
+    "png_sha256": "6cd9d40e826ea98a08e785b52bf83358d8c1cbd8a20eb9606f58b9947a27321e",
+    "original_config_restored": true,
+    "temporary_home": true,
+    "model_turns": 0
+  },
+  "legacy_transport_matrix": {
+    "build": "V52",
+    "version": "0.34.0",
+    "platform": "linux",
+    "passed": true,
+    "hostVerified": false,
+    "publicReleaseApproved": false,
+    "checks": {
+      "node22": true,
+      "manifest": true,
+      "releaseMetadata": true,
+      "localTransports": true
+    },
+    "filesVerified": 644,
+    "probesPassed": 8
+  },
+  "js_sdk_isolated_legacy": {
+    "status": "passed",
+    "passed": true,
+    "transport": "stdio",
+    "protocolEra": "legacy",
+    "gatewayVersion": "0.34.0",
+    "toolCount": 3,
+    "modernProtocolVerified": false
+  },
+  "chromium_studio": {
+    "engine": "chromium",
+    "version": "156.0.8078.79",
+    "widths": [
+      320,
+      375,
+      768,
+      1440
+    ],
+    "keyboard": true,
+    "role_checks": true,
+    "offline_download": true,
+    "stale_session": true,
+    "multi_client_409": true,
+    "loss_after_release": true,
+    "long_plan": 32,
+    "visibility_event": "simulated",
+    "native_screen_reader": false
+  },
+  "legacy_browser": "Chromium passed",
+  "native_blender": {
+    "background_passed": 16,
+    "background_failed": 0,
+    "run_seconds": 48.675,
+    "process_peak_rss_KiB": 295336,
+    "ui": {
+      "virtual_display": true,
+      "software_graphics": true,
+      "simulated_keys": true,
+      "external_text_run": true,
+      "f3": true,
+      "undo": true,
+      "redo": true,
+      "readback_mm": 625,
+      "collection_once": true
+    },
+    "fit_vertices": 90000,
+    "fit_paths": 4091,
+    "copy_vertices_accepted": 1000000,
+    "legacy_preview": {
+      "setup": true,
+      "tools": 18,
+      "shape": "sphere",
+      "restarted": true,
+      "rendered": true,
+      "realBlender": true,
+      "operatorApprovals": "simulated",
+      "bytes": 151826,
+      "sha256": "3cb555d02efe6091db7186f9548f082b9c54bccbe2178f281778b6280aa65449",
+      "refusedBeforeRelease": true,
+      "replayDenied": true,
+      "originalConfigRestored": true,
+      "retired": true
+    },
+    "local_mcp_lab": {
+      "blenderProcesses": 2,
+      "loopback": true,
+      "syntheticApprovals": true,
+      "x_mm": [
+        250,
+        750
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "after": [
+        1,
+        1
+      ],
+      "replayDenied": true,
+      "unapprovedDispatchDenied": true
+    },
+    "web_example": {
+      "boxes": 3,
+      "width_mm": 1000,
+      "x_mm": 1500
+    }
+  },
+  "windows": {
+    "native": false,
+    "simulated_launcher_branches_passed": 12,
+    "pe_headers": true,
+    "rebuild_identical": true,
+    "unsigned_exe_sha256": "b09e4c125a742fdabc37f4007be0bfbdeacf75dfc9cfde23413d38f7158aa8be",
+    "native_jobs_skipped": 4,
+    "gateway_native_dpapi_skipped": 1
+  },
+  "editors": {
+    "unity": "C# syntax parse only",
+    "unreal": "Python doubles",
+    "metahuman": "Python doubles plus two native Blender geometry actions",
+    "character_routes": 7,
+    "native_unity": false,
+    "native_unreal": false,
+    "native_identity": false
+  },
+  "owner": {
+    "sdk_fixture": {
+      "asgi_owner_call": true,
+      "collection_replay_denied": true,
+      "grant_binding": true,
+      "immediate_duplicate_rejected_grant_retained": true,
+      "issuer_audience_s256": true,
+      "legacy_identity_mismatch": true,
+      "node_diagnostics": 3,
+      "outage_denied": true,
+      "refresh_rotation_reuse_denied": true,
+      "registered": 27,
+      "revocation_in_session": true,
+      "scope_and_recovery": true,
+      "sdk_pagination": true,
+      "studio_fixture_calls": 6
+    },
+    "provider_mocked": true,
+    "offline_preflight": {
+      "checks": {
+        "python_3_11_or_newer": true,
+        "package_contents": true,
+        "fastmcp_matches_original": true,
+        "packages_present": true,
+        "private_state_files": false,
+        "audit_key_format": false,
+        "owner_oauth_settings_present": false,
+        "pyjwt_supported": true,
+        "mcp_2_4_1": true,
+        "starlette_minimum": true,
+        "node_hash_matches": false,
+        "node_config_hash_matches": false,
+        "uvx_hash_matches": false,
+        "expected_origin": false,
+        "owner_identity_format": false
+      },
+      "diagnostics": {
+        "loopback_checked": false,
+        "anonymous_denied": null,
+        "discovery_match": null
+      },
+      "missing": [
+        "private_state_files",
+        "audit_key_format",
+        "owner_oauth_settings_present",
+        "node_hash_matches",
+        "node_config_hash_matches",
+        "uvx_hash_matches",
+        "expected_origin",
+        "owner_identity_format"
+      ],
+      "next_steps": [
+        "Verify the original private state and its independent audit key. Never replace an existing key to clear a warning.",
+        "Check the reviewed executable and configuration fingerprints on the owner PC.",
+        "Check the exact owner identity, OAuth settings and HTTPS origin privately."
+      ],
+      "preflight_ok": false,
+      "provider_login_verified": false,
+      "mfa_verified": false,
+      "public_release_approved": false,
+      "action": "Review missing checks on this PC. No credential, user identifier, host URL or project path is included."
+    },
+    "offline_exit": 2,
+    "offline_disposition": "expected refusal with no private provisioning",
+    "mfa_verified": null,
+    "live_code_history": -32603
+  },
+  "dependencies": {
+    "linux312": {
+      "count": 64,
+      "hashes_rechecked": true,
+      "installed_and_checked": true,
+      "pypi_findings": [
+        {
+          "name": "pillow",
+          "version": "13.0.0",
+          "advisories": [
+            "GHSA-rr9w-vmjp-9cg9"
+          ]
+        }
+      ]
+    },
+    "windows312": {
+      "count": 65,
+      "hashes_rechecked": true,
+      "installed_and_checked": false,
+      "pypi_findings": [
+        {
+          "name": "pillow",
+          "version": "13.0.0",
+          "advisories": [
+            "GHSA-rr9w-vmjp-9cg9"
+          ]
+        }
+      ]
+    },
+    "offline_wheel_tests_passed": 7
+  },
+  "performance": {
+    "linux_setup": {
+      "linux_disposable_homes": true,
+      "runs": [
+        {
+          "fresh": {
+            "wall_ms": 2449.25,
+            "cpu_ms": 3040.96
+          },
+          "check": {
+            "wall_ms": 1620.81,
+            "cpu_ms": 1997.23
+          },
+          "repeat": {
+            "wall_ms": 1639.95,
+            "cpu_ms": 2038.03
+          }
+        },
+        {
+          "fresh": {
+            "wall_ms": 1673.54,
+            "cpu_ms": 2094.68
+          },
+          "check": {
+            "wall_ms": 1579.01,
+            "cpu_ms": 1888.77
+          },
+          "repeat": {
+            "wall_ms": 1580.04,
+            "cpu_ms": 1995.2
+          }
+        },
+        {
+          "fresh": {
+            "wall_ms": 1734.08,
+            "cpu_ms": 2144.74
+          },
+          "check": {
+            "wall_ms": 1542.76,
+            "cpu_ms": 1855.25
+          },
+          "repeat": {
+            "wall_ms": 1627.79,
+            "cpu_ms": 1959.38
+          }
+        }
+      ],
+      "median_wall_ms": {
+        "fresh": 1734.08,
+        "check": 1579.01,
+        "repeat": 1627.79
+      }
+    },
+    "gateway_synthetic": {
+      "node": "v24.22.3",
+      "platform": "linux",
+      "fixtureTools": 1000,
+      "directAdvertisedTools": 1003,
+      "smartAdvertisedTools": 5,
+      "directToolDefinitionBytes": 233272,
+      "smartToolDefinitionBytes": 1318,
+      "exampleSearchResponseBytes": 392,
+      "initialDefinitionByteReductionPercent": 99.43,
+      "initialDiscoveryMs": 617.41,
+      "searchP50Ms": 74.9,
+      "searchP95Ms": 203.28,
+      "rssMiB": 103.3,
+      "note": "Synthetic local fixture; bytes are not model tokens. No real AI or game engine benchmark."
+    },
+    "soak": {
+      "passed": true,
+      "rounds": 5000,
+      "calls": 10000,
+      "reconnects": 49,
+      "elapsedMs": 20639,
+      "rssStartMiB": 35.2,
+      "rssPeakMiB": 65.9,
+      "syntheticOnly": true,
+      "hostVerified": false
+    },
+    "paced_soak": {
+      "passed": true,
+      "rounds": 5000,
+      "calls": 10000,
+      "reconnects": 49,
+      "elapsedMs": 369510,
+      "rssStartMiB": 34.9,
+      "rssPeakMiB": 59.7,
+      "syntheticOnly": true,
+      "hostVerified": false
+    }
+  },
+  "earlier_runs": {
+    "desktop": [
+      {
+        "tests": 70,
+        "pass": 68,
+        "fail": 2,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 85388.627599
+      },
+      {
+        "tests": 70,
+        "pass": 65,
+        "fail": 5,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 28706.470428
+      },
+      {
+        "tests": 70,
+        "pass": 70,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 10268.78117
+      },
+      {
+        "tests": 72,
+        "pass": 72,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 12216.1998
+      }
+    ],
+    "causes": [
+      "Source and inner manifest changed mid-development. Rebuilt and froze Core before rerunning.",
+      "Profile harness fixed to check terminal output before sending input.",
+      "Chromium export preview, selector, stale-session and CSP checks corrected in test harness.",
+      "Earlier F3 and external Text Editor path failures fixed in Blender adapter.",
+      "Website illustration render required disabling unavailable denoiser.",
+      "Optional JS SDK skipped before dedicated isolated rerun."
+    ]
+  },
+  "blocked": [
+    "Windows 10 and 11, Sandbox, ACL, DPAPI, Jobs and slow cold start",
+    "Native Unity 6 HDRP, Unreal, MetaHuman Identity and visual fidelity",
+    "Actual target GPU and manual workflow comparison",
+    "Firefox launch in restricted account, missing WebKit libraries, screen readers and phones",
+    "Optional Linux isolation profile requires system Node",
+    "Live ChatGPT and provider checks, current -32603 incident, independent security and license review"
+  ],
+  "limitations": "Summary of distinct environments. Counts can overlap. Archive comparison, archive digest and site checks are external to avoid recursive hashing."
+}
