@@ -6,6 +6,7 @@ import {startPanel} from '../panel61.mjs';
 import {dpapi} from '../origen-mcp/src/dpapi.mjs';
 import {locations,configure,disconnect,probe61} from '../install61.mjs';
 import os from 'node:os';
+import {privateTemp} from '../desktop-privacy.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {randomBytes} from 'node:crypto';
@@ -18,9 +19,10 @@ if(!results.windows){
  console.log(JSON.stringify(results));process.exitCode=2;
 }else{
  // Match the real install parent. CI's workspace temp folder can be shared.
- const folder=await fs.mkdtemp(path.join(await fs.realpath(process.env.LOCALAPPDATA||os.tmpdir()),'Origen टेस्ट 64 -'));
+ let folder;
  let step='fixture';
  try{
+  folder=await privateTemp(path.join(await fs.realpath(process.env.LOCALAPPDATA||os.tmpdir()),'Origen टेस्ट 64 -'));
   const site=locations(folder),home=path.join(folder,'local-config');
   await fs.mkdir(home);
   const config=path.join(home,'config.toml');
@@ -119,7 +121,7 @@ for await(const line of createInterface({input:process.stdin})){
   if(/^[A-Z_]+$/.test(error.code||''))results.code=error.code;
  }
  finally{
-  await fs.rm(folder,{recursive:true,force:true,maxRetries:4,retryDelay:300});
+  if(folder)await fs.rm(folder,{recursive:true,force:true,maxRetries:4,retryDelay:300});
   console.log(JSON.stringify(results,null,2));
   if(results.interrupted||!results.studioRoundTrip||!results.dpapiWrongContextDenied||!results.privateInstall||!results.roundtrip||!results.dpapi||!results.dpapiOAuth||!results.jobObjects||!results.connectMcp||results.tools!==26)process.exitCode=2;
  }

@@ -6,7 +6,7 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 import {randomUUID} from 'node:crypto';
 import {createInterface} from 'node:readline/promises';
 import {register,verify,snippet,registrationState} from './connect.mjs';
-import {verifyPrivateWindowsFolder} from './desktop-privacy.mjs';
+import {verifyPrivateWindowsFolder,privateTemp} from './desktop-privacy.mjs';
 import {readRegular} from './origen-mcp/src/admin.mjs';
 import {remoteHelp} from './remote-help.mjs';
 import {sha} from './queue56.mjs';
@@ -86,8 +86,7 @@ export async function inspectInstall(site){
 }
 export async function stageInstall(site){
  if(await exists(site.root)){await inspectInstall(site);return false;}
- const tmp=site.root+'.new-'+randomUUID();
- await fs.mkdir(tmp,{mode:0o700});
+ const tmp=await privateTemp(site.root+'.new-');
  try{
   await privateDir(tmp);
   const core=path.join(tmp,'Core'),queue=path.join(tmp,'Queue');
@@ -197,7 +196,7 @@ export async function upgradeGithub(site,confirm=ask){
   await stage(site.core,false,site.core);
   if(await confirm('Back up the installed Core and apply the V64 update? Close all clients first. Type UPGRADE > ')!=='UPGRADE')
    return 'Cancelled. Existing installation kept.';
-  const dir=await fs.mkdtemp(site.root+'.before-github-');
+  const dir=await privateTemp(site.root+'.before-github-');
   const archived=path.join(dir,'Core'),next=path.join(dir,'next');
   const old=path.join(dir,'installation.json'),fresh=path.join(dir,'next.json');
   await privateDir(dir);await fs.mkdir(next,{mode:0o700});
@@ -224,8 +223,8 @@ export async function upgradeGithub(site,confirm=ask){
 export async function repair(site){
  return exclusive(site,async()=>{
   await offline(site);
-  const id=randomUUID().slice(0,12),temp=site.root+'.stage-'+id,backup=site.root+'.backup-'+id;
-  await fs.mkdir(temp,{mode:0o700});
+  const id=randomUUID().slice(0,12),backup=site.root+'.backup-'+id;
+  const temp=await privateTemp(site.root+'.stage-');
   let moved=false,activated=false;
   try{
    await privateDir(temp);await stage(temp,true);

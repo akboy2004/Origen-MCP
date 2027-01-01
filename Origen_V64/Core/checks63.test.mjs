@@ -85,9 +85,10 @@ test('No fallback on ambiguous failure, changed context, wrong editor or malform
  }
  let active=true;await assert.rejects(planNext(sample,choices,()=>active,async()=>{active=false;return {message:{content:JSON.stringify(draft)}};}));
 });
+import {privateTemp} from './desktop-privacy.mjs';
 import {configure,locations,inspectInstall,repair,uninstall} from './install61.mjs';
 test('Repair missing Core files with backup. Uninstall only exact matches, keep notes and unrelated configuration',async t=>{
- const root=fs.mkdtempSync(path.join(process.platform==='win32'?process.env.LOCALAPPDATA:os.tmpdir(),'setup63-'));
+ const root=await privateTemp(path.join(process.platform==='win32'?process.env.LOCALAPPDATA:os.tmpdir(),'setup63-'));
  t.after(()=>fs.rmSync(root,{recursive:true,force:true,maxRetries:4}));
  const h=path.join(root,'config'),site=locations(root);fs.mkdirSync(h,{mode:0o700});
  const f=path.join(h,'config.toml');fs.writeFileSync(f,'# personal\n',{mode:0o600});
