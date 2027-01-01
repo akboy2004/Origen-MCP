@@ -186,6 +186,7 @@ export async function upgradeGithub(site,confirm=ask){
   const supported=new Set([
    'eb0f0933420eb43178e46ed85fd89b3daebefc5afb61a5558729b37cb56581c5', // Continue
    'eb58544c6a63cb102d49b9bde7304d996c2298885c37483fbd0da5e8fce00b45', // Queue test build
+   '2f23879ce391f1587c3f353be03a901989232fdcea92f717c620ee57fffd9824', // Initial Connect MCP release
    '4e1b3a038417eab81e2aa3c1f5cfca5c7c7b9afd54c62857dc9ff28c79fa3df9'  // GitHub Connect
   ]);
   failUnless(receipt.version===64&&supported.has(receipt.manifest)&&

@@ -17,7 +17,9 @@ const results={windows:process.platform==='win32',privateInstall:false,tools:0,r
 if(!results.windows){
  console.log(JSON.stringify(results));process.exitCode=2;
 }else{
- const folder=await fs.mkdtemp(path.join(await fs.realpath(os.tmpdir()),'Origen टेस्ट 62 -'));
+ // Match the real install parent. CI's workspace temp folder can be shared.
+ const folder=await fs.mkdtemp(path.join(await fs.realpath(process.env.LOCALAPPDATA||os.tmpdir()),'Origen टेस्ट 64 -'));
+ let step='fixture';
  try{
   const site=locations(folder),home=path.join(folder,'local-config');
   await fs.mkdir(home);
@@ -26,8 +28,10 @@ if(!results.windows){
   const original=change('# Disposable local host\r\n',false,[],oldTarget).next;
   await fs.writeFile(config,original,{flag:'wx'});
   const started=Date.now();
+  step='configure';
   const first=await configure(site,home);
   results.installMs=Date.now()-started;
+  step='registration';
   const active=await fs.readFile(config,'utf8');
   results.sideBySide=active.startsWith(original)&&active.includes('origen-v64');
   await fs.appendFile(config,'# external change');
@@ -38,7 +42,9 @@ if(!results.windows){
   results.backup=(await fs.readFile(first.backup,"utf8"))===original;
   if(!results.installTwice||!results.backup)throw Error();
   results.privateInstall=true;
+  step='handshake';
   results.tools=(await probe61(site.target)).length;
+  step='studio';
   const q=new Studio(site.queue);
   try{
    const x=q.call('origen_scene_request',{engine:'unity',steps:[{op:'box',id:'Check'}]}).info;
@@ -48,6 +54,31 @@ if(!results.windows){
     const a=await fetch(origin+'/state',{redirect:'error',signal:AbortSignal.timeout(5000)});
     const b=await fetch(origin+'/state',{headers:{Authorization:'Bearer '+hash.slice(1)},redirect:'error',signal:AbortSignal.timeout(5000)});
     results.studioRoundTrip=a.status===401&&b.ok&&(await b.json()).jobs[0].id===x.id;
+    step='connectMcp';
+    const file=path.join(folder,'test server.mjs');
+    await fs.writeFile(file,`import {createInterface} from 'node:readline';
+for await(const line of createInterface({input:process.stdin})){
+ const {id,method,params}=JSON.parse(line);
+ if(id===undefined)continue;
+ const result=method==='initialize'?{protocolVersion:params.protocolVersion,capabilities:{tools:{}},serverInfo:{name:'local',version:'1'}}:
+  {tools:[{name:'measure',description:'Test tool',inputSchema:{type:'object',properties:{}}}]};
+ console.log(JSON.stringify({jsonrpc:'2.0',id,result}));
+}`,{flag:'wx'});
+    async function local(op,data){
+     const reply=await fetch(origin+'/servers/'+op,{
+      headers:{Authorization:'Bearer '+hash.slice(1),Origin:origin,'Content-Type':'application/json'},
+      method:data?'POST':'GET',body:data?JSON.stringify(data):undefined,signal:AbortSignal.timeout(30000),redirect:'error'});
+     if(!reply.ok)throw Error();
+     return reply.json();
+    }
+    const plan=await local('preview',{text:'node "'+file+'"',name:'measurements'});
+    if((await local('list')).servers.length!==0)throw Error();
+    const connected=await local('confirm',{proof:plan.proof});
+    const [saved]=(await local('list')).servers;
+    const search=await local('search',{server:saved.server,query:'measure',offset:0});
+    await local('remove',{server:saved.server,id:saved.id});
+    results.connectMcp=connected.compatible===1&&saved.server==='measurements'&&search.total===1&&
+     (await local('list')).servers.length===0;
    }finally{await panel.close();}
    q.call('origen_studio_cancel',{ticket:x.ticket});
    q.pause(true);
@@ -55,12 +86,15 @@ if(!results.windows){
    q.pause(false);
    if(!results.pauseDenied||q.control())throw Error();
   }finally{q.close();}
+  step='disconnect';
   await disconnect(site,home,true);
   results.roundtrip=(await fs.readFile(config,'utf8'))===original;
+  step='dpapi';
   const sample=randomBytes(32),entropy=randomBytes(32);
   const sealed=await dpapi('protect',sample,entropy);
   results.dpapi=sample.equals(await dpapi('unprotect',sealed,entropy));
   try{await dpapi('unprotect',sealed,randomBytes(32));}catch{results.dpapiWrongContextDenied=true;}
+  step='vault';
   const remote={transport:'http',id:'fixture',url:'https://fixture.invalid/mcp',vaultProvider:'dpapi',tokenVault:path.join(folder,'test-vault.json')};
   const bundle={accessToken:randomBytes(24).toString('hex'),refreshToken:randomBytes(24).toString('hex'),profileHash:'a'.repeat(64),expiresAt:Date.now()+120000};
   await writeOAuthVault(remote,bundle);
@@ -69,16 +103,24 @@ if(!results.windows){
   let rejected=false;
   try{await readOAuthVault({...remote,id:'changed'});}catch{rejected=true;}
   results.dpapiOAuth=rejected&&(await readVault(remote))===bundle.accessToken&&(await readOAuthVault(remote)).refreshToken===next.refreshToken;
-  const python=process.argv[2];
+  step='jobObjects';
+  const python=process.argv[2]||(process.env.GITHUB_ACTIONS==='true'&&process.env.pythonLocation?
+   path.join(process.env.pythonLocation,'python.exe'):undefined);
   if(python&&path.isAbsolute(python)&&/^python(?:3(?:\.\d+)?)?\.exe$/i.test(path.basename(python))){
    const test=fileURLToPath(new URL('../origen-mcp/tests/windows_job_test.py',import.meta.url));
    const {stderr}=await promisify(execFile)(python,['-I',test],{cwd:folder,timeout:90000,windowsHide:true});
    results.jobObjects=/Ran 4 tests/.test(stderr)&&/\bOK\s*$/.test(stderr)&&!stderr.includes('skipped');
   }
- }catch{results.interrupted=true;}
+ }catch(error){
+  results.interrupted=true;
+  results.failedStep=step;
+  // Report only source locations, never credentials, command lines or user paths.
+  results.locations=[...String(error.stack).matchAll(/([\w.-]+\.mjs:\d+:\d+)/g)].slice(0,6).map(m=>m[1]);
+  if(/^[A-Z_]+$/.test(error.code||''))results.code=error.code;
+ }
  finally{
   await fs.rm(folder,{recursive:true,force:true,maxRetries:4,retryDelay:300});
   console.log(JSON.stringify(results,null,2));
-  if(results.interrupted||!results.studioRoundTrip||!results.dpapiWrongContextDenied||!results.privateInstall||!results.roundtrip||!results.dpapi||!results.dpapiOAuth||!results.jobObjects||results.tools!==23)process.exitCode=2;
+  if(results.interrupted||!results.studioRoundTrip||!results.dpapiWrongContextDenied||!results.privateInstall||!results.roundtrip||!results.dpapi||!results.dpapiOAuth||!results.jobObjects||!results.connectMcp||results.tools!==26)process.exitCode=2;
  }
 }
