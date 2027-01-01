@@ -46,3 +46,5 @@ pre:focus-visible,summary:focus-visible,#jobs:focus-visible{outline:3px solid #f
 @media(max-width:760px){.connect{grid-template-columns:minmax(0,1fr);gap:0}#chat{padding:12px}#access{font-size:11px}}
 
 #jobs .target,#jobs h3{overflow-wrap:anywhere}#jobs article{min-width:0}
+
+.add-mcp{display:inline-flex;align-items:center;min-height:44px;border-radius:10px;padding:9px 15px;background:var(--accent);color:#102d28;text-decoration:none;font-weight:700;font-size:14px}.add-mcp:focus-visible{outline:3px solid #ffd07e;outline-offset:3px}

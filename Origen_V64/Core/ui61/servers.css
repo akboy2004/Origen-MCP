@@ -1,0 +1,46 @@
+*{box-sizing:border-box} [hidden]{display:none!important}
+:root{color-scheme:dark;--bg:#0d0e10;--box:#17181b;--line:#35373d;--dim:#b2b4bd;--hot:#ff751e;--light:#f6f6f7}
+body{margin:0;font:16px/1.5 system-ui,sans-serif;color:var(--light);background:var(--bg)}
+.wrap{max-width:1140px;margin:auto;padding:0 34px}
+header{background:#101114;border-bottom:1px solid var(--line)}
+.top,.row,.logo,.buttons,.local{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top{min-height:74px}.logo{letter-spacing:-1px;font-size:22px;gap:9px}
+.local{margin-left:auto;gap:8px;color:#c5cdcb;font-size:13px}
+.local:before,.check{background:#89efbd}.local:before{content:"";height:8px;width:8px;border-radius:100%}
+.top a{color:var(--light);padding:6px 0 6px 20px;border-left:1px solid var(--line);font-size:14px;margin-left:10px}
+a{font-weight:650;text-decoration:none}h1,h2,p{margin:0}h1{font-size:clamp(40px,6vw,68px);letter-spacing:-.065em;line-height:1.1;margin:13px 0}
+h1 span,.micro,em{color:var(--hot);font-style:normal}
+h2{font-size:22px;letter-spacing:-.7px;line-height:1.2}
+p,footer{color:var(--dim)}.lead{font-size:18px;max-width:680px}
+.micro,#kind,code,#totals,.check{font:13px/1.5 ui-monospace,Consolas,monospace}
+.micro{letter-spacing:1.4px;font-weight:600}main>.micro{padding-top:54px}
+.grid{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);align-items:start;gap:22px;margin-top:35px}
+.panel{background:var(--box);padding:28px;border-radius:20px;border:1px solid var(--line);overflow-wrap:anywhere}
+.row{justify-content:space-between;gap:10px}label,b{font-weight:650}
+#kind{color:#e7be9c}textarea,input,button,.primary{font:inherit;border:1px solid #44464c;color:var(--light);background:#25262b;border-radius:10px;padding:12px 15px;min-height:46px;max-width:100%}
+textarea,input,code{background:#0e0f11;width:100%;min-width:0}
+textarea{display:block;margin:14px 0 10px;resize:vertical;min-height:132px}
+input::placeholder,textarea::placeholder{color:#979ba5}
+:focus-visible{outline:3px solid #ffaa6c;outline-offset:3px}
+.alias{margin:22px 0}.alias input{flex:1;min-width:160px}.alias small{color:var(--dim);font-weight:400;margin-left:5px}
+.hint,details,footer,#empty,.warning{font-size:14px}
+button,.primary{cursor:pointer;font-weight:650;font-size:15px;text-align:center}
+button:hover,.primary:hover{filter:brightness(1.15)}button:disabled{cursor:default;opacity:.58;filter:none}
+.primary{background:var(--hot);border-color:var(--hot);color:#17100b}
+#preview{width:100%;font-size:16px}#preview span{margin-left:6px}
+details,.buttons,footer,aside>.hint{border-top:1px solid var(--line);padding-top:19px;margin-top:22px}
+summary{cursor:pointer;font-weight:600}details p,#done p{margin:14px 0}
+code{display:block;white-space:pre-wrap;padding:13px;border-radius:8px;color:#eee;margin:7px 0 16px}
+#totals{color:var(--dim);margin:5px 0 12px}#empty{padding:24px 18px;text-align:center;border-radius:10px;border:1px dashed #43444a}
+.item{border-top:1px solid var(--line);padding:15px 0 4px}.item strong{display:block}.item span{color:#89efbd;font-size:14px}
+.item .tools{margin-top:12px}.tools ul{padding-left:20px;font:13px/1.65 monospace}
+.small{font-size:13px;padding:8px 10px;min-height:40px}
+.remove{color:#ffb7a3;background:none;border-color:transparent}
+#message:not(:empty),.warning{padding:14px;margin-top:18px;border-radius:10px;background:#3c2a1d;color:#ffd4ad}
+#message.error{background:#422624;color:#ffd1cd}
+#review h2,.item input{margin-top:10px}
+dt{font-size:13px;color:var(--dim);margin-top:14px}dd{margin-left:0;white-space:pre-wrap;font:14px/1.5 monospace}
+.buttons>*{flex:1 1 auto}.check{font-size:16px;text-align:center;line-height:44px;color:#11271c;border-radius:50%;width:44px;margin-bottom:16px}
+footer{margin:40px 0 24px}
+@media(max-width:800px){.grid{grid-template-columns:minmax(0,1fr)}.wrap{padding:0 20px}.panel{padding:21px}main>.micro{padding-top:30px}.lead{font-size:16px}}
+@media(max-width:510px){.local{display:none}.top{justify-content:space-between;min-height:62px}.top a{margin:0;padding:5px 0;border:0}.logo{font-size:18px}.wrap{padding:0 14px}.panel{padding:17px;border-radius:15px}.alias{display:block}.alias input{margin-top:9px}.grid{margin-top:22px}.item .row{gap:5px}h2{font-size:20px}}

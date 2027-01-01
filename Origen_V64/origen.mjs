@@ -8,7 +8,7 @@ async function run(){
  if(!supportedNode(process.versions.node))throw Error('Install Node.js 24 LTS using SETUP.cmd.');
  if(!process.stdin.isTTY)throw Error('Use a local terminal.');
  let mode=process.argv[2]||'start';
- if(process.argv.length>3||!['start','upgrade','claude','chat','ai','studio','cloudflare','setup-cloud','enroll','export','connect'].includes(mode))throw Error('Use ORIGEN.cmd to choose a mode.');
+ if(process.argv.length>3||!['start','servers','upgrade','claude','chat','ai','studio','cloudflare','setup-cloud','enroll','export','connect'].includes(mode))throw Error('Use ORIGEN.cmd to choose a mode.');
  const {locations,inspectInstall,stageInstall,main}=await import('./Core/install61.mjs');
  if(['connect','export'].includes(mode)){
   process.argv[2]=mode==='connect'?'hub':'export';
@@ -27,8 +27,8 @@ async function run(){
  let q,studio,stop,web,cloud;
  try{
   if(mode==='start'){
-   console.log('Origen MCP | One active request | No local AI\n1. Web chat (manual, no API key)\n2. Claude Desktop (local MCP)\n3. Studio for another MCP client\n4. Configured Cloudflare owner service\n5. Direct cloud API (requires a key, charges may apply)');
-   mode=({1:'chat',2:'claude',3:'studio',4:'cloudflare',5:'ai'})[await ask('Mode or Enter to exit > ')];
+   console.log('Origen MCP | One active request | No local AI\n1. Web chat (manual, no API key)\n2. Claude Desktop (local MCP)\n3. Studio for another MCP client\n4. Configured Cloudflare owner service\n5. Direct cloud API (requires a key, charges may apply)\n6. Connect an MCP server (paste a link, command or JSON)');
+   mode=({1:'chat',2:'claude',3:'studio',4:'cloudflare',5:'ai',6:'servers'})[await ask('Mode or Enter to exit > ')];
    if(!mode)return;
   }
   if(mode==='enroll')return await (await import('./cloud.mjs')).enroll(site,ask);
@@ -58,10 +58,13 @@ async function run(){
    console.log('ChatGPT custom MCP URL (OAuth required): '+cloud.endpoint);
   }
   console.log('Open the private link on this PC only. Keep it out of chat and screenshots.');
-  if(mode==='chat'||mode==='ai'){
+  if(mode==='chat'||mode==='ai'||mode==='servers'){
    web=await (await import('./chat.mjs')).chatPage(site,studio.url,model);
-   console.log('Web chat helper: '+web.url);
-   console.log(model?'Review each prompt in the helper. Only Send contacts the provider. Approve actions in Studio.':'No API, login or tunnel. Review and copy the prompt, then paste one JSON reply. Open Studio for approval.');
+   if(!model)studio.setHelper(web.url);
+   if(mode==='servers')console.log('Connect MCP on this computer. Open the private link below.\n'+studio.url.replace('/#','/servers#'));
+   else console.log('Web chat helper: '+web.url);
+   if(mode==='servers')console.log('Paste a trusted source, review it, then connect. Use Continue in chat to work with your saved tools.');
+   else console.log(model?'Review each prompt in the helper. Only Send contacts the provider. Approve actions in Studio.':'No API, login or tunnel. Review and copy the prompt, then paste one JSON reply. Open Studio for approval.');
   }else{
    console.log('Private Studio: '+(mode==='cloudflare'?studio.url.replace('/#','/?chat#'):studio.url));
    console.log('In your chat, use origen_github_connect for a public GitHub MCP link. For a task, use origen_find_tools to find the relevant tool, then request one action. Wait for my local review.');

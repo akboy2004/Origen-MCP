@@ -1,17 +1,19 @@
 # Origen MCP · One hub for ChatGPT and AI agents
 
-[Live website](https://origen-mcp.onrender.com/) · [English setup guide](https://origen-mcp.onrender.com/connect.html) · [Download V64](https://origen-mcp.onrender.com/download/Origen_MCP_V64.zip) · [GitHub release](https://github.com/akboy2004/Origen-MCP/releases/tag/v64.0.0-preview.1) · [License](LICENSE)
+[Live website](https://origen-mcp.onrender.com/) · [English setup guide](https://origen-mcp.onrender.com/connect.html) · [Download V64](https://origen-mcp.onrender.com/download/Origen_MCP_V64.zip) · [GitHub release](https://github.com/akboy2004/Origen-MCP/releases/tag/v64.0.0-preview.2) · [License](LICENSE)
 
 Origen lets a compatible AI client request work from the MCP servers connected to your PC. Codex is optional. Start with manual chat if you have no API key or remote MCP access.
 
 ## First run
 
 1. Install Node.js 24 LTS. Verify the [ZIP checksum](docs/download/SHA256SUMS.txt), extract the archive and open a terminal in `Origen_V64`.
-2. Run `.\ORIGEN.cmd connect` in PowerShell. Enter **A**, a short name and a trusted MCP address or local program. Check the details and type **CONNECT**. The Hub registers all compatible tools.
-3. Run `.\ORIGEN.cmd chat`. Open the local link on that PC. Copy the prepared prompt to your preferred chat and paste its JSON reply back. Review each proposed call in Studio before running it. Review the result before sharing it.
+2. Open **ADD_MCP.cmd** or run `.\ORIGEN.cmd servers`. Open the private link from the terminal. Paste a trusted MCP URL, local command, single-server JSON or supported GitHub link. Select **Review connection**, verify the details and choose **Connect server** or **Install & connect**. All compatible tools become available automatically.
+3. Choose **Continue in chat**. To reopen the helper later, run `.\ORIGEN.cmd chat` and open the local link on that PC. Copy the prepared prompt to your preferred chat and paste its JSON reply back. Review each proposed call in Studio before running it. Review the result before sharing it.
 4. After restarting your PC, start any external HTTP servers you rely on and run the chat command again. Use the same OS account. The Hub remembers your connections.
 
-On Linux use `node origen.mjs connect` and `node origen.mjs chat`. For direct ChatGPT, Claude Desktop, provider APIs, other clients and editor setup, see [the interactive connection guide](https://origen-mcp.onrender.com/connect.html#chatgpt) or the [desktop guide](Origen_V64/CHATGPT.md). A public repository URL alone cannot serve as a remote MCP endpoint.
+**Upgrading an existing V64 installation?** Close Studio and its clients, then run `.\ORIGEN.cmd upgrade` in the newly extracted folder. Confirm with **UPGRADE** to keep your saved connections. [Full connection steps and examples](https://origen-mcp.onrender.com/connect.html#hub).
+
+On Linux use `node origen.mjs servers` and `node origen.mjs chat`. For direct ChatGPT, Claude Desktop, provider APIs, other clients and editor setup, see [the interactive connection guide](https://origen-mcp.onrender.com/connect.html#chatgpt) or the [desktop guide](Origen_V64/CHATGPT.md). A public repository URL alone cannot serve as a remote MCP endpoint.
 
 ## Non-commercial use
 
@@ -46,7 +48,7 @@ The image shows the output of the local V64 adapter, with a presentation camera,
 ## Run the application
 
 1. Download the linked ZIP. Check the checksum against a trusted copy, extract the entire folder and use a private test account with Node.js 24 LTS. Read the guides before connecting. Windows users can run CHECK.cmd. Linux users can run `node Core/launch61.mjs check` inside Origen_V64. This runs the local diagnostics without requiring an AI account.
-2. Run HUB.cmd or `node Core/launch61.mjs hub`. Enter **A**, an alias and your MCP server address or trusted program. Check the publisher and type **CONNECT**. All compatible tools are available automatically. No per-tool choices are needed.
+2. Run HUB.cmd or `node Core/launch61.mjs hub`. Paste a setup at the first prompt, or enter **A** to specify a name and configure the server manually. Check the publisher and type **CONNECT**. All compatible tools are available automatically. No per-tool choices are needed.
 3. For ChatGPT follow [the setup guide](Origen_V64/CHATGPT.md) once, then use CHATGPT.cmd or `node Core/launch61.mjs chatgpt`. Ask for `origen_find_tools` and the connected server counts. The SDK test uses a substitute client. Live ChatGPT account access remains unverified.
 4. Other local agents can use OPTIONS.cmd → 6 or `node Core/launch61.mjs export`. Merge the generated snippet, restart the MCP client and open one Studio window to review calls.
 5. Optional Codex registration. Close Codex. Use CONNECT.cmd on Windows or `node Core/launch61.mjs quick` on Linux. Inspect the proposed configuration, confirm with Y and restart Codex. Ask Codex to call `origen_ping` and `origen_connection_health` on `origen-v64`. Confirm desktop revision 64.

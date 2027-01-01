@@ -1,3 +1,4 @@
+import {manager} from './add-server64.mjs';
 import {githubReviews} from './github-review64.mjs';
 import {ChatAccess} from './chat64.mjs';
 import {Projects} from './continuity63.mjs';
@@ -53,7 +54,10 @@ export async function startPanel(q,remember=false){
  for(const [name,type] of [['html','text/html'],['css','text/css'],['js','text/javascript']])
   assets.set(name==='html'?'/':'/studio.'+name,[type,await fs.readFile(new URL('./ui61/studio.'+name,import.meta.url))]);
  let origin,port,closed=false;
- const running=new Set(),github=githubReviews(q);
+ const running=new Set(),github=githubReviews(q),servers=manager(q,github);
+ let helper;
+ for(const [ext,type] of [['html','text/html'],['css','text/css'],['js','text/javascript']])
+  assets.set(ext==='html'?'/servers':'/servers.'+ext,[type,await fs.readFile(new URL('./ui61/servers.'+ext,import.meta.url))]);
  function track(work){
   const pending=work.catch(()=>{}).finally(()=>running.delete(pending));running.add(pending);
  }
@@ -79,6 +83,7 @@ export async function startPanel(q,remember=false){
     return send(404);
    }
    if(!match(req.headers.authorization,admin))return send(401);
+   if(req.method==='GET'&&req.url==='/servers/list')return send(200,{servers:servers.list(),helper});
    if(req.method==='GET'&&req.url==='/chat-settings')return send(200,chat.settings());
    if(req.method==='GET'&&req.url==='/snapshot'){
     const report=snapshot({jobs:q.overview(),paused:q.control(),...registry(),previews:q.list().filter(x=>['pending','review'].includes(x.state)).length});
@@ -88,6 +93,13 @@ export async function startPanel(q,remember=false){
     return send(200,{github:github.state(),projects:projects.overview(),paused:q.control(),jobs:q.overview(),events:q.log(),...registry(),previews:q.list().filter(x=>['pending','review'].includes(x.state)).length});
    if(req.method!=='POST'||req.headers.origin!==origin)return send(403);
    const d=await body(req);must(!closed);
+   if(['/servers/preview','/servers/confirm','/servers/remove','/servers/search'].includes(req.url)){
+    req.socket.setTimeout(240000);
+    const work=servers.request(req.url.slice(9),d);
+    track(work);
+    const result=await work;
+    return send(result.error?409:200,result);
+   }
    if(req.url==='/chat-settings')return send(200,chat.change(d));
    if(req.url==='/chat-search')return send(200,chat.call('paste','origen_find_tools',d));
    if(req.url==='/chat-preview'||req.url==='/chat-queue')return send(200,chat.manual(d.text,req.url==='/chat-queue',d.pin));
@@ -136,8 +148,8 @@ export async function startPanel(q,remember=false){
  if(remember)chat.resume();
  const heartbeat=setInterval(()=>{try{chat.beat();}catch{/* Lease expires independently. */}},10000);
  heartbeat.unref();
- return {url:origin+'/#'+admin,async close(){
-  if(closed)return;closed=true;github.close();clearInterval(heartbeat);
+ return {url:origin+'/#'+admin,setHelper(url){helper=url;},async close(){
+  if(closed)return;closed=true;servers.close();github.close();clearInterval(heartbeat);
   server.close();server.closeAllConnections();
   try{
    q.tx(()=>{

@@ -183,12 +183,12 @@
     const file=input.files[0];
     if(!file){out.textContent='The file stays on your device.';return}
     const mismatch='File differs from this V64 ZIP. Do not run it.';
-    if(file.size!==4554182){out.textContent=mismatch;return}
+    if(file.size!==4567635){out.textContent=mismatch;return}
     try{
       const hash=await crypto.subtle.digest('SHA-256',await file.arrayBuffer());
       if(file!==input.files[0])return;
       const hex=Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('');
-      out.textContent=hex==='ceadc9e57561a61cbaa02ee447e42ebfe062ac99fd3a7c22d642d21becffb530'
+      out.textContent=hex==='f6138fe269c5796bec9baf21ad5d56b684c3e52355f881f4642fe884badcf186'
         ?'SHA-256 matches this V64 ZIP. Verify publisher trust separately.':mismatch;
     }catch{out.textContent='Use HTTPS or compare the SHA-256 locally with the checksum above.'}
   };

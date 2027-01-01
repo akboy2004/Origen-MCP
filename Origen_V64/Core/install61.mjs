@@ -80,7 +80,7 @@ async function stage(core,copy=false,from=source){
 export async function inspectInstall(site){
  for(const folder of [site.root,site.core,site.queue])await privateDir(folder);
  const receipt=JSON.parse(await readRegular(path.join(site.root,'installation.json')));
- failUnless(receipt.version===64&&receipt.manifest===sha(await readRegular(path.join(source,'SHA256SUMS.txt'))),'Different or incomplete installation. Existing copy retained. V64 Continue users can close Studio and run ORIGEN.cmd upgrade.');
+ failUnless(receipt.version===64&&receipt.manifest===sha(await readRegular(path.join(source,'SHA256SUMS.txt'))),'Different or incomplete installation. Existing copy retained. Close Studio and run ORIGEN.cmd upgrade from the newly extracted V64 folder.');
  await stage(site.core);
  return receipt;
 }
@@ -173,7 +173,7 @@ async function offline(site){
  const receipt=JSON.parse(await readRegular(path.join(site.root,'installation.json')));
  failUnless(receipt.version===64&&receipt.manifest===sha(await readRegular(path.join(source,'SHA256SUMS.txt'))),'Use the matching, verified extraction for maintenance.');
 }
-// Only upgrade the two known V64 releases. The queue, saved Hub,
+// Only upgrade known V64 releases. The queue, saved Hub,
 // client paths and owner identity stay in place. Never coerce unknown versions.
 export async function upgradeGithub(site,confirm=ask){
  return exclusive(site,async()=>{
@@ -185,6 +185,7 @@ export async function upgradeGithub(site,confirm=ask){
   if(receipt.manifest===pin){await inspectInstall(site);return 'Already up to date.';}
   const supported=new Set([
    'eb0f0933420eb43178e46ed85fd89b3daebefc5afb61a5558729b37cb56581c5', // Continue
+   'eb58544c6a63cb102d49b9bde7304d996c2298885c37483fbd0da5e8fce00b45', // Queue test build
    '4e1b3a038417eab81e2aa3c1f5cfca5c7c7b9afd54c62857dc9ff28c79fa3df9'  // GitHub Connect
   ]);
   failUnless(receipt.version===64&&supported.has(receipt.manifest)&&

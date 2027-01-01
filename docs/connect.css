@@ -95,3 +95,5 @@ summary{font-size:clamp(18px,1.6vw,23px)}
   .routes a{font-size:14px;padding:11px 12px}
   .methods button{padding:6px 10px;font-size:14px}
 }
+
+.setup-window{display:block;width:100%;height:auto;border-radius:10px;margin:1rem 0;cursor:zoom-in}

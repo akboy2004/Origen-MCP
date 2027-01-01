@@ -1,5 +1,7 @@
 # Connect an MCP from a GitHub link
 
+**On your PC** · Open Connect MCP in Studio or launch ADD_MCP.cmd and open the private link. Paste the public repository root URL. Choose **Review connection**, check the release and publisher, then **Install & connect** only if you trust the software. Origen saves its compatible tools. Use **Continue in chat** to start a task.
+
 A GitHub repository contains source files. Only a compatible MCP server provides tools. To work on an ordinary code repository, first connect a trusted GitHub or filesystem MCP with access to your project.
 
 ## First run

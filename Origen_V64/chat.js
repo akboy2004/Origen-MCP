@@ -5,6 +5,7 @@ let state,busy=false;
 function paint(s){
  state=s;
  $('studio').href=s.studio;
+ $('addMcp').href=s.studio.replace('/#','/servers#');
  $('resumeTask').hidden=!s.connected;
  $('github').hidden=true;
  const api=!!s.provider;

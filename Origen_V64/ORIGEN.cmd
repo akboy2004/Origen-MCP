@@ -8,11 +8,11 @@ if not defined ORIGEN_NODE goto missing
 if not exist "%ORIGEN_NODE%" goto missing
 set "MODE=start"
 if "%~1"=="" goto run
-for %%M in (start upgrade connect claude chat ai studio cloudflare setup-cloud enroll export) do if /I "%~1"=="%%M" (
+for %%M in (start servers upgrade connect claude chat ai studio cloudflare setup-cloud enroll export) do if /I "%~1"=="%%M" (
  set "MODE=%%M"
  goto run
 )
-echo Use upgrade, connect, claude, chat, ai, studio, cloudflare, setup-cloud, enroll, export or start.
+echo Use servers, upgrade, connect, claude, chat, ai, studio, cloudflare, setup-cloud, enroll, export or start.
 exit /b 2
 :run
 "%ORIGEN_NODE%" "%~dp0origen.mjs" %MODE%

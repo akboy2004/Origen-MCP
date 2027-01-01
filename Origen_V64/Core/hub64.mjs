@@ -183,7 +183,10 @@ export async function hubMenu(q,ask){
  console.log('Origen MCP Hub   /   Saved servers');
  display(hubGroups(q).map(({server,count})=>({server,count})));
  console.log('Trusted MCP only. A local program starts for discovery and each approved call. A remote service receives requests. Never paste credentials.');
- const action=await ask('A add / L list tools / R remove / Enter exits > ');
+ console.log('Paste an MCP URL, GitHub link, trusted command or one-line JSON directly. For the visual setup open ADD_MCP.cmd.');
+ const input=await ask('Paste here / A add manually / L list tools / R remove / Enter exits > ');
+ const action=input.toUpperCase();
+ if(input&&!['A','L','R'].includes(action))return (await import('./add-server64.mjs')).pasteInTerminal(q,input,ask);
  if(action==='L'){
   const query=await ask('Search all paired tools > ');
   let page=searchHub(q,{query});

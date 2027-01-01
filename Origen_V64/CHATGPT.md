@@ -2,7 +2,7 @@
 
 [Connect an MCP from a public GitHub link](GITHUB_CONNECT.md) · With Origen connected, ask for `origen_github_connect` and give the repository URL and task. Review the package locally before installation.
 
-[Start in two commands](START_CHAT.md) · Connect servers once with `.\ORIGEN.cmd connect`. Then run `.\ORIGEN.cmd claude` for Claude Desktop or `.\ORIGEN.cmd chat` for a manual handoff with any JSON-capable cloud chat. Use `.\ORIGEN.cmd ai` for direct requests with a supported cloud API key. Each send needs your confirmation and may cost money. These paths need no public tunnel. See the linked guide for optional Cloudflare setup.
+[Start in two commands](START_CHAT.md) · Open **ADD_MCP.cmd** or run `.\ORIGEN.cmd servers`. Open the private link and paste a trusted URL, command, single-server JSON or supported GitHub repository. Review the source and connect once. Then run `.\ORIGEN.cmd claude` for Claude Desktop or `.\ORIGEN.cmd chat` for a manual handoff with any JSON-capable cloud chat. Use `.\ORIGEN.cmd ai` for direct requests with a supported cloud API key. Each send needs your confirmation and may cost money. These paths need no public tunnel. See the linked guide for optional Cloudflare setup.
 
 Connect a trusted MCP server once. All compatible tools discovered on that server become available to your private Origen connection and to local MCP clients. You can add or disconnect servers while the client is open. The AI searches by task. You do not have to choose tools, maintain an allowlist, or register each service in ChatGPT.
 
@@ -15,7 +15,8 @@ Verify the release ZIP against a trusted checksum, extract it to a new directory
 | Task | Windows | Linux, from Origen_V64 |
 |---|---|---|
 | Check installed files | CHECK.cmd | `node Core/launch61.mjs check` |
-| Connect or disconnect servers | HUB.cmd | `node Core/launch61.mjs hub` |
+| Connect MCP | ADD_MCP.cmd | `node origen.mjs servers` |
+| Terminal setup | HUB.cmd | `node Core/launch61.mjs hub` |
 | Link the official private tunnel once | LINK_CHATGPT.cmd | `node Core/launch61.mjs link` |
 | Start ChatGPT Studio or paste mode | CHATGPT.cmd | `node Core/launch61.mjs chatgpt` |
 | Export local MCP settings | OPTIONS.cmd → 6 | `node Core/launch61.mjs export` |
@@ -23,6 +24,12 @@ Verify the release ZIP against a trusted checksum, extract it to a new directory
 | Disable local tunnel auto-start | `node Core/launch61.mjs unlink` | `node Core/launch61.mjs unlink` |
 
 ### Connect your MCP servers
+
+Use **Connect MCP** in Studio or launch ADD_MCP.cmd. Paste one setup, choose **Review connection** and verify the program or address. Approve only trusted sources. Package runners such as npx and uvx can download and execute third-party software. For local commands use absolute script paths such as `node "C:/My Tools/server.mjs"`. A one-entry JSON object such as `{"mcpServers":{"design":{"url":"https://example.invalid/mcp"}}}` also works with your own URL. Keep credentials out of this field. Review the counts under **Saved servers**. Use **Add another** to connect more.
+
+### Terminal alternative
+
+Run `.\ORIGEN.cmd connect` and paste a URL, command, GitHub link or one-line JSON at the first prompt. Review it and type **CONNECT**. For manual setup follow these steps.
 
 1. Run HUB.cmd or the hub command. Enter **A** and a short unique alias such as design. Use letters, digits, underscores and hyphens. Begin with a letter or digit. The maximum is 48 characters.
 2. Enter the real Streamable HTTP address from your provider, an absolute program path followed by its argument list as a JSON array, or one server JSON object. Replace these examples with values from your trusted service.

@@ -41,6 +41,8 @@ with sync_playwright() as pw:
     page.locator('#install .snippet button').first.click()
     assert page.evaluate('navigator.clipboard.readText()')=='node --version'
     for sec in page.locator('details').all():sec.evaluate('d=>d.open=true')
+    page.locator('.setup-window').scroll_into_view_if_needed()
+    page.wait_for_function("document.querySelector('.setup-window').naturalWidth===1366")
     requests=[]
     for engine in ['unity','unreal','blender']:
         page.locator('[data-engine='+engine+']').click()
@@ -63,6 +65,8 @@ with sync_playwright() as pw:
     assert (root/'LICENSE').read_bytes()==(app/'LICENSE.txt').read_bytes()==(docs/'license.txt').read_bytes()
     for osname in ['windows','linux']:
         page.locator('#'+osname).click()
+        assert ('node origen.mjs servers' if osname=='linux' else '.\\ORIGEN.cmd servers') in page.locator('#hub pre[data-cmd]').all_text_contents()
+        assert (app/'ADD_MCP.cmd').is_file() and 'ADD_MCP.cmd' in page.locator('#hub').inner_text()
         commands=page.locator('pre[data-run]').all_text_contents()
         assert ('node Core/launch61.mjs quick' if osname=='linux' else '.\\CONNECT.cmd') in commands
         quick=page.locator('#chatgpt pre[data-cmd]').all_text_contents()

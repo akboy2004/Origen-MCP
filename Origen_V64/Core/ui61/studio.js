@@ -3,6 +3,7 @@ const startChat=location.search==='?chat';const token=location.hash.slice(1);
 history.replaceState(null,'','/');
 const $=name=>document.getElementById(name);
 const el=(tag,value='',className='')=>{const n=document.createElement(tag);n.className=className;n.textContent=value;return n;};
+$('addMcp').href='/servers#'+token;
 let reloadCatalog;
 let data,last='',busy=false,historical=false,revision=0;
 async function query(path,body){
@@ -237,7 +238,7 @@ if($('chat')&&typeof $('chat').addEventListener==='function'){
   try{
    await query('chat-settings',off?{mode:'off'}:{mode:$('mode').value,checkpoint:state.notes[Number($('attach').value)]||null});
    await loadSettings();await refresh();
-   feedback(off?'Access ended.':'Connected. MCP servers added in HUB.cmd are included automatically.');
+   feedback(off?'Access ended.':'Connected. All compatible tools from saved servers are included automatically.');
   }catch{feedback('Check the connection, project revision and pause state, then refresh tools.');}
  }
  reloadCatalog=loadSettings;

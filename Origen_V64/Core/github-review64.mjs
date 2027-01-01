@@ -25,6 +25,27 @@ export function githubReviews(q){
    return Object.fromEntries([...reviews].map(([id,r])=>[id,r.view]));
   },
   close(){closing.abort();reviews.clear();},
+  // A local operator has already reviewed this exact in-memory snapshot.
+  // Use the same queue, staging, pinning and cleanup as a client proposal.
+  async connectLocal(resolved){
+   const {repository,alias}=resolved.info;
+   requireThat(vacant(alias)&&!closing.signal.aborted);
+   const {id,pin,ticket}=q.call('origen_github_connect',{repository}).info;
+   const approval=randomBytes(24).toString('hex');
+   reviews.set(id,{resolved,pin,until:q.now()+300000,view:{approval,info:resolved.info}});
+   try{
+    await this.approve({id,pin,approval});
+    const row=q.overview().find(job=>job.id===id);
+    requireThat(row.state==='review');
+    q.decide({id,op:'release',pin:row.resultPin});
+    const {result}=q.call('origen_studio_collect',{ticket}).info;
+    if(result.status!=='connected')throw new ConnectError(result.message||'Check the repository and server requirements.');
+    return {server:result.server,compatible:result.compatible,skipped:result.skipped};
+   }finally{
+    reviews.delete(id);
+    if(q.find(id).state==='pending')q.decide({id,pin,op:'deny'});
+   }
+  },
   async inspect({id,pin}){
    prune();
    const plan=current(id,pin);

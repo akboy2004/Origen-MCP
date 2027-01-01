@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connect MCP · Origen</title>
+<link rel="stylesheet" href="/servers.css"><script src="/servers.js" defer></script>
+</head>
+<body>
+<header><div class="wrap top">
+ <strong class="logo"><svg width="31" height="34" viewBox="0 0 32 36" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M16 0 32 9V27L16 36 0 27V9ZM16 7 6 12V24L16 29 26 24V12Z"/><path d="M16 0V10M0 9 9 14M0 27 9 22M16 36V27M32 9 23 14M32 27 23 22" stroke="#101114" stroke-width="1.4"/><path d="M16 12 21 15V21L16 24 11 21V15Z" fill="#ff690d"/></svg>Origen MCP</strong>
+ <span class="local">This PC</span><a id="studio">Open Studio</a>
+</div></header>
+<main class="wrap">
+ <p class="micro">MCP HUB &nbsp; / &nbsp; CONNECTIONS</p>
+ <h1>Connect MCP<span>.</span></h1>
+ <p class="lead">Add a server once. Your AI clients can use all its compatible tools.</p>
+ <div class="grid">
+ <section class="panel" aria-label="Connect a server">
+  <div id="edit">
+   <div class="row"><label for="source">Server link or setup</label><span id="kind">Auto-detect</span></div>
+   <textarea id="source" rows="4" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" maxlength="16000" placeholder="Paste an MCP URL, GitHub link, local command or JSON configuration"></textarea>
+   <p class="hint">Use a trusted source. Keep keys, passwords and private tokens out of this box.</p>
+   <div class="row alias"><label for="alias">Server name <small>Optional</small></label><input id="alias" autocomplete="off" maxlength="48" placeholder="Name automatically" spellcheck="false"></div>
+   <button id="preview" class="primary" disabled>Review connection <span aria-hidden="true">→</span></button>
+   <details><summary>What can I paste?</summary>
+    <p>Copy one setup from your MCP provider. Replace the examples with your own details.</p>
+    <b>Streamable HTTP</b><code>https://example.com/mcp</code>
+    <b>Public GitHub MCP repository</b><code>https://github.com/OWNER/REPO</code>
+    <b>Local command</b><code>node "C:/My Tools/server.mjs"</code>
+    <p>Use an absolute script path. Supported launchers include Node, Python, npx and uvx. Package runners can download and execute third-party code.</p>
+    <b>Single server JSON</b><code>{"mcpServers":{"design":{"url":"https://example.com/mcp"}}}</code>
+    <p>For bearer authentication use a variable name like <em>HUB_DESIGN</em>. Set its value privately before launching Origen.</p>
+    <code>{"url":"https://example.com/mcp","tokenEnv":"HUB_DESIGN"}</code>
+    <p>Interactive provider sign-in and legacy SSE endpoints need a separately configured connector.</p>
+   </details>
+  </div>
+  <div id="review" hidden>
+    <p class="micro">CHECK THE SOURCE</p><h2>Review connection</h2>
+    <dl id="details"></dl>
+    <p id="caution" class="warning"></p>
+    <div class="buttons"><button id="back">Edit</button><button id="confirm" class="primary">Connect server</button></div>
+  </div>
+  <div id="done" hidden>
+   <div class="check" aria-hidden="true">OK</div><h2 id="saved"></h2>
+   <p id="result"></p>
+   <p>Try asking your assistant</p>
+   <code id="prompt"></code><button id="copy">Copy prompt</button>
+   <div class="buttons"><button id="another">+ Add another</button><a id="continue" class="primary">Continue in chat →</a></div>
+  </div>
+  <p role="status" aria-live="polite" id="message"></p>
+ </section>
+ <aside class="panel">
+  <div class="row"><h2>Saved servers</h2><button id="refresh" class="small">Refresh</button></div>
+  <div id="totals"></div><div id="list"></div>
+  <p id="empty" hidden>Add your first server on this PC. You can connect more later without choosing individual tools.</p>
+  <p class="hint">Each tool call needs your approval in Studio. Saved connections use this computer and OS profile.</p>
+ </aside>
+ </div>
+ <footer>Private setup on your computer · Keep the terminal open while you work.</footer>
+</main>
+</body></html>

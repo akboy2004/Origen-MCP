@@ -6,7 +6,7 @@ If your current AI client runs out of usage, inspect the last action in Studio a
 
 Install Node.js 24 LTS. Verify and extract the entire ZIP. Open PowerShell inside Origen_V64. On Linux, replace `.\ORIGEN.cmd` with `node origen.mjs` in these commands.
 
-1. Register each trusted external server once with `.\ORIGEN.cmd connect`. Enter A, a short name and a Streamable HTTP address or the absolute executable path and JSON arguments. Confirm the source and type CONNECT. See [examples](CHATGPT.md). For a [GitHub installation](GITHUB_CONNECT.md) or a [native 3D editor](STUDIO_GUIDE.md), use its own setup.
+1. Open **ADD_MCP.cmd** or run `.\ORIGEN.cmd servers` and open the private link. Paste one MCP URL, command, single-server JSON or supported GitHub link. Review the source and confirm. Choose **Add another** to repeat, or **Continue in chat** to use the web chat helper. See [examples](CHATGPT.md). For a [GitHub installation](GITHUB_CONNECT.md) or a [native 3D editor](STUDIO_GUIDE.md), use its own setup.
 2. Choose a client below. The Hub makes all compatible tools from connected servers available. These launchers allow one active Studio edit or Hub action at a time. Search and status calls are separate.
 3. Later, start any external HTTP services you use, then launch your preferred client again. The catalog is stored under the same OS account. Use the new local link printed on each launch. Press Enter in the terminal to close the session.
 
