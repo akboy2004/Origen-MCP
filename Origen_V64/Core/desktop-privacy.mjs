@@ -7,13 +7,13 @@ import {promisify} from 'node:util';
 const script=`
 $ErrorActionPreference = 'Stop'
 $allowed = @([Security.Principal.WindowsIdentity]::GetCurrent().User.Value,'S-1-5-18','S-1-5-32-544')
-$item = Get-Item -LiteralPath $env:ORIGEN_CHECK_FOLDER -Force
+$item = [IO.DirectoryInfo]::new($env:ORIGEN_CHECK_FOLDER)
 $paths = @($item)
-$config = Join-Path $item.FullName 'config.toml'
-if (Test-Path -LiteralPath $config) { $paths += Get-Item -LiteralPath $config -Force }
+$config = [IO.Path]::Combine($item.FullName,'config.toml')
+if ([IO.File]::Exists($config)) { $paths += [IO.FileInfo]::new($config) }
 foreach ($p in $paths) {
  if ($p.Attributes -band [IO.FileAttributes]::ReparsePoint) { exit 21 }
- $a = Get-Acl -LiteralPath $p.FullName
+ $a = $p.GetAccessControl()
  if ($allowed -notcontains $a.GetOwner([Security.Principal.SecurityIdentifier]).Value) { exit 22 }
  $rules = $a.GetAccessRules($true,$true,[Security.Principal.SecurityIdentifier])
  if ($rules.Count -eq 0) { exit 23 }
@@ -26,7 +26,7 @@ exit 0`;
 const createScript=`
 $ErrorActionPreference = 'Stop'
 $target = $env:ORIGEN_CHECK_FOLDER
-if (Test-Path -LiteralPath $target) { exit 25 }
+if ([IO.Directory]::Exists($target) -or [IO.File]::Exists($target)) { exit 25 }
 if (-not [IO.Directory]::Exists([IO.Path]::GetDirectoryName($target))) { exit 26 }
 $owner = [Security.Principal.WindowsIdentity]::GetCurrent().User
 $acl = [Security.AccessControl.DirectorySecurity]::new()
@@ -44,12 +44,19 @@ async function runFolderCheck(dir,command){
   if(!/^[A-Za-z]:[\\/]/.test(system))throw Error();
   const ps=path.join(system,'WindowsPowerShell','v1.0','powershell.exe');
   const env={ORIGEN_CHECK_FOLDER:dir,PATH:system,PSModulePath:path.join(path.dirname(ps),'Modules')};
-  for(const k of ['SystemRoot','WINDIR','TEMP','TMP','USERPROFILE','LOCALAPPDATA'])if(process.env[k])env[k]=process.env[k];
+  for(const k of ['SystemRoot','WINDIR','TEMP','TMP','USERPROFILE','LOCALAPPDATA','APPDATA','ProgramData','ProgramFiles','ProgramFiles(x86)','PUBLIC'])if(process.env[k])env[k]=process.env[k];
   await promisify(execFile)(ps,['-NoLogo','-NoProfile','-NonInteractive','-Command',command],{cwd:system,env,windowsHide:true,timeout:12000,maxBuffer:4096});
  }catch(cause){
   const error=Error('Could not confirm private Windows permissions. Check your private folder permissions. Existing permissions were left unchanged.');
   error.code=({21:'LINK',22:'OWNER',23:'EMPTY_ACL',24:'SHARED_ACL',25:'EXISTS',26:'NO_PARENT'})[cause.code]||
    (command===script?'ACL_CHECK':'ACL_CREATE');
+  error.diagnostic={
+   status:typeof cause.code==='number'||/^[A-Z_]+$/.test(cause.code||'')?cause.code:null,
+   type:/^[a-z]+$/i.test(cause.name)?cause.name:null,
+   reason:String(cause.stderr||'').match(/FullyQualifiedErrorId\s*:\s*([a-z0-9,_.-]+)/i)?.[1],
+   line:String(cause.stderr||'').match(/At line:(\d+)/)?.[1],
+   stderrSize:cause.stderr?.length
+  };
   throw error;
  }
 }

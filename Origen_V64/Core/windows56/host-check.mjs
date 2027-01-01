@@ -116,6 +116,7 @@ for await(const line of createInterface({input:process.stdin})){
  }catch(error){
   results.interrupted=true;
   results.failedStep=step;
+  results.diagnostic=error.diagnostic;
   // Report only source locations, never credentials, command lines or user paths.
   results.locations=[...String(error.stack).matchAll(/([\w.-]+\.mjs:\d+:\d+)/g)].slice(0,6).map(m=>m[1]);
   if(/^[A-Z_]+$/.test(error.code||''))results.code=error.code;
