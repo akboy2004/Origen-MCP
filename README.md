@@ -1,6 +1,6 @@
 # Origen MCP · One hub for ChatGPT and AI agents
 
-[Download V64](docs/download/Origen_MCP_V64.zip) · [English setup](Origen_V64/CHATGPT.md) · [License](LICENSE)
+[Live website](https://origen-mcp.onrender.com/) · [English setup guide](https://origen-mcp.onrender.com/connect.html) · [Download V64](https://origen-mcp.onrender.com/download/Origen_MCP_V64.zip) · [GitHub release](https://github.com/akboy2004/Origen-MCP/releases/tag/v64.0.0-preview.1) · [License](LICENSE)
 
 Origen lets a compatible AI client request work from the MCP servers connected to your PC. Codex is optional. Start with manual chat if you have no API key or remote MCP access.
 
@@ -11,7 +11,7 @@ Origen lets a compatible AI client request work from the MCP servers connected t
 3. Run `.\ORIGEN.cmd chat`. Open the local link on that PC. Copy the prepared prompt to your preferred chat and paste its JSON reply back. Review each proposed call in Studio before running it. Review the result before sharing it.
 4. After restarting your PC, start any external HTTP servers you rely on and run the chat command again. Use the same OS account. The Hub remembers your connections.
 
-On Linux use `node origen.mjs connect` and `node origen.mjs chat`. For direct ChatGPT, Claude Desktop, provider APIs, other clients and editor setup, see [the connection guide](docs/connect.html) in the website or the [desktop guide](Origen_V64/CHATGPT.md). A public repository URL alone cannot serve as a remote MCP endpoint.
+On Linux use `node origen.mjs connect` and `node origen.mjs chat`. For direct ChatGPT, Claude Desktop, provider APIs, other clients and editor setup, see [the interactive connection guide](https://origen-mcp.onrender.com/connect.html#chatgpt) or the [desktop guide](Origen_V64/CHATGPT.md). A public repository URL alone cannot serve as a remote MCP endpoint.
 
 ## Non-commercial use
 
