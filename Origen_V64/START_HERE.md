@@ -2,13 +2,13 @@
 
 **English setup** · [Full connection guide](CHATGPT.md) · [Chat, Claude and APIs](START_CHAT.md) · [GitHub servers](GITHUB_CONNECT.md)
 
-[Connect a GitHub MCP from chat](GITHUB_CONNECT.md) · Send a public repository link and your task. Check the package in local Studio before installing. Includes upgrade steps for V64 Continue.
+[Connect a GitHub MCP from chat](GITHUB_CONNECT.md) · Send a public repository link and your task. Check the package in local Studio before installing. Includes upgrade steps for V64 Continue and V64 GitHub Connect.
 
 [Start in two commands](START_CHAT.md) · Connect servers once with `.\ORIGEN.cmd connect`. Then run `.\ORIGEN.cmd claude` for Claude Desktop or `.\ORIGEN.cmd chat` for a manual handoff with any JSON-capable cloud chat. Use `.\ORIGEN.cmd ai` for direct requests with a supported cloud API key. Each send needs your confirmation and may cost money. These paths need no public tunnel. See the linked guide for optional Cloudflare setup.
 
 [Non-commercial license](LICENSE.txt) · Commercial use of the original Origen work requires written permission. [Gateway MIT terms](Core/origen-mcp/LICENSE)
 
-**Public test build · ChatGPT / MCP Hub · 31 December 2026**
+**Local test build · One active request for direct MCP connections**
 
 Windows x64 par native acceptance baaki hai. Test ke liye alag standard account use karo. ZIP ka SHA-256 sender ke digest se match karo. [Purane version se migrate ya rollback](MIGRATION.md) aur [test results aur limitations](V64_NOTES.md) pehle dekh lo.
 

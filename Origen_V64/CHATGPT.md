@@ -77,6 +77,12 @@ Run CHATGPT.cmd. Open **Paste a plan** and click **Connect**. Copy the starter i
 
 Export the six snippets for Claude, Cursor, Gemini, VS Code, Codex and generic stdio clients. Merge the matching entry into your client's settings after backing them up. Keep its absolute paths. Restart the client and open Studio. Local clients use the installed Core/desktop64.mjs with Node and share the same Hub database under your OS account. Only one Studio instance should run. The ChatGPT Studio window also handles local requests. Exported settings have no control over ChatGPT account permissions.
 
+### One action at a time
+
+When a direct tunnel or HTTPS session is active, all clients share one Studio action at a time. You can still search or check status. Finish and collect the current result or cancel the request before starting another. Check uncertain results in the target application.
+
+Studio retains up to 32 tickets for up to 30 minutes. The Hub, paired tools and GitHub connection requests share a limit of 12 submissions per minute. Cancelled calls still count. Provider limits apply separately.
+
 ### Scope
 
 The Hub handles tools over stdio or Streamable HTTP. Maximum 50 servers, 1,500 tools per server, 2 MiB catalog budget per server, supported object schemas up to 14,000 bytes, arguments up to 16 KiB. Resource limits, timeouts and validation still apply. Text can be shortened after 6,000 bytes and structured output over 12,000 bytes can be omitted. Inspect the original service for binary or incomplete results. Legacy SSE, arbitrary raw sockets, interactive downstream OAuth, complex unsupported schema keywords, resources and prompts are outside this Hub profile. Claims about external software require testing against those actual services.

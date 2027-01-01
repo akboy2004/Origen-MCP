@@ -52,7 +52,7 @@
         <pre data-cmd>node --version</pre>
         <pre data-cmd data-linux="sha256sum Origen_MCP_V64.zip">Get-FileHash -Algorithm SHA256 .\Origen_MCP_V64.zip</pre>
         <p>Compare the SHA-256 below with your result and a trusted copy. Uppercase and lowercase are equivalent. Stop on a mismatch.</p>
-        <pre data-kind="Expected SHA-256">8747f6e06234bde158c8acdbfe38981272278c325d57a16c2890aefc926845d1</pre>
+        <pre data-kind="Expected SHA-256">ceadc9e57561a61cbaa02ee447e42ebfe062ac99fd3a7c22d642d21becffb530</pre>
         <p class="hint">Native Windows acceptance is pending. The optional OrigenConnect.exe is unsigned. Keep OS protections enabled. Start in a disposable account.</p>
         <h3>Extract the whole folder</h3>
         <p>Use a fresh destination. Run the remaining commands from Origen_V64, the folder containing CONNECT.cmd and Core.</p>
@@ -72,9 +72,9 @@
         <p>In local Studio, choose <b>Review GitHub package</b>. Verify the source and release before choosing <b>Install &amp; connect</b>. The server and its dependencies run with your OS permissions. Check the tool count and choose <b>Share result</b>. Review the actual tool call separately.</p>
         <p>For manual web chat, run this command and open the private link. Enter your task and one repository URL. Choose Request GitHub connection. After sharing, choose Check result and Continue original task. Copy prompts and paste chat replies by hand.</p>
         <pre data-cmd data-linux="node origen.mjs chat">.\ORIGEN.cmd chat</pre>
-        <details><summary>Supported repositories and V64 Continue upgrade</summary>
+        <details><summary>Supported repositories and V64 upgrade</summary>
           <p>Use a public repository with one supported stdio server at its root. Origen accepts a matching npm release with one JS entry (npm 11.16+), a PyPI wheel with one console script (Python 3.12), or a standalone server.mjs with an Origen manifest. Check GITHUB_CONNECT.md in the ZIP. For Docker, credentials or a custom build, configure a trusted server manually below.</p>
-          <p>Only for the previous V64 Continue build. Close Studio and its clients, extract the new archive, run this inside the new Origen_V64 directory and confirm with UPGRADE. A fresh install can skip this step.</p>
+          <p>For V64 Continue and V64 GitHub Connect installations. Close Studio and its clients, extract the new archive, run this inside the new Origen_V64 directory and confirm with UPGRADE. A fresh install can skip this step.</p>
           <pre data-cmd data-linux="node origen.mjs upgrade">.\ORIGEN.cmd upgrade</pre>
         </details>
         <p class="result">Once connected, ask your AI to find tools by the saved server name. If the conversation stopped during approval, use the prompt below. You only need to install a particular server once.</p>
@@ -95,6 +95,10 @@
         <p>Follow the ChatGPT setup below or use the <a href="#clients">other client settings</a> and keep Studio open. Describe your task in your own words. The agent can search by server and tool name.</p>
         <pre data-kind="Prompt">Use origen_find_tools to find a tool that matches my task. Check the server, route and input schema. Explain what you will send. Wait for my request before using origen_request_tool.</pre>
         <p>Inspect the server, tool and arguments in Studio. Approve and run can execute immediately. Inspect the response before pressing Share result. Your agent can check origen_studio_status and use origen_studio_collect once. Check uncertain outcomes manually.</p>
+        <details><summary>Requests and limits</summary>
+          <p>Direct tunnel and HTTPS sessions share one active Studio action across clients. Collect the reviewed result or cancel the current request before starting another. Search and status stay available.</p>
+          <p>Studio retains up to 32 tickets for up to 30 minutes. Hub, paired editor and GitHub requests share 12 submissions per minute. Cancellations still count. Your AI provider can have separate limits.</p>
+        </details>
         <details><summary>Compatibility and updates</summary>
           <p>The Hub can store up to 50 servers and 1,500 tools per server, subject to size and schema limits. When a server’s executable or catalog changes, verify the update and reconnect that server with R then A. Other connections stay in place.</p>
           <p>Downstream interactive OAuth, legacy SSE and raw sockets are unsupported. Review text and small structured results. Unsupported schemas and binary blocks can be omitted. CHATGPT.md covers limits and troubleshooting.</p>

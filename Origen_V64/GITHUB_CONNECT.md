@@ -6,7 +6,7 @@ A GitHub repository contains source files. Only a compatible MCP server provides
 
 Use Node.js 24 LTS. Extract the full archive into a fresh folder and open PowerShell in Origen_V64. For Linux, replace .\ORIGEN.cmd with node origen.mjs in the commands below.
 
-**Upgrading from V64 Continue**. Finish pending work and close Studio, the gateway and clients. Run .\ORIGEN.cmd upgrade from the new folder and confirm with UPGRADE. The updater backs up the previous Core and preserves your Hub connections and queue. Skip this step on a fresh installation. It only supports the original V64 Continue build.
+**Upgrading from V64 Continue or V64 GitHub Connect**. Finish pending work and close Studio, the gateway and clients. Run .\ORIGEN.cmd upgrade from the new folder and confirm with UPGRADE. The updater backs up the previous Core and preserves your Hub connections and queue. Skip this step on a fresh installation. Use only an unmodified supported installation.
 
 ## From ChatGPT or another connected MCP client
 

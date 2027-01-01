@@ -212,6 +212,13 @@ test('Shared ChatGPT and local agent hub handles duplicate tool names, live addi
  assert.equal(get().result.editorText,'42');assert.throws(get);
  const changed=ask(r,10);a.title='Different contract';q.decide({...changed,op:'approve'});await dispatchHub(q,changed.id);
  assert.equal(q.overview()[0].result.status,'uncertain');assert.equal(a.calls,1);
+ // The changed contract produced an unreviewed result. Require an explicit
+ // decision before accepting the next request on this direct connection.
+ assert.equal(q.find(changed.id).state,'review');
+ assert.throws(()=>ask(r,15));
+ assert.equal(a.calls,1);
+ q.decide({id:changed.id,pin:changed.pin,op:'deny'});
+ assert.equal(q.find(changed.id).state,'cancelled');
  const pending=ask(r,15);removeHub(q,'math');assert.equal(q.find(pending.id).state,'cancelled');
  assert.throws(()=>ask(r,10));assert.equal(b.calls,0);
  assert.equal(search({}).total,7);

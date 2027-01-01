@@ -222,6 +222,11 @@ export class Studio extends Queue{
   const body=canonical(plan);must(Buffer.byteLength(body)<=24576);
   return this.tx(now=>{
    must(!this.control()&&this.db.prepare('SELECT COUNT(*) n FROM studio61').get().n<32);
+   // Direct sessions can start without the web helper's singleStudio lease.
+   // Check the shared queue inside this write transaction, across all clients.
+   const direct=this.db.prepare("SELECT 1 FROM sqlite_schema WHERE type='table' AND name='chat64'").get() &&
+    this.db.prepare("SELECT 1 FROM chat64 WHERE id=1 AND scope='connected' AND mode IN ('https','tunnel') AND expires>? AND heartbeat>?").get(now,now);
+   if(direct)must(!this.db.prepare("SELECT 1 FROM studio61 WHERE state IN ('pending','approved','running','review','released') LIMIT 1").get());
    if(plan.engine==='hub')must(hubCurrent(this,plan));
    if(plan.engine==='github'){
     must(!this.db.prepare("SELECT 1 FROM studio61 WHERE engine='github' AND state IN ('pending','approved','running','review','released')").get());

@@ -173,7 +173,7 @@ async function offline(site){
  const receipt=JSON.parse(await readRegular(path.join(site.root,'installation.json')));
  failUnless(receipt.version===64&&receipt.manifest===sha(await readRegular(path.join(source,'SHA256SUMS.txt'))),'Use the matching, verified extraction for maintenance.');
 }
-// Only upgrade the published V64 Continue core. The queue, saved Hub,
+// Only upgrade the two known V64 releases. The queue, saved Hub,
 // client paths and owner identity stay in place. Never coerce unknown versions.
 export async function upgradeGithub(site,confirm=ask){
  return exclusive(site,async()=>{
@@ -183,14 +183,17 @@ export async function upgradeGithub(site,confirm=ask){
   const receipt=JSON.parse(await readRegular(filename));
   const pin=sha(await readRegular(path.join(source,'SHA256SUMS.txt')));
   if(receipt.manifest===pin){await inspectInstall(site);return 'Already up to date.';}
-  const previous='eb0f0933420eb43178e46ed85fd89b3daebefc5afb61a5558729b37cb56581c5';
-  failUnless(receipt.version===64&&receipt.manifest===previous&&
-   sha(await readRegular(path.join(site.core,'SHA256SUMS.txt')))===previous,'This updater supports the original V64 Continue installation only.');
+  const supported=new Set([
+   'eb0f0933420eb43178e46ed85fd89b3daebefc5afb61a5558729b37cb56581c5', // Continue
+   '4e1b3a038417eab81e2aa3c1f5cfca5c7c7b9afd54c62857dc9ff28c79fa3df9'  // GitHub Connect
+  ]);
+  failUnless(receipt.version===64&&supported.has(receipt.manifest)&&
+   sha(await readRegular(path.join(site.core,'SHA256SUMS.txt')))===receipt.manifest,'Use a verified V64 Continue or GitHub Connect installation.');
   const stopped=async()=>failUnless(!isInside(site.root,source)&&!await exists(path.join(site.queue,'studio61.json')),
     'Close Studio, MCP clients and other Origen terminals. Run from the newly extracted folder.');
   await stopped();
   await stage(site.core,false,site.core);
-  if(await confirm('Back up the previous managed Core and install GitHub support? Close all clients first. Type UPGRADE > ')!=='UPGRADE')
+  if(await confirm('Back up the installed Core and apply the V64 update? Close all clients first. Type UPGRADE > ')!=='UPGRADE')
    return 'Cancelled. Existing installation kept.';
   const dir=await fs.mkdtemp(site.root+'.before-github-');
   const archived=path.join(dir,'Core'),next=path.join(dir,'next');
