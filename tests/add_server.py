@@ -13,11 +13,13 @@ with tempfile.TemporaryDirectory() as home,sync_playwright() as pw:
     node=shutil.which('node')
     env={'HOME':home,'PATH':os.environ['PATH'],'LANG':'C.UTF-8'}
     def launch():
-        proc=pexpect.spawn(node,['--import',str(root/'tests/github-fixture.mjs'),'origen.mjs','servers'],cwd=str(app),env=env,encoding='utf8',timeout=30)
-        proc.expect(r'http://127\.0\.0\.1:\d+/servers#\w{64}')
+        proc=pexpect.spawn(node,['--import',str(root/'tests/github-fixture.mjs'),'origen.mjs','chat'],cwd=str(app),env=env,encoding='utf8',timeout=30)
+        proc.expect(r'http://127\.0\.0\.1:\d+/[^\s]*#\w{64}')
         url=proc.match.group()
         proc.expect('Press Enter')
-        return proc,url
+        p.goto(url)
+        expect(p.locator('#addMcp')).to_have_attribute('href',re.compile(r'/servers#\w{64}'))
+        return proc,p.locator('#addMcp').get_attribute('href')
     def stop():
         proc.sendline('')
         proc.expect(pexpect.EOF)

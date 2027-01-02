@@ -4,7 +4,7 @@
 
 [Connect a GitHub MCP from chat](GITHUB_CONNECT.md) · Send a public repository link and your task. Check the package in local Studio before installing. Includes upgrade steps for V64 Continue and V64 GitHub Connect.
 
-[Start in two commands](START_CHAT.md) · Open **ADD_MCP.cmd** or run `.\ORIGEN.cmd servers`. Open the private link and paste a trusted URL, command, single-server JSON or supported GitHub repository. Review the source and connect once. Then run `.\ORIGEN.cmd claude` for Claude Desktop or `.\ORIGEN.cmd chat` for a manual handoff with any JSON-capable cloud chat. Use `.\ORIGEN.cmd ai` for direct requests with a supported cloud API key. Each send needs your confirmation and may cost money. These paths need no public tunnel. See the linked guide for optional Cloudflare setup.
+[Start in two commands](START_CHAT.md) · Open **ADD_MCP.cmd** or run `.\ORIGEN.cmd mcp`. Paste the setup in the terminal and review the source. Type **CONNECT** and then `/quit`. Use `.\ORIGEN.cmd claude` for Claude Desktop, `.\ORIGEN.cmd chat` for manual web chat or `.\ORIGEN.cmd ai` for a supported cloud API. Cloud API requests require a key and may incur charges.
 
 [Non-commercial license](LICENSE.txt) · Commercial use of the original Origen work requires written permission. [Gateway MIT terms](Core/origen-mcp/LICENSE)
 
@@ -15,7 +15,7 @@ Windows x64 par native acceptance baaki hai. Test ke liye alag standard account 
 ## ChatGPT aur doosre MCP agents
 
 1. Trusted Node.js 24 LTS install karo. ZIP verify karke nayi folder mein extract karo aur CHECK.cmd chalao.
-2. **ADD_MCP.cmd** kholo. Terminal mein diya private link isi PC par kholo. Apna MCP link ya command paste karo. **Review connection** mein details check karke **Connect server** dabao. Saare compatible tools automatically jud jayenge. **Saved servers** mein search aur disconnect kar sakte ho.
+2. **ADD_MCP.cmd** kholo. CMD mein `origen >` par trusted server ka link, command ya JSON paste karo. Details check karke **CONNECT** likho. Sabhi compatible tools automatically save ho jayenge. `/mcp` se server list, `/tools` se search aur `/quit` se exit kar sakte ho.
 3. Direct ChatGPT ke liye [CHATGPT.md](CHATGPT.md) mein account access aur official private tunnel ke steps follow karo. **LINK_CHATGPT.cmd** ek baar chalao. PC par private Studio link kholo aur Connect dabao. ChatGPT mein wahi private tunnel add karo. Agli baar sirf **CHATGPT.cmd** chalao. Bina API key ke manual paste mode bhi hai.
 4. ChatGPT ko bolo **“Origen se origen_find_tools call karo aur connected servers aur tool counts dikhao.”** Kaam batane par Studio mein server, tool aur arguments check karo. Approve and run ke baad result verify karo aur Share result dabao.
 5. Doosre MCP clients ke liye OPTIONS.cmd → 6 ka exported snippet use karo. STUDIO.cmd open rakho. Ek baar mein ek Studio window chalegi. [Session continue karne ke steps](SESSION.md)

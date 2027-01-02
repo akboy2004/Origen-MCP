@@ -96,4 +96,9 @@ summary{font-size:clamp(18px,1.6vw,23px)}
   .methods button{padding:6px 10px;font-size:14px}
 }
 
-.setup-window{display:block;width:100%;height:auto;border-radius:10px;margin:1rem 0;cursor:zoom-in}
+.terminal-example{background:#101113;color:#e1e4e9;border:1px solid #45464a;border-radius:12px;margin:1.25rem 0;overflow:hidden;line-height:1.55}
+.terminal-example>div{padding:12px 18px;border-bottom:1px solid #36383e;font:600 12px monospace;color:#c2c4ca;letter-spacing:.06em}
+.terminal-example samp{display:block;margin:14px 18px;font:14px/1.55 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.terminal-example b{color:#ff8c42}
+.terminal-example strong{color:#61edbe}
+.terminal-commands dt{font-family:ui-monospace,Consolas,monospace}

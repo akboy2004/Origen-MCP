@@ -178,19 +178,3 @@ export function manager(q,github){
   }
  };
 }
-
-
-// Keep the terminal shortcut on the same validation and review path.
-export async function pasteInTerminal(q,text,ask){
- const {githubReviews}=await import('./github-review64.mjs');
- const github=githubReviews(q),servers=manager(q,github);
- try{
-  const plan=await servers.request('preview',{text});
-  if(plan.error){console.log(plan.error);return;}
-  console.log(JSON.stringify(plan.details,null,2).replace(/[\p{Cf}\u007f-\u009f]/gu,'?'));
-  console.log('Only connect trusted sources. Discovery can run third-party programs on your PC. All compatible tools become available.');
-  if(await ask('Type CONNECT to approve or Enter to cancel > ')!=='CONNECT')return;
-  const out=await servers.request('confirm',{proof:plan.proof});
-  console.log(out.error||('Saved. '+out.server+' has '+out.compatible+' compatible tools. Skipped: '+out.skipped+'.'));
- }finally{servers.close();github.close();}
-}

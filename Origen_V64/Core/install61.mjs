@@ -80,7 +80,8 @@ async function stage(core,copy=false,from=source){
 export async function inspectInstall(site){
  for(const folder of [site.root,site.core,site.queue])await privateDir(folder);
  const receipt=JSON.parse(await readRegular(path.join(site.root,'installation.json')));
- failUnless(receipt.version===64&&receipt.manifest===sha(await readRegular(path.join(source,'SHA256SUMS.txt'))),'Different or incomplete installation. Existing copy retained. Close Studio and run ORIGEN.cmd upgrade from the newly extracted V64 folder.');
+ if(receipt.version!==64||receipt.manifest!==sha(await readRegular(path.join(source,'SHA256SUMS.txt'))))
+  throw Object.assign(Error('Different or incomplete installation. Existing copy retained. Close Studio and run ORIGEN.cmd upgrade from the newly extracted V64 folder.'),{upgradeRequired:true});
  await stage(site.core);
  return receipt;
 }
@@ -185,11 +186,12 @@ export async function upgradeGithub(site,confirm=ask){
   const supported=new Set([
    'eb0f0933420eb43178e46ed85fd89b3daebefc5afb61a5558729b37cb56581c5', // Continue
    'eb58544c6a63cb102d49b9bde7304d996c2298885c37483fbd0da5e8fce00b45', // Queue test build
+   'aa24f0043fa997de7831a77ee14add0ee21f4a3f5268e0991cbd4a176991f1bc', // Connect MCP preview 2
    '2f23879ce391f1587c3f353be03a901989232fdcea92f717c620ee57fffd9824', // Initial Connect MCP release
    '4e1b3a038417eab81e2aa3c1f5cfca5c7c7b9afd54c62857dc9ff28c79fa3df9'  // GitHub Connect
   ]);
   failUnless(receipt.version===64&&supported.has(receipt.manifest)&&
-   sha(await readRegular(path.join(site.core,'SHA256SUMS.txt')))===receipt.manifest,'Use a verified V64 Continue or GitHub Connect installation.');
+   sha(await readRegular(path.join(site.core,'SHA256SUMS.txt')))===receipt.manifest,'Use an unmodified, supported V64 installation.');
   const stopped=async()=>failUnless(!isInside(site.root,source)&&!await exists(path.join(site.queue,'studio61.json')),
     'Close Studio, MCP clients and other Origen terminals. Run from the newly extracted folder.');
   await stopped();
@@ -290,9 +292,9 @@ async function maintain(site){
  if(op==='U'&&await ask('Type UNINSTALL to confirm > ')==='UNINSTALL')console.log(await uninstall(site,configHome));
 }
 
-export async function main(){
+export async function main(command=process.argv[2]){
  const site=locations();
- let cmd=process.argv[2]||'menu';
+ let cmd=command||'menu';
  failUnless(process.argv.length<=3,'Unexpected arguments.');
  if(cmd==='quick'){
   console.log('Origen MCP V64  |  Local Codex setup');
@@ -317,10 +319,19 @@ export async function main(){
   failUnless(/^(?:[1-9]|1[012345678])$/.test(selection),'Choose one menu number.');
   cmd=['install','check','pair','remove','remote','export','review','pause','resume','retire','studio','routes','projects','maintain','session','hub','chatgpt','link'][Number(selection)-1];
  }
- if(cmd==='hub'){
-  await stageInstall(site);await inspectInstall(site);
+ if(cmd==='hub'||cmd==='mcp'){
+  if(!process.stdin.isTTY)throw Error('Open Origen in a local terminal.');
+  console.log('  Checking local installation...');
+  try{
+   if(await stageInstall(site))await inspectInstall(site);
+  }catch(error){
+   if(!error.upgradeRequired||cmd!=='mcp')throw error;
+   const result=await upgradeGithub(site);
+   console.log(result);
+   if(result.startsWith('Cancelled.'))return;
+  }
   const q=new Queue(site.queue);
-  try{return await (await import('./hub64.mjs')).hubMenu(q,ask);}
+  try{return await (await import('./terminal64.mjs')).connections(q,{once:cmd==='hub'});}
   finally{q.close();}
  }
  if(cmd==='maintain')return maintain(site);

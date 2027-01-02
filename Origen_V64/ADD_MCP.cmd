@@ -1,4 +1,5 @@
 @echo off
 setlocal EnableExtensions DisableDelayedExpansion
-call "%~dp0ORIGEN.cmd" servers
+title Origen MCP - Connections
+call "%~dp0ORIGEN.cmd" mcp
 exit /b %ERRORLEVEL%

@@ -1,19 +1,19 @@
 # Origen MCP · One hub for ChatGPT and AI agents
 
-[Live website](https://origen-mcp.onrender.com/) · [English setup guide](https://origen-mcp.onrender.com/connect.html) · [Download V64](https://origen-mcp.onrender.com/download/Origen_MCP_V64.zip) · [GitHub release](https://github.com/akboy2004/Origen-MCP/releases/tag/v64.0.0-preview.2) · [License](LICENSE)
+[Live website](https://origen-mcp.onrender.com/) · [English setup guide](https://origen-mcp.onrender.com/connect.html) · [Download V64](https://origen-mcp.onrender.com/download/Origen_MCP_V64.zip) · [GitHub release](https://github.com/akboy2004/Origen-MCP/releases/tag/v64.0.0-preview.3) · [License](LICENSE)
 
 Origen lets a compatible AI client request work from the MCP servers connected to your PC. Codex is optional. Start with manual chat if you have no API key or remote MCP access.
 
 ## First run
 
 1. Install Node.js 24 LTS. Verify the [ZIP checksum](docs/download/SHA256SUMS.txt), extract the archive and open a terminal in `Origen_V64`.
-2. Open **ADD_MCP.cmd** or run `.\ORIGEN.cmd servers`. Open the private link from the terminal. Paste a trusted MCP URL, local command, single-server JSON or supported GitHub link. Select **Review connection**, verify the details and choose **Connect server** or **Install & connect**. All compatible tools become available automatically.
-3. Choose **Continue in chat**. To reopen the helper later, run `.\ORIGEN.cmd chat` and open the local link on that PC. Copy the prepared prompt to your preferred chat and paste its JSON reply back. Review each proposed call in Studio before running it. Review the result before sharing it.
-4. After restarting your PC, start any external HTTP servers you rely on and run the chat command again. Use the same OS account. The Hub remembers your connections.
+2. Double-click **ADD_MCP.cmd** on Windows or run `.\ORIGEN.cmd mcp`. Paste an MCP URL, command, single-server JSON or supported GitHub link at `origen >`. Check the details and type **CONNECT**. All compatible tools become available. Press Enter at the confirmation to cancel.
+3. Paste more setups in the same terminal. Use `/mcp` for saved servers, `/tools render` to search, `/remove design` to disconnect a named server or `/help` for examples. Type `/quit` to exit.
+4. Start your usual client or run `.\ORIGEN.cmd chat` for manual web chat. Open the private helper link on this PC. Copy the prepared prompt to your preferred chat and paste its JSON reply back. Review each action and result in Studio. After a restart, start any external HTTP services and reopen your client under the same OS account.
 
-**Upgrading an existing V64 installation?** Close Studio and its clients, then run `.\ORIGEN.cmd upgrade` in the newly extracted folder. Confirm with **UPGRADE** to keep your saved connections. [Full connection steps and examples](https://origen-mcp.onrender.com/connect.html#hub).
+**Upgrading V64?** Finish pending work and close Studio and your clients. Extract the new ZIP into a fresh folder. Open ADD_MCP.cmd there and confirm with **UPGRADE** when prompted. The updater backs up the old Core and keeps your saved servers. [Connection guide and commands](https://origen-mcp.onrender.com/connect.html#hub).
 
-On Linux use `node origen.mjs servers` and `node origen.mjs chat`. For direct ChatGPT, Claude Desktop, provider APIs, other clients and editor setup, see [the interactive connection guide](https://origen-mcp.onrender.com/connect.html#chatgpt) or the [desktop guide](Origen_V64/CHATGPT.md). A public repository URL alone cannot serve as a remote MCP endpoint.
+On Linux use `node origen.mjs mcp` and `node origen.mjs chat`. For direct ChatGPT, Claude Desktop, provider APIs, other clients and editor setup, see [the interactive connection guide](https://origen-mcp.onrender.com/connect.html#chatgpt) or the [desktop guide](Origen_V64/CHATGPT.md). A public repository URL alone cannot serve as a remote MCP endpoint.
 
 ## Non-commercial use
 

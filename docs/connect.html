@@ -52,31 +52,28 @@
         <pre data-cmd>node --version</pre>
         <pre data-cmd data-linux="sha256sum Origen_MCP_V64.zip">Get-FileHash -Algorithm SHA256 .\Origen_MCP_V64.zip</pre>
         <p>Compare the SHA-256 below with your result and a trusted copy. Uppercase and lowercase are equivalent. Stop on a mismatch.</p>
-        <pre data-kind="Expected SHA-256">84d81799b5e9cc89a3ff3bbac7b6b6cf31cc6152f0c0ce30701817ced2836344</pre>
+        <pre data-kind="Expected SHA-256">e6cfd5cf48c95e65017ffa994ef70bcbfa6f0d3b34d1e00c796ff1200f4ad87a</pre>
         <p class="hint">Native Windows acceptance is pending. The optional OrigenConnect.exe is unsigned. Keep OS protections enabled. Start in a disposable account.</p>
         <h3>Extract the whole folder</h3>
         <p>Use a fresh destination. Run the remaining commands from Origen_V64, the folder containing CONNECT.cmd and Core.</p>
         <pre data-cmd data-linux="unzip -n Origen_MCP_V64.zip">Expand-Archive -LiteralPath .\Origen_MCP_V64.zip -DestinationPath .</pre>
         <pre data-cmd data-linux="cd Origen_V64">Set-Location .\Origen_V64</pre>
         <pre data-run="check">CHECK</pre>
-        <p class="result">Look for 664 verified entries, eight protocol checks, a successful local ping and PNG check, and 26 tools. Zero paired editors is expected on a fresh setup.</p>
+        <p class="result">Look for 665 verified entries, eight protocol checks, a successful local ping and PNG check, and 26 tools. Zero paired editors is expected on a fresh setup.</p>
       </section>
       <section id="hub">
         <h2>Connect an MCP server</h2>
         <p>Connect each trusted server once. All its compatible tools become available to ChatGPT and other MCP clients. Adding another server keeps your existing AI connection.</p>
-        <details><summary>Already installed an earlier V64 release?</summary>
-          <p>Finish any pending actions. Close Studio and its clients. Extract the new ZIP into a fresh directory, open Origen_V64 and run this command. For supported V64 Continue and GitHub Connect builds, confirm with <b>UPGRADE</b> to back up the old Core and keep your saved servers. Skip this step on a fresh installation.</p>
+        <h3>1. Start in Command Prompt</h3>
+        <p>After <a href="#install">extracting the full ZIP</a>, open the Origen_V64 folder and double-click <b>ADD_MCP.cmd</b> on Windows. You can also run this command from that folder.</p>
+        <pre data-cmd data-linux="node origen.mjs mcp">.\ORIGEN.cmd mcp</pre>
+        <p>Stay in this window. The <b>origen &gt;</b> prompt is ready for your first server. You can add servers without opening a browser or signing in to an AI client.</p>
+        <details><summary>Already using V64?</summary>
+          <p>Close Studio and all clients. Extract the new ZIP into a fresh directory. Run the command above. If prompted, type <b>UPGRADE</b> to back up the old installation and keep your saved connections. Press Enter to cancel. You can also run the upgrade separately.</p>
           <pre data-cmd data-linux="node origen.mjs upgrade">.\ORIGEN.cmd upgrade</pre>
         </details>
-        <h3>1. Open Connect MCP on your PC</h3>
-        <p>After <a href="#install">extracting the ZIP</a>, double-click <b>ADD_MCP.cmd</b> on Windows or run the command below. Open the private link printed in your terminal on this computer. Keep the terminal open. If Studio is already open, click <b>Connect MCP</b> there.</p>
-        <pre data-cmd data-linux="node origen.mjs servers">.\ORIGEN.cmd servers</pre>
-        <details><summary>See the Connect MCP window</summary>
-          <p>Look for the setup box and the list of saved servers. This screenshot shows a fresh installation.</p>
-          <a href="assets/connect-mcp.png" target="_blank" rel="noopener"><img class="setup-window" src="assets/connect-mcp.png" alt="Local Connect MCP window showing Server link or setup, Review connection and Saved servers. Open the full screenshot." width="1366" height="882" loading="lazy"></a>
-        </details>
-        <h3>2. Paste one setup from your provider</h3>
-        <p>Paste into <b>Server link or setup</b> in the local window. Origen detects the format and suggests a name. Keep private links, keys and tokens out of chat and this website.</p>
+        <h3>2. Paste a trusted setup</h3>
+        <p>Copy one setup from your MCP provider and paste it at the Origen prompt. Origen detects the format and suggests a server name. Keep passwords, keys and private tokens out of commands and chat.</p>
         <dl>
           <dt>Server URL</dt><dd>Copy the Streamable HTTP endpoint, usually ending in /mcp. Use HTTPS for a remote service. Start a local service first.</dd>
           <dt>GitHub</dt><dd>Paste the public root link of a <a href="#github">supported MCP repository</a>. Origen checks the project and shows package details before installation.</dd>
@@ -85,10 +82,31 @@
         </dl>
         <pre data-kind="Example · local command" data-linux='node "/opt/design/server.mjs"'>node "C:/My Tools/server.mjs"</pre>
         <pre data-kind="Example · replace the URL">{"mcpServers":{"design":{"url":"https://example.invalid/mcp"}}}</pre>
-        <h3>3. Review and connect</h3>
-        <p>Click <b>Review connection</b>. Verify the publisher, address, command and arguments. Only proceed if you trust the source. Choose <b>Connect server</b> or <b>Install &amp; connect</b> for GitHub. Programs run under your OS account. Review the compatible and skipped counts.</p>
-        <p class="result">All compatible tools are available automatically. Use <b>Add another</b> for more servers. You can search tools and disconnect a server under <b>Saved servers</b>. Other servers stay connected.</p>
-        <p>Choose <b>Continue in chat</b> for manual web chat, or use your <a href="#chatgpt">configured AI client</a>. Approve each proposed action in Studio. After a restart, start external HTTP services and reopen your usual client or run the chat command below. Your connections stay saved under the same OS account.</p>
+        <h3>3. Review and type CONNECT</h3>
+        <p>Check the server name, publisher, address or program and its arguments. Type <b>CONNECT</b> and press Enter to approve. Press Enter on its own to cancel. Local software runs with your permissions. For GitHub, check the package, version or commit before installing.</p>
+        <div class="terminal-example" aria-label="Example Origen terminal session">
+          <div>ORIGEN MCP &nbsp; / &nbsp; EXAMPLE SESSION</div>
+          <samp><b>origen &gt;</b> http://127.0.0.1:3456/mcp</samp>
+          <samp>Review connection</samp>
+          <samp>Server &nbsp;&nbsp;&nbsp; 127-0-0-1-3456<br>Transport &nbsp;Streamable HTTP<br>Endpoint &nbsp; http://127.0.0.1:3456/mcp</samp>
+          <samp>Type CONNECT to approve or press Enter to cancel &gt; <b>CONNECT</b></samp>
+          <samp><strong>Saved.</strong> 127-0-0-1-3456 has 3 compatible tools. Skipped: 0.</samp>
+          <samp><b>origen &gt;</b> /mcp</samp>
+        </div>
+        <p class="result">All compatible tools become available automatically. Paste another server in the same window or press Enter at the Origen prompt to exit. Your connections stay saved under this OS account.</p>
+        <h3>Manage servers in the same window</h3>
+        <p>Use these commands at <b>origen &gt;</b>. Replace <b>design</b> with a name from your saved list.</p>
+        <dl class="terminal-commands">
+          <dt>/mcp</dt><dd>List saved servers and tool counts.</dd>
+          <dt>/add</dt><dd>Paste another setup. For a custom name, use the example below.</dd>
+          <dt>/tools render</dt><dd>Search across servers. Use /tools on its own to browse.</dd>
+          <dt>/remove design</dt><dd>Type REMOVE to disconnect that server and cancel waiting calls. Installed files stay on your PC.</dd>
+          <dt>/help</dt><dd>Show commands and examples. Tab completes a command.</dd>
+          <dt>/quit</dt><dd>Close the terminal session.</dd>
+        </dl>
+        <pre data-kind="Example · inside Origen">/mcp add design --url https://example.invalid/mcp</pre>
+        <h3>4. Use the saved tools</h3>
+        <p>Use your <a href="#chatgpt">configured AI client</a> and review each proposed action in Studio. For manual web chat, exit the console and run the command below in your system terminal. After a restart, start any external HTTP services you need and reopen your usual client.</p>
         <pre data-cmd data-linux="node origen.mjs chat">.\ORIGEN.cmd chat</pre>
         <pre data-kind="First prompt">Use Origen MCP to find tools for my task across my connected servers. Show the proposed action and wait for approval.</pre>
         <h3 id="github">Optional · Request a GitHub installation from chat</h3>
@@ -103,7 +121,7 @@
         </details>
         <p class="result">Once connected, ask your AI to find tools by the saved server name. If the conversation stopped during approval, use the prompt below. You only need to install a particular server once.</p>
         <pre data-kind="Continue the same task">Check my existing Origen ticket. If I shared the result, collect it once. Use the connected server for the original task, and show the proposed action before requesting it. Do not reinstall or repeat a pending action.</pre>
-        <h3 id="address">Advanced · Connect in the terminal</h3>
+        <h3 id="address">Advanced · Manual entry and credentials</h3>
         <p>Use this for servers with a custom build, credentials, Docker or a private repository. Complete the publisher’s installation steps first. For an HTTP server, keep the service running. Origen starts a local stdio program as needed.</p>
         <pre data-run="hub">HUB</pre>
         <h3>1. Give the server a name</h3>
@@ -146,7 +164,7 @@
           <pre data-cmd data-linux="node origen.mjs connect">.\ORIGEN.cmd connect</pre>
           <h4>2. Start the web chat helper</h4>
           <pre data-cmd data-linux="node origen.mjs chat">.\ORIGEN.cmd chat</pre>
-          <p>If you selected Continue in chat, the helper is already open. Otherwise open the private link from your terminal on this PC. Enter one task. Choose <b>Prepare prompt</b> and review the tool details included in the text.</p>
+          <p>Open the private chat helper link from your terminal on this PC. Enter one task. Choose <b>Prepare prompt</b> and review the tool details included in the text.</p>
           <pre data-kind="Example task">Find the tools that can inspect my project. List what they can read. Wait before requesting any changes.</pre>
           <h4>3. Exchange one message at a time</h4>
           <p>Choose <b>Copy for chat</b> and paste the prepared prompt into your AI chat. Copy the single JSON reply into the helper and submit it. A search produces another prompt with matching tools. Send it back to the chat for the next step. If the reply contains commentary, ask for only the requested JSON with the same turn ID.</p>

@@ -1,6 +1,6 @@
 # Connect an MCP from a GitHub link
 
-**On your PC** · Open Connect MCP in Studio or launch ADD_MCP.cmd and open the private link. Paste the public repository root URL. Choose **Review connection**, check the release and publisher, then **Install & connect** only if you trust the software. Origen saves its compatible tools. Use **Continue in chat** to start a task.
+**On your PC** · Open ADD_MCP.cmd and paste a public GitHub repository root URL in the terminal. Origen retrieves the metadata to prepare the review. Check the publisher, version and commit. If you trust the source, type **CONNECT** to install it. Press Enter to cancel. Type `/mcp` to check the saved catalog. Use `/quit` when finished.
 
 A GitHub repository contains source files. Only a compatible MCP server provides tools. To work on an ordinary code repository, first connect a trusted GitHub or filesystem MCP with access to your project.
 
@@ -8,7 +8,7 @@ A GitHub repository contains source files. Only a compatible MCP server provides
 
 Use Node.js 24 LTS. Extract the full archive into a fresh folder and open PowerShell in Origen_V64. For Linux, replace .\ORIGEN.cmd with node origen.mjs in the commands below.
 
-**Upgrading from V64 Continue or V64 GitHub Connect**. Finish pending work and close Studio, the gateway and clients. Run .\ORIGEN.cmd upgrade from the new folder and confirm with UPGRADE. The updater backs up the previous Core and preserves your Hub connections and queue. Skip this step on a fresh installation. Use only an unmodified supported installation.
+**Upgrading V64** · Finish pending work and close Studio, the gateway and clients. Open ADD_MCP.cmd in the newly extracted folder and confirm with **UPGRADE** when prompted. You can also run `.\ORIGEN.cmd upgrade`. This backs up the previous Core and preserves saved Hub connections and the queue. Use an unmodified supported installation.
 
 ## From ChatGPT or another connected MCP client
 

@@ -2,6 +2,8 @@
 import {readOAuthVault,writeOAuthVault,readVault} from '../origen-mcp/src/vault.mjs';
 import {change,registrationState} from '../connect.mjs';
 import {Studio} from '../studio61.mjs';
+import {connections} from '../terminal64.mjs';
+import {hubGroups} from '../hub64.mjs';
 import {startPanel} from '../panel61.mjs';
 import {dpapi} from '../origen-mcp/src/dpapi.mjs';
 import {locations,configure,disconnect,probe61} from '../install61.mjs';
@@ -82,6 +84,18 @@ for await(const line of createInterface({input:process.stdin})){
     results.connectMcp=connected.compatible===1&&saved.server==='measurements'&&search.total===1&&
      (await local('list')).servers.length===0;
    }finally{await panel.close();}
+   step='terminalMcp';
+   const source='node "'+path.join(folder,'test server.mjs')+'"';
+   const answers=[source,'',source,'CONNECT','/mcp','/tools measure','/remove test-server','REMOVE','/quit'];
+   const prompts=['origen >','Type CONNECT','origen >','Type CONNECT','origen >','origen >','origen >','Type REMOVE','origen >'];
+   const io={close(){},async ask(prompt){
+    if(!prompts.length||!prompt.includes(prompts.shift()))throw Error('Unexpected prompt.');
+    if(answers.length===7&&hubGroups(q).length)throw Error('Unexpected change after cancellation.');
+    if(answers.length===5&&hubGroups(q)[0]?.count!==1)throw Error('Discovery did not complete.');
+    return answers.shift();
+   }};
+   await connections(q,{io});
+   results.terminalMcp=!answers.length&&hubGroups(q).length===0;
    q.call('origen_studio_cancel',{ticket:x.ticket});
    q.pause(true);
    try{q.call('origen_image_request',{source:'unity'});}catch{results.pauseDenied=true;}
@@ -124,6 +138,6 @@ for await(const line of createInterface({input:process.stdin})){
  finally{
   if(folder)await fs.rm(folder,{recursive:true,force:true,maxRetries:4,retryDelay:300});
   console.log(JSON.stringify(results,null,2));
-  if(results.interrupted||!results.studioRoundTrip||!results.dpapiWrongContextDenied||!results.privateInstall||!results.roundtrip||!results.dpapi||!results.dpapiOAuth||!results.jobObjects||!results.connectMcp||results.tools!==26)process.exitCode=2;
+  if(results.interrupted||!results.studioRoundTrip||!results.dpapiWrongContextDenied||!results.privateInstall||!results.roundtrip||!results.dpapi||!results.dpapiOAuth||!results.jobObjects||!results.connectMcp||!results.terminalMcp||results.tools!==26)process.exitCode=2;
  }
 }
