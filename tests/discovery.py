@@ -22,6 +22,27 @@ class Quiet(SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
 
+def check_icons(page, public):
+    links = page.locator('head link[rel=icon],head link[rel=apple-touch-icon],head link[rel=manifest]')
+    rows = links.evaluate_all("els=>els.map(x=>[x.rel,x.getAttribute('href'),x.sizes.value])")
+    icons = [tuple(row) for row in rows]
+    assert ('icon', 'favicon-96x96.png', '96x96') in icons
+    assert ('icon', 'assets/brand.svg', 'any') in icons
+    assert ('icon', 'favicon.ico', '16x16 32x32 48x48') in icons
+    assert ('apple-touch-icon', 'apple-touch-icon.png', '180x180') in icons
+    assert ('manifest', 'site.webmanifest', '') in icons
+    manifest = json.loads((DOCS / 'site.webmanifest').read_text())
+    assert {i['sizes'] for i in manifest['icons']} == {'192x192', '512x512'}
+    for _, href, size in icons + [('mobile', i['src'], i['sizes']) for i in manifest['icons']]:
+        path = DOCS / urlsplit(urljoin(public, href)).path.lstrip('/')
+        assert path.is_file(), path
+        if path.suffix == '.png':
+            png = path.read_bytes()
+            assert png.startswith(b'\x89PNG') and '%dx%d' % unpack('>II', png[16:24]) == size
+    ico = (DOCS / 'favicon.ico').read_bytes()
+    assert unpack('<HHH', ico[:6]) == (0, 1, 3)
+    assert {(ico[i], ico[i+1]) for i in (6, 22, 38)} == {(16, 16), (32, 32), (48, 48)}
+
 def metadata(browser, url):
     sitemap = ET.parse(DOCS / 'sitemap.xml')
     assert {entry.text for entry in sitemap.iterfind('.//{*}loc')} == PAGES
@@ -34,6 +55,7 @@ def metadata(browser, url):
         assert page.goto(url + public[len(PUBLIC):]).status == 200
         assert page.locator('html').get_attribute('lang') == 'en'
         assert page.locator('h1').count() == 1
+        check_icons(page, public)
         title = page.title()
         meta = page.locator('meta[content]').evaluate_all(
             "tags=>Object.fromEntries(tags.map(t=>[t.name||t.getAttribute('property'),t.content]))")
@@ -54,6 +76,8 @@ def metadata(browser, url):
         info = nodes['WebPage' if public == PUBLIC else 'TechArticle']
         assert (info['url'], info['name'], info['description'], info['image']) == (public, title, desc, image)
         if public == PUBLIC:
+            assert nodes['WebSite']['publisher']['@id'] == nodes['Organization']['@id']
+            assert nodes['Organization']['logo'] == PUBLIC + 'assets/icon-512.png'
             assert nodes['SoftwareApplication']['downloadUrl'] == PUBLIC + 'download/Origen_MCP_V64.zip'
         else:
             assert nodes['BreadcrumbList']['itemListElement'][-1]['item'] == public
@@ -80,7 +104,7 @@ def metadata(browser, url):
         if item.fragment:
             assert item.fragment in targets[item.path], link
     page.close()
-    print('Static titles, canonicals, social cards, JSON-LD, sitemap, README and internal links passed.')
+    print('Static titles, favicons, canonicals, social cards, JSON-LD, sitemap, README and internal links passed.')
 
 def terminal(browser, url):
     page = browser.new_page(permissions=['clipboard-read', 'clipboard-write'], reduced_motion='reduce')
