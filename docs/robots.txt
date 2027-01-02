@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://origen-mcp.onrender.com/sitemap.xml

@@ -1,0 +1,25 @@
+.reference{max-width:870px;margin:54px auto 64px}
+.reference code{font-size:.9em;color:var(--text);overflow-wrap:anywhere}
+.launchers,.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.launchers .snippet{margin:0 0 8px}
+.snippet>div{min-height:44px}
+.snippet button{font-weight:600}
+.builder{padding:22px;background:var(--card);border:1px solid var(--soft);border-radius:16px}
+.builder .snippet,.fields input{background:var(--bg);margin-bottom:0}
+.fields{grid-template-columns:2fr 1fr}
+.fields label{display:grid;gap:8px;font-size:15px;font-weight:600;min-width:0}
+.fields input{width:100%;min-width:0;color:var(--text);padding:12px;font:500 16px var(--mono);border-radius:8px;border:1px solid var(--line)}
+.builder .issue{margin-bottom:0;color:var(--note)}
+.shortcuts{display:grid;grid-template-columns:minmax(165px,25%) 1fr;margin:24px 0 32px}
+.shortcuts dt,.shortcuts dd{border-top:1px solid var(--soft);margin:0;padding:17px 0;line-height:1.5}
+.shortcuts dt{font:500 16px/1.5 var(--mono);color:var(--note)}
+.shortcuts dd{color:var(--sub);font-size:17px}
+@media(max-width:650px){
+  .launchers,.fields,.shortcuts{grid-template-columns:1fr}
+  .builder{padding:14px}
+  .shortcuts dt{padding-bottom:4px}
+  .shortcuts dd{padding-top:0;border-top:0;font-size:16px}
+  .reference{margin-top:32px}
+}
+
+.fields[hidden]{display:none}

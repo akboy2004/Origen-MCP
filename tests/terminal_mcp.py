@@ -57,6 +57,13 @@ with tempfile.TemporaryDirectory() as tmp:
     p=launch('mcp')
     send('/help')
     p.expect_exact('/mcp add design')
+    # The command reference formats this for a local Streamable HTTP server.
+    send('/mcp add studio_2 --url http://127.0.0.1:4567/mcp')
+    p.expect_exact('studio_2')
+    p.expect_exact('Streamable HTTP')
+    p.expect_exact('Type CONNECT')
+    p.sendline('')
+    p.expect_exact('Cancelled.')
     send('https://example.invalid/mcp')
     p.expect_exact('Streamable HTTP')
     p.expect_exact('Type CONNECT')
@@ -107,7 +114,8 @@ with tempfile.TemporaryDirectory() as tmp:
     p.expect_exact('1 server  /  1000 tools')
     send('/quit')
     finish(p)
-    assert 'http://127.0.0.1:' not in transcript.getvalue()
+    # The only loopback endpoint displayed is the one the user provided.
+    assert 'http://127.0.0.1:' not in transcript.getvalue().replace('http://127.0.0.1:4567/mcp', '')
     assert 'private link' not in transcript.getvalue()
     assert not (home/'OrigenMCP-V64/Queue/studio61.json').exists()
     print('PASS terminal only, cancel, retry, multiline JSON, search, duplicate, offline GitHub, persistence, menu 6 and removal.')

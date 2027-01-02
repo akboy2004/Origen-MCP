@@ -3,9 +3,71 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Connect Origen MCP V64 · Installation &amp; editor guide</title>
-  <meta name="description" content="Connect ChatGPT, Claude Desktop, a cloud API or another MCP client to your tools. Follow Windows and Linux commands and review your first request in Studio.">
+  <title>How to Connect MCP Servers to ChatGPT and Claude | Origen MCP</title>
+  <meta name="description" content="Install Origen MCP, add local or remote servers and connect ChatGPT or Claude Desktop. Follow Windows and Linux setup steps and review your first tool call.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://origen-mcp.onrender.com/connect.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Origen MCP">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="How to Connect MCP Servers to ChatGPT and Claude | Origen MCP">
+  <meta property="og:description" content="Install Origen MCP, add local or remote servers and connect ChatGPT or Claude Desktop. Follow Windows and Linux setup steps and review your first tool call.">
+  <meta property="og:url" content="https://origen-mcp.onrender.com/connect.html">
+  <meta property="og:image" content="https://origen-mcp.onrender.com/assets/origen-setup.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Origen MCP setup guide for Windows and Linux">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Connect MCP Servers to ChatGPT and Claude | Origen MCP">
+  <meta name="twitter:description" content="Install Origen MCP, add local or remote servers and connect ChatGPT or Claude Desktop. Follow Windows and Linux setup steps and review your first tool call.">
+  <meta name="twitter:image" content="https://origen-mcp.onrender.com/assets/origen-setup.png">
+  <meta name="twitter:image:alt" content="Origen MCP setup guide for Windows and Linux">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://origen-mcp.onrender.com/connect.html#page",
+        "name": "How to Connect MCP Servers to ChatGPT and Claude | Origen MCP",
+        "url": "https://origen-mcp.onrender.com/connect.html",
+        "inLanguage": "en",
+        "description": "Install Origen MCP, add local or remote servers and connect ChatGPT or Claude Desktop. Follow Windows and Linux setup steps and review your first tool call.",
+        "image": "https://origen-mcp.onrender.com/assets/origen-setup.png",
+        "isPartOf": {
+          "@id": "https://origen-mcp.onrender.com/#website"
+        },
+        "about": {
+          "@id": "https://origen-mcp.onrender.com/#software"
+        },
+        "headline": "How to Connect MCP Servers to ChatGPT and Claude | Origen MCP",
+        "mainEntityOfPage": "https://origen-mcp.onrender.com/connect.html"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://origen-mcp.onrender.com/connect.html#breadcrumbs",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Origen MCP",
+            "item": "https://origen-mcp.onrender.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Setup guide",
+            "item": "https://origen-mcp.onrender.com/connect.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <meta name="theme-color" content="#08090b">
   <link rel="icon" href="assets/brand.svg">
+  <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="connect.css">
   <script src="theme.js"></script>
@@ -14,7 +76,7 @@
 <body>
 <a class="skip" href="#install">Skip to installation</a>
 <header><div class="wrap top">
-  <a class="brand" href="index.html#overview"><svg aria-hidden="true" viewBox="0 0 60 66" stroke="none" fill="currentColor">
+  <a class="brand" href="./#overview"><svg aria-hidden="true" viewBox="0 0 60 66" stroke="none" fill="currentColor">
     <path id="facet" d="M29 1.5 3 16.5l11.5 6.4L29 14.5Z"/>
     <use href="#facet" transform="rotate(60 30 33)"/><use href="#facet" transform="rotate(120 30 33)"/>
     <use href="#facet" transform="rotate(180 30 33)"/><use href="#facet" transform="rotate(240 30 33)"/><use href="#facet" transform="rotate(300 30 33)"/>
@@ -28,9 +90,9 @@
 </div></header>
 <main class="wrap">
   <div class="intro">
-    <a class="kicker" href="index.html#docs">V64 &nbsp;/&nbsp; Docs &nbsp;/&nbsp; Connection guide</a>
-    <h1>Connect your tools<span>.</span></h1>
-    <p>Start with the full download. Connect each MCP server once, then use your preferred chat to find tools and review one action at a time.</p>
+    <a class="kicker" href="./#docs">V64 &nbsp;/&nbsp; Docs &nbsp;/&nbsp; Connection guide</a>
+    <h1>Set up Origen MCP<span>.</span></h1>
+    <p>Install Origen MCP on Windows or Linux. Add local and remote MCP servers, connect ChatGPT or Claude Desktop, and review your first tool call in Studio.</p>
     <nav class="routes" aria-label="Common connection guides">
       <a href="#install">First setup</a><a href="#github">GitHub link</a><a href="#paste">Web chat</a><a href="#direct">Direct ChatGPT</a><a href="#cloudflare">Cloudflare</a><a href="#claude">Claude Desktop</a><a href="#api">Cloud API</a><a href="#clients">Other clients</a>
     </nav>
@@ -53,7 +115,7 @@
         <pre data-cmd data-linux="sha256sum Origen_MCP_V64.zip">Get-FileHash -Algorithm SHA256 .\Origen_MCP_V64.zip</pre>
         <p>Compare the SHA-256 below with your result and a trusted copy. Uppercase and lowercase are equivalent. Stop on a mismatch.</p>
         <pre data-kind="Expected SHA-256">e6cfd5cf48c95e65017ffa994ef70bcbfa6f0d3b34d1e00c796ff1200f4ad87a</pre>
-        <p class="hint">Native Windows acceptance is pending. The optional OrigenConnect.exe is unsigned. Keep OS protections enabled. Start in a disposable account.</p>
+        <p class="hint">Automated Windows Server checks passed. Hands-on Windows desktop testing is still pending. The optional OrigenConnect.exe is unsigned. Keep OS protections enabled. Start in a disposable account.</p>
         <h3>Extract the whole folder</h3>
         <p>Use a fresh destination. Run the remaining commands from Origen_V64, the folder containing CONNECT.cmd and Core.</p>
         <pre data-cmd data-linux="unzip -n Origen_MCP_V64.zip">Expand-Archive -LiteralPath .\Origen_MCP_V64.zip -DestinationPath .</pre>
@@ -105,6 +167,7 @@
           <dt>/quit</dt><dd>Close the terminal session.</dd>
         </dl>
         <pre data-kind="Example · inside Origen">/mcp add design --url https://example.invalid/mcp</pre>
+        <p>See the <a href="mcp-commands.html">MCP command reference</a> for a local URL builder, examples and troubleshooting.</p>
         <h3>4. Use the saved tools</h3>
         <p>Use your <a href="#chatgpt">configured AI client</a> and review each proposed action in Studio. For manual web chat, exit the console and run the command below in your system terminal. After a restart, start any external HTTP services you need and reopen your usual client.</p>
         <pre data-cmd data-linux="node origen.mjs chat">.\ORIGEN.cmd chat</pre>
@@ -284,7 +347,7 @@
           <h3>Blender · Tested on Linux 4.3.2</h3>
           <p>Use Object Mode and Unit Scale 1.0 in an empty file. Choose Text Editor → Text → Open, load the external file below, then click Run Script. Keep link61.py beside it.</p>
           <pre data-kind="File in the extracted folder">Core/editors/blender61.py</pre>
-          <p>For the full layout, use Transit-Plan.json from your ZIP or generate a custom Blender plan in <a href="index.html#workflow">Workflow</a>.</p>
+          <p>For the full layout, use Transit-Plan.json from your ZIP or generate a custom Blender plan in <a href="./#workflow">Workflow</a>.</p>
         </div>
         <div data-for="unity" hidden>
           <h3>Unity 6 · Experimental</h3>
@@ -438,7 +501,7 @@ generic.json</pre>
         </details>
         <details><summary>All 26 desktop tools</summary><div id="tools"></div></details>
       </section>
-      <a href="index.html#workflow" class="backlink">← Back to the interactive workflow</a>
+      <a href="./#workflow" class="backlink">← Back to the interactive workflow</a>
     </div>
   </div>
 </main>

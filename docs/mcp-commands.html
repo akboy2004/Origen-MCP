@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MCP Terminal Commands for Windows and Linux | Origen MCP</title>
+  <meta name="description" content="Build a local MCP connection command, add a stdio or HTTP server, search tools and disconnect servers with Origen MCP. Includes examples and troubleshooting.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://origen-mcp.onrender.com/mcp-commands.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Origen MCP">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="MCP Terminal Commands for Windows and Linux | Origen MCP">
+  <meta property="og:description" content="Build a local MCP connection command, add a stdio or HTTP server, search tools and disconnect servers with Origen MCP. Includes examples and troubleshooting.">
+  <meta property="og:url" content="https://origen-mcp.onrender.com/mcp-commands.html">
+  <meta property="og:image" content="https://origen-mcp.onrender.com/assets/origen-terminal.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Origen MCP terminal commands and examples for Windows and Linux">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MCP Terminal Commands for Windows and Linux | Origen MCP">
+  <meta name="twitter:description" content="Build a local MCP connection command, add a stdio or HTTP server, search tools and disconnect servers with Origen MCP. Includes examples and troubleshooting.">
+  <meta name="twitter:image" content="https://origen-mcp.onrender.com/assets/origen-terminal.png">
+  <meta name="twitter:image:alt" content="Origen MCP terminal commands and examples for Windows and Linux">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://origen-mcp.onrender.com/mcp-commands.html#page",
+        "name": "MCP Terminal Commands for Windows and Linux | Origen MCP",
+        "url": "https://origen-mcp.onrender.com/mcp-commands.html",
+        "inLanguage": "en",
+        "description": "Build a local MCP connection command, add a stdio or HTTP server, search tools and disconnect servers with Origen MCP. Includes examples and troubleshooting.",
+        "image": "https://origen-mcp.onrender.com/assets/origen-terminal.png",
+        "isPartOf": {
+          "@id": "https://origen-mcp.onrender.com/#website"
+        },
+        "about": {
+          "@id": "https://origen-mcp.onrender.com/#software"
+        },
+        "headline": "MCP Terminal Commands for Windows and Linux | Origen MCP",
+        "mainEntityOfPage": "https://origen-mcp.onrender.com/mcp-commands.html"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://origen-mcp.onrender.com/mcp-commands.html#breadcrumbs",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Origen MCP",
+            "item": "https://origen-mcp.onrender.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Terminal commands",
+            "item": "https://origen-mcp.onrender.com/mcp-commands.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <meta name="theme-color" content="#08090b">
+  <link rel="icon" href="assets/brand.svg">
+  <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="connect.css">
+  <script src="theme.js"></script>
+  <script defer src="commands.js"></script>
+  <link rel="stylesheet" href="commands.css">
+</head>
+<body>
+<a class="skip" href="#start">Skip to commands</a>
+<header><div class="wrap top">
+  <a class="brand" href="./#overview"><svg aria-hidden="true" viewBox="0 0 60 66" stroke="none" fill="currentColor">
+    <path id="facet" d="M29 1.5 3 16.5l11.5 6.4L29 14.5Z"/>
+    <use href="#facet" transform="rotate(60 30 33)"/><use href="#facet" transform="rotate(120 30 33)"/>
+    <use href="#facet" transform="rotate(180 30 33)"/><use href="#facet" transform="rotate(240 30 33)"/><use href="#facet" transform="rotate(300 30 33)"/>
+    <path fill="#ff5a00" d="m30 22 10 5.5v11L30 44l-10-5.5v-11Z"/>
+  </svg>Origen MCP</a>
+  <div class="utilities">
+    <a class="repo" href="https://github.com/akboy2004/Origen-MCP" target="_blank" rel="noopener">GitHub ↗</a>
+    <button class="theme" aria-label="Switch theme"><svg class="sun" viewBox="0 0 32 32"><circle cx="16" cy="16" r="8"/><path d="M16 1v4m0 22v4M1 16h4m22 0h4M5 5l3 3m16 16 3 3M5 27l3-3M24 8l3-3"/></svg><svg class="moon" viewBox="0 0 32 32"><path d="M27 20A12 12 0 0 1 12 5a12 12 0 1 0 15 15Z"/></svg></button>
+    <a class="btn header-download" href="download/Origen_MCP_V64.zip" download>↓ Download V64</a>
+  </div>
+</div></header>
+<main class="wrap">
+  <div class="intro">
+    <a class="kicker" href="connect.html#hub">V64 &nbsp;/&nbsp; Docs &nbsp;/&nbsp; Terminal reference</a>
+    <h1>MCP terminal commands<span>.</span></h1>
+    <p>Connect local and remote MCP servers, find tools and manage saved connections from one Origen prompt on Windows or Linux.</p>
+    <nav class="routes" aria-label="On this page">
+      <a href="#start">Start here</a><a href="#builder">Local command builder</a><a href="#commands">Slash commands</a><a href="#troubleshooting">Troubleshooting</a>
+    </nav>
+  </div>
+  <div class="reference instructions">
+    <section id="start">
+      <h2>Open the MCP console</h2>
+      <p><a href="connect.html#install">Verify and extract the full ZIP</a> and install Node.js 24 LTS. Open the <code>Origen_V64</code> folder. On Windows you can double-click <code>ADD_MCP.cmd</code> or use the command below.</p>
+      <div class="launchers">
+        <div class="snippet"><div>Windows</div><pre>.\ORIGEN.cmd mcp</pre></div>
+        <div class="snippet"><div>Linux</div><pre>node origen.mjs mcp</pre></div>
+      </div>
+      <p>When you see <code>origen &gt;</code>, paste a trusted MCP endpoint, a command, a single-server JSON configuration or a <a href="connect.html#github">supported GitHub repository</a>. Origen suggests a name. You can also supply your own name using the examples below.</p>
+    </section>
+    <section id="builder">
+      <h2>Connect a local HTTP server</h2>
+      <p>Use this example if your MCP server is already running on this computer at <code>/mcp</code>. Enter its port from the provider’s setup instructions. The builder formats text locally and never contacts the server.</p>
+      <div class="builder">
+        <div class="fields" hidden>
+          <label>Server name<input id="server-name" value="design" maxlength="48" spellcheck="false" autocomplete="off"></label>
+          <label>Local port<input id="server-port" inputmode="numeric" value="3456" maxlength="5" autocomplete="off"></label>
+        </div>
+        <p class="issue" role="alert" hidden></p>
+        <div class="snippet"><div>Paste at origen &gt;</div><pre id="generated">/mcp add design --url http://127.0.0.1:3456/mcp</pre></div>
+      </div>
+      <p class="result">Review the endpoint in your terminal. Type <b>CONNECT</b> to discover and save compatible tools. Press Enter to cancel. Paste another setup in the same session to add more servers.</p>
+      <h3>Remote Streamable HTTP</h3>
+      <p>Replace the example with your provider’s HTTPS endpoint. Keep credentials out of URLs, commands and chat. For bearer or API key access, use <a href="connect.html#address">environment variable names</a>.</p>
+      <div class="snippet"><div>Remote URL example</div><pre>/mcp add maps --url https://example.invalid/mcp</pre></div>
+      <h3>Local stdio program</h3>
+      <p>Verify the publisher first. Discovery starts the program under your OS account. Replace the example with an absolute path to your trusted server script. Use quotes around paths with spaces.</p>
+      <div class="snippet"><div>Windows example</div><pre>/mcp add units -- node "C:/My Tools/server.mjs"</pre></div>
+      <div class="snippet"><div>Linux example</div><pre>/mcp add units -- node "/opt/my-tools/server.mjs"</pre></div>
+    </section>
+    <section id="commands">
+      <h2>Slash commands</h2>
+      <p>Enter these at the Origen prompt. Press Tab to complete a command. Replace <code>design</code> with a saved server name.</p>
+      <dl class="shortcuts">
+        <dt>/mcp</dt><dd>List saved servers and their compatible tool counts.</dd>
+        <dt>/add</dt><dd>Enter a new server setup. You can also paste it directly.</dd>
+        <dt>/tools</dt><dd>Browse the catalog. Type Y at the prompt for the next page.</dd>
+        <dt>/tools render</dt><dd>Find tools that mention “render” in the server name, tool name or description.</dd>
+        <dt>/remove design</dt><dd>Review the server name and type REMOVE to disconnect it. Pending calls are cancelled. Installed files remain on your computer.</dd>
+        <dt>/help</dt><dd>Display the command list and sample syntax.</dd>
+        <dt>/quit</dt><dd>Exit the console. Saved servers remain available to the same OS account.</dd>
+      </dl>
+      <p>Next, <a href="connect.html#chatgpt">connect your AI client</a>. Ask it to use <code>origen_find_tools</code> to find a relevant tool. Approve each proposed call in Studio and check the result before sharing.</p>
+    </section>
+    <section id="troubleshooting">
+      <h2>Troubleshooting</h2>
+      <h3>My server is listed, but the call fails</h3>
+      <p>The saved list shows the last discovered catalog. Start the HTTP service again or confirm that the stdio program still exists. If the executable or tools changed, verify the update and reconnect only that server.</p>
+      <h3>Two servers use the same name</h3>
+      <p>Check <code>/mcp</code> for existing names. Give the new server a different name with <code>/mcp add</code>. If the same setup is already saved, reuse that connection.</p>
+      <h3>My provider needs a sign-in</h3>
+      <p>Origen supports configured credential references. Downstream interactive OAuth and legacy SSE require a compatible connector. A direct connection from a hosted chat has <a href="connect.html#direct">separate setup requirements</a>.</p>
+      <a class="guide-link" href="connect.html">Read the full setup guide →</a>
+    </section>
+  </div>
+  <div id="feedback" role="status"></div>
+</main>
+<footer><div class="wrap"><a href="./">Origen MCP</a><a href="license.txt">Non-commercial license</a><a href="#start">Back to commands ↑</a></div></footer>
+</body>
+</html>
