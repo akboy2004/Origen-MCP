@@ -1,6 +1,6 @@
 # Origen MCP V64 · Transit walkthrough
 
-This is the complete V64 application preview. The project includes the updated Core and all launchers. The two historical planning prompts have been replaced by this guide and a sample plan. Use the checksum for this package. It differs from the earlier private archive.
+This package contains the full Origen MCP V64 application. The project includes the updated Core and all launchers. The two historical planning prompts have been replaced by this guide and a sample plan. Use the checksum for this package. It differs from the earlier private archive.
 
 ## First connection
 

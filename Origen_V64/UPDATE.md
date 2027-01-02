@@ -24,7 +24,7 @@ The installer verifies both manifests, file paths, ZIP integrity and minimum ver
 
 ## Optional signed feed
 
-No update service, background subscription or trusted publisher key is configured in this preview. An operator with their own reviewed HTTPS feed can check and stage a release with the following command. Append --install to also run the verified build's checks and registration. This is an explicit update action.
+No update service, background subscription or trusted publisher key is configured by default. An operator with their own reviewed HTTPS feed can check and stage a release with the following command. Append --install to also run the verified build's checks and registration. This is an explicit update action.
 
 ```text
 node Core/updates63.mjs https://your-host.example/releases/release.json TRUSTED_PUBLIC_KEY_PIN /absolute/private-folder

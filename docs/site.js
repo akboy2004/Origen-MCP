@@ -136,7 +136,7 @@
   function phase(step) {
     ['#propose','#review','#export'].forEach((sel,i)=>$(sel).hidden=i!==step);
     $$('#steps li').forEach((li,i)=>i===step?li.setAttribute('aria-current','step'):li.removeAttribute('aria-current'));
-    $('#phase').textContent=['PREVIEW','REVIEW','READY'][step];
+    $('#phase').textContent=['LAYOUT','REVIEW','READY'][step];
     const heading=$('.work > div:not([hidden]) h3');
     heading.tabIndex=-1;heading.focus({preventScroll:true});
     const rect=heading.getBoundingClientRect();
@@ -183,12 +183,12 @@
     const file=input.files[0];
     if(!file){out.textContent='The file stays on your device.';return}
     const mismatch='File differs from this V64 ZIP. Do not run it.';
-    if(file.size!==4572818){out.textContent=mismatch;return}
+    if(file.size!==4572845){out.textContent=mismatch;return}
     try{
       const hash=await crypto.subtle.digest('SHA-256',await file.arrayBuffer());
       if(file!==input.files[0])return;
       const hex=Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('');
-      out.textContent=hex==='e6cfd5cf48c95e65017ffa994ef70bcbfa6f0d3b34d1e00c796ff1200f4ad87a'
+      out.textContent=hex==='60a58e0860a6a7b675fa71ff2bc78f3061f76e027c5f8154d9eac18962391746'
         ?'SHA-256 matches this V64 ZIP. Verify publisher trust separately.':mismatch;
     }catch{out.textContent='Use HTTPS or compare the SHA-256 locally with the checksum above.'}
   };

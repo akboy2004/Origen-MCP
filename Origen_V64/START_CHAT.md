@@ -44,7 +44,7 @@ Run `.\ORIGEN.cmd export` to create settings for six clients. Merge the right en
 
 ## Optional direct ChatGPT MCP through Cloudflare
 
-Use this only if [your account and workspace](https://help.openai.com/en/articles/12584461) allow a custom MCP server with OAuth. ChatGPT Free is not listed for this feature. This is an advanced owner preview. A live Cloudflare, GitHub and ChatGPT connection has not been tested. No service was published for you.
+Use this only if [your account and workspace](https://help.openai.com/en/articles/12584461) allow a custom MCP server with OAuth. ChatGPT Free is not listed for this feature. This advanced setup requires an owner-managed service. A live Cloudflare, GitHub and ChatGPT connection has not been tested. No service was published for you.
 
 ### One-time owner setup
 

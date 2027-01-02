@@ -2,7 +2,7 @@
 
 **Connect your MCP servers once.** Origen gives ChatGPT, Claude Desktop and other compatible clients a shared catalog of tools on your PC. Search across servers, review each proposed action in Studio and decide which results to share.
 
-[**Download V64**](https://origen-mcp.onrender.com/download/Origen_MCP_V64.zip) · [Website](https://origen-mcp.onrender.com/) · [Setup guide](https://origen-mcp.onrender.com/connect.html) · [Terminal commands](https://origen-mcp.onrender.com/mcp-commands.html) · [Release notes](https://github.com/akboy2004/Origen-MCP/releases/tag/v64.0.0-preview.3)
+[**Download V64**](https://origen-mcp.onrender.com/download/Origen_MCP_V64.zip) · [Website](https://origen-mcp.onrender.com/) · [Setup guide](https://origen-mcp.onrender.com/connect.html) · [Terminal commands](https://origen-mcp.onrender.com/mcp-commands.html) · [Release notes](https://github.com/akboy2004/Origen-MCP/releases/latest)
 
 [![Origen MCP connects AI clients to local tools through one gateway](docs/assets/origen-mcp.png)](https://origen-mcp.onrender.com/)
 
@@ -84,7 +84,7 @@ Serve the static folder with `python3 -m http.server 3000 --bind 127.0.0.1 --dir
 - The [terminal command reference](https://origen-mcp.onrender.com/mcp-commands.html) includes a local command builder, search examples and troubleshooting. The [setup guide](https://origen-mcp.onrender.com/connect.html) covers Windows and Linux installation, client connections and editor requests.
 - Rotate or collapse the client / MCP / editor assembly. Light and dark modes, keyboard operation and reduced motion are supported.
 - In Workflow, choose one to five gates and a strip color. Review the parts and get a Blender request for the real MCP tool, or download the editable glTF file. The website holds no local approval authority.
-- All three software links point to the same full V64 ZIP. The web preview has no access to a local installation or a running game project.
+- All three software links point to the same full V64 ZIP. The interactive workflow has no access to a local installation or a running game project.
 
 ## Source and validation
 
@@ -129,7 +129,7 @@ blender -b --factory-startup --disable-autoexec --python-exit-code 1 --python ed
 
 The native fixture stages the application and Studio in a temporary directory, checks all 15 browser configurations and exercises an approved job in a clean Blender background process. It checks the separate glTF import too. Add `--render` to the full test to regenerate the included Blender render. The fixture uses scripted approvals on a fresh queue. It does not sign into an AI provider.
 
-## Preview limits
+## Compatibility and known limitations
 
 - [Windows Server checks](https://github.com/akboy2004/Origen-MCP/actions/runs/53264270974) covered a temporary installation, terminal connections and Studio with scripted input. Hands-on Windows 10 and 11 testing remains open. The optional Windows launcher is unsigned. Keep OS protections enabled.
 - Unity compilation, Unreal Engine execution, MetaHuman workflows on actual characters, third-party servers and live provider authentication still need native verification. See [V64 notes](Origen_V64/V64_NOTES.md) for results and limitations.
