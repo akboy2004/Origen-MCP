@@ -19,7 +19,7 @@ class Preview(http.server.SimpleHTTPRequestHandler):
         parts=name[1:].split('/')
         if (not name.startswith('/') or any(not x or x.startswith('.') or not all(
            c.isascii() and (c.isalnum() or c in '-_.') for c in x) for x in parts)
-           or Path(name).suffix not in {'.js','.html','.css','.txt','.zip','.png','.svg','.ico','.webmanifest','.woff2'}):
+           or Path(name).suffix not in {'.js','.html','.css','.txt','.zip','.png','.svg','.ico','.json','.woff2'}):
             return self.send_error(404)
         path=root.resolve()
         for entry in parts:

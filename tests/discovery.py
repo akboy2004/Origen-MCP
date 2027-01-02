@@ -30,8 +30,8 @@ def check_icons(page, public):
     assert ('icon', 'assets/brand.svg', 'any') in icons
     assert ('icon', 'favicon.ico', '16x16 32x32 48x48') in icons
     assert ('apple-touch-icon', 'apple-touch-icon.png', '180x180') in icons
-    assert ('manifest', 'site.webmanifest', '') in icons
-    manifest = json.loads((DOCS / 'site.webmanifest').read_text())
+    assert ('manifest', 'manifest.json', '') in icons
+    manifest = json.loads((DOCS / 'manifest.json').read_text())
     assert {i['sizes'] for i in manifest['icons']} == {'192x192', '512x512'}
     for _, href, size in icons + [('mobile', i['src'], i['sizes']) for i in manifest['icons']]:
         path = DOCS / urlsplit(urljoin(public, href)).path.lstrip('/')
